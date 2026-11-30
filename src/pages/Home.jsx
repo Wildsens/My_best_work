@@ -1,47 +1,61 @@
 import { Link } from 'react-router-dom';
-import MyShader from '../Shaders';
-import CardCarousel from '../CardCarousel';
-import convertorImg from '../IMAGES/Convertor.webp';
-import infoImg from '../IMAGES/Info_Doter.webp';
-import wildsenImg from '../IMAGES/wildsen_channel_image.jpg';
-import djabImg from '../IMAGES/DJAB_channel_image.jpg';
-import fixImg from '../IMAGES/FID3_channel_image.jpg';
-
-const tools = [
-  { name: 'Info Doter', img: infoImg, to: '/info', label: 'Bug reports' },
-  { name: 'Tail Bot', icon: '🐾', to: '/tail-bot', label: 'Project details' },
-  { name: 'Convertor', img: convertorImg, label: 'Inactive', disabled: true },
-];
-
-const channels = [
-  { name: 'Wildsen News', img: wildsenImg, url: 'https://t.me/WildsenNews', label: 'Telegram' },
-  { name: 'Djab', img: djabImg, url: 'https://t.me/djab_memes', label: 'Telegram' },
-  { name: 'Fix in Dota 3?', img: fixImg, url: 'https://t.me/F_I_D3', label: 'Telegram' },
-];
+import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
+import { directions } from '../portfolio';
+import heroStill from '../assets/evangelion-misato-ritsuko.jpg';
 
 export default function Home() {
   return (
-    <div className="hub">
-      <main>
-        <section className="hero" id="home" aria-labelledby="logo">
-          <div className="hero-copy">
-            <h1 id="logo">Wildsen</h1>
-            <p>Dota 2 tools, bug reports and my Telegram channels.</p>
-            <Link className="primary-link" to="/info">Open Info Doter</Link>
-          </div>
-          <div className="hero-art" aria-hidden="true"><MyShader /></div>
-        </section>
-        <div className="shelves">
-          <section id="tools" aria-labelledby="tools-heading">
-            <h2 id="tools-heading">Tools</h2>
-            <CardCarousel items={tools} label="Tools" />
+    <>
+      <div className="hero-band" id="home">
+        <SiteHeader isHome />
+        <main id="main-content">
+          <section className="shell hero" aria-labelledby="logo">
+            <div className="hero-copy">
+              <p className="eyebrow">Personal portfolio</p>
+              <h1 id="logo">WILDSEN</h1>
+              <p className="hero-intro">Programs. Designs.<br />Digital expression.</p>
+              <a className="button button-pink" href="#about">
+                Explore the work <span aria-hidden="true">↙</span>
+              </a>
+            </div>
+            <img className="hero-art" src={heroStill} width="900" height="720"
+              alt="Misato Katsuragi and Ritsuko Akagi at NERV headquarters" fetchPriority="high" />
+            <p className="hero-index eyebrow" aria-hidden="true">01–05 / Creative directions</p>
           </section>
-          <section id="channels" aria-labelledby="channels-heading">
-            <h2 id="channels-heading">Channels</h2>
-            <CardCarousel items={channels} label="Channels" />
+
+          <section className="overview" id="about" aria-labelledby="about-title">
+            <div className="shell overview-grid">
+              <div className="about-copy">
+                <p className="eyebrow" aria-hidden="true">01 / Overview</p>
+                <h2 id="about-title">About me</h2>
+                <p>Creative work,<br />clearly organised.</p>
+              </div>
+              <div>
+                <div className="direction-heading">
+                  <h3 className="eyebrow">Selected directions</h3>
+                  <span aria-hidden="true">05</span>
+                </div>
+                <ol className="direction-list">
+                  {directions.map(({ slug, title, legacyAnchor }, index) => (
+                    <li key={slug} id={legacyAnchor}>
+                      <Link to={'/work/' + slug}>
+                        <span className="direction-number" aria-hidden="true">0{index + 1}</span>
+                        <span className="direction-name">
+                          {slug === 'programs' ? <>Programs <em>&amp;</em><br />Scripts</> : (
+                            <DirectionTitle slug={slug} title={title} />
+                          )}
+                        </span>
+                        <span className="direction-arrow" aria-hidden="true">↗</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
           </section>
-        </div>
-      </main>
-    </div>
+        </main>
+      </div>
+      <SiteFooter />
+    </>
   );
 }

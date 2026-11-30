@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
-import "/src/style.css";
+import { ProjectLayout } from "../SiteChrome";
 
 const telegram = window.Telegram?.WebApp;
 const isTelegram = Boolean(telegram?.initData || (telegram?.platform && telegram.platform !== "unknown"));
@@ -32,7 +32,7 @@ function IssueCard({ issue }) {
         .replace(/^#{1,6}\s+.*$/gm, "")
         .replace(/\s+/g, " ").trim();
     function openOriginal(event) {
-        if (isTelegram && telegram.openLink && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        if (isTelegram && telegram.openLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
             event.preventDefault();
             telegram.openLink(issue.html_url);
         }
@@ -184,55 +184,58 @@ export default function Issues() {
     );
 
     return (
-        <main className="issues-page">
-            <header className="tracker-head">
-                {!isTelegram && (
-                    <Link className="back-link" to="/" aria-label="Back to Wildsen home">
-                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
-                            fill="none" stroke="currentColor" strokeWidth="2"
-                            strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m14 6-6 6 6 6" />
-                        </svg>
-                        WILDSEN
-                    </Link>
+        <ProjectLayout embedded={isTelegram}>
+            <main className="shell issues-page" id="main-content">
+                <header className="tracker-head">
+                    {!isTelegram && (
+                        <Link className="back-link" to="/" aria-label="Back to Wildsen home">
+                            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
+                                fill="none" stroke="currentColor" strokeWidth="2"
+                                strokeLinecap="round" strokeLinejoin="round">
+                                <path d="m14 6-6 6 6 6" />
+                            </svg>
+                            WILDSEN
+                        </Link>
+                    )}
+                    <p className="eyebrow">Info Doter</p>
+                    <h1 className="issues-title">Dota 2 bug tracker</h1>
+                    <label className="search-label">
+                        Search loaded reports
+                        <input type="search" placeholder="Title, issue number or label" value={query}
+                            onChange={event => setQuery(event.target.value)} />
+                    </label>
+                </header>
+                {!loading && !error && !visibleIssues.length && (
+                    <p className="issues-message" role="status">
+                        {search ? "No matching reports on the loaded pages." : "No reports on this page."}
+                    </p>
                 )}
-                <h1 className="issues-title">Dota 2 bug tracker</h1>
-                <label className="search-label">
-                    Search loaded reports
-                    <input type="search" placeholder="Title, issue number or label" value={query}
-                        onChange={event => setQuery(event.target.value)} />
-                </label>
-            </header>
-            {!loading && !error && !visibleIssues.length && (
-                <p className="issues-message" role="status">
-                    {search ? "No matching reports on the loaded pages." : "No reports on this page."}
-                </p>
-            )}
-            <div className="issues-grid">
-                {visibleIssues.map(issue => (
-                    <IssueCard key={issue.id} issue={issue} />
-                ))}
-            </div>
-
-            {loading && (
-                <p className="issues-message">Loading issues...</p>
-            )}
-
-            {error && (
-                <div className="issues-message" role="status">
-                    <p>{error}</p>
-                    <button className="issues-load-more" onClick={() => setAttempt(value => value + 1)}>Retry</button>
+                <div className="issues-grid">
+                    {visibleIssues.map(issue => (
+                        <IssueCard key={issue.id} issue={issue} />
+                    ))}
                 </div>
-            )}
 
-            {!loading && !error && hasMore && (
-                <button
-                    className="issues-load-more"
-                    onClick={() => setPage(page + 1)}
-                >
-                    Load more
-                </button>
-            )}
-        </main>
+                {loading && (
+                    <p className="issues-message">Loading issues...</p>
+                )}
+
+                {error && (
+                    <div className="issues-message" role="status">
+                        <p>{error}</p>
+                        <button className="issues-load-more" onClick={() => setAttempt(value => value + 1)}>Retry</button>
+                    </div>
+                )}
+
+                {!loading && !error && hasMore && (
+                    <button
+                        className="issues-load-more"
+                        onClick={() => setPage(page + 1)}
+                    >
+                        Load more
+                    </button>
+                )}
+            </main>
+        </ProjectLayout>
     );
 }

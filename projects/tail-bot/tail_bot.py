@@ -18,8 +18,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 # Вставь новый токен из BotFather между кавычками.
 BOT_TOKEN = ""
 # При необходимости укажи @username или числовой ID группы.
-BOT_CHAT = "2839833200"
-OWNER_ID = 1022729084  # Use /myid in a private chat with the bot.
+BOT_CHAT = ""
+OWNER_ID = 0
 
 DEFAULT_RULES = (
     "Правила чата:\n1. Уважайте участников.\n"
@@ -46,6 +46,13 @@ CREATE TABLE IF NOT EXISTS reports (
 );
 CREATE TABLE IF NOT EXISTS managed_chats (
     chat INTEGER PRIMARY KEY, title TEXT NOT NULL, username TEXT
+);
+CREATE TABLE IF NOT EXISTS report_decisions (
+    report_id INTEGER PRIMARY KEY,
+    action TEXT NOT NULL,
+    decided_at INTEGER NOT NULL,
+    moderator_id INTEGER NOT NULL,
+    mute_minutes INTEGER
 );
 """
 
@@ -172,7 +179,9 @@ class TailBot:
 
     def show_reports(self, user_id, reply):
         visible = []
-        for row in self.db.execute("SELECT DISTINCT chat FROM reports").fetchall():
+        for row in self.db.execute(
+            "SELECT DISTINCT chat FROM reports WHERE id NOT IN (SELECT report_id FROM report_decisions)"
+        ).fetchall():
             chat_id = row["chat"]
             if not self.handles_chat(chat_id):
                 continue
@@ -186,7 +195,8 @@ class TailBot:
             return
         placeholders = ", ".join("?" for _ in visible)
         reports = self.db.execute(
-            f"SELECT * FROM reports WHERE chat IN ({placeholders}) ORDER BY id DESC LIMIT 10",
+            f"SELECT * FROM reports WHERE chat IN ({placeholders}) "
+            "AND id NOT IN (SELECT report_id FROM report_decisions) ORDER BY id DESC LIMIT 10",
             visible,
         ).fetchall()
         for item in reports:

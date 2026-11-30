@@ -1,19 +1,26 @@
-# React + Vite
+# WILDSEN
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Адаптивне портфоліо на React і Vite. Редизайн спирається на фрейм WILDSEN — Business Portfolio у Figma. Шрифт Inter зберігається локально разом із ліцензією.
 
-Currently, two official plugins are available:
+## Локальний запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Потрібні Node.js 22 або новіший і npm. Розпакуйте ZIP, відкрийте термінал у папці проєкту й виконайте:
 
-## React Compiler
+    npm ci
+    npm run dev -- --host 127.0.0.1
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Відкрийте адресу, яку Vite виведе в терміналі. За замовчуванням це http://127.0.0.1:5173/My_best_work/.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Виробнича збірка
 
-## Expanding the Oxlint configuration
+    npm run build
+    npm run preview -- --host 127.0.0.1
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Типова адреса прев’ю — http://127.0.0.1:4173/My_best_work/. Файли збірки з’являться у папці dist.
+
+## Функції
+
+- Info Doter доступний у Programs & Scripts та за шляхом /My_best_work/info. Трекер завантажує публічні звіти Valve з GitHub. Пошук працює серед уже завантажених звітів.
+- Tail Bot відкривається за шляхом /My_best_work/tail-bot. Для роботи кабінету потрібні запуск із Telegram Mini App і налаштований VITE_TAIL_BOT_API_URL у файлі .env.local. Документація серверної частини є в projects/tail-bot/README.md.
+- Telegram-канали доступні в розділі Posts. Кнопка Telegram у шапці відкриває Wildsen News.
+- Convertor позначено як неактивний, як у вихідному проєкті. У розділі D&D описано, що Wildsen проводить ігри. Розділ Emoji готовий для майбутніх робіт.
