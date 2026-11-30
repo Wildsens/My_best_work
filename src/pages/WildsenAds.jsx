@@ -1,5 +1,54 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { openTelegram, SiteFooter, SiteHeader } from '../SiteChrome';
+import { SiteFooter, SiteHeader } from '../SiteChrome';
+
+function telegramBackend() {
+  try {
+    const url = new URL(import.meta.env.VITE_WILDSEN_ADS_BACKEND);
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+      url.hostname === location.hostname && url.protocol === 'http:';
+    if (url.origin === url.href.replace(/\/$/, '') && (url.protocol === 'https:' || local)) return url.origin;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function TelegramAds() {
+  const backend = telegramBackend();
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!backend) return;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = backend + '/embed/wildsen-ads.css';
+    css.crossOrigin = 'anonymous';
+    const app = document.createElement('script');
+    app.type = 'module';
+    app.src = backend + '/embed/wildsen-ads.js';
+    app.crossOrigin = 'anonymous';
+    const showError = () => setFailed(true);
+    css.addEventListener('error', showError);
+    app.addEventListener('error', showError);
+    document.head.append(css, app);
+    return () => {
+      css.removeEventListener('error', showError);
+      app.removeEventListener('error', showError);
+      css.remove();
+      app.remove();
+    };
+  }, [backend]);
+
+  if (!backend || failed) return <main className="shell work-inner">
+    <h1>WILDSEN Ads</h1>
+    <p>{backend ? 'Сервер Mini App временно недоступен.' : 'Сервер Mini App ещё не подключён.'}</p>
+  </main>;
+
+  return <div data-wildsen-ads-embed data-api-origin={backend}>
+    <p className="shell work-inner" role="status">Загружаем витрины…</p>
+  </div>;
+}
 
 function BetaApplication() {
   function sendApplication(event) {
@@ -26,8 +75,8 @@ function BetaApplication() {
 
   return (
     <section className="beta-application" aria-labelledby="beta-title">
-      <h2 id="beta-title">Заявка в закрытый бета-тест</h2>
-      <p>Заполните заявку на участие. После открытия Telegram нажмите «Отправить».</p>
+      <h2 id="beta-title">Закрытый бета-тест для продавцов</h2>
+      <p>Для покупки рекламы заявка не требуется. Чтобы открыть свою витрину, заполните форму и отправьте заявку в Telegram.</p>
       <form onSubmit={sendApplication}>
         <label>ТГ для связи<input name="contact" autoComplete="off" placeholder="@username" maxLength={120} required /></label>
         <label>Каналы и цены в них<textarea name="channels" rows={4} maxLength={1800} required /></label>
@@ -40,10 +89,7 @@ function BetaApplication() {
 }
 
 export default function WildsenAds() {
-  const local = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-  const publicUrl = import.meta.env.VITE_WILDSEN_ADS_URL;
-  const miniAppUrl = publicUrl || (local ? import.meta.env.VITE_WILDSEN_ADS_DEMO_URL || 'http://127.0.0.1:8787/mini' : '');
-  const isTelegramLink = miniAppUrl.startsWith('https://t.me/');
+  if (window.Telegram?.WebApp?.initData) return <TelegramAds />;
 
   return (
     <>
@@ -63,10 +109,6 @@ export default function WildsenAds() {
               <li>Write a post with a photo and description, or attach a specific Telegram post by link.</li>
               <li>Save the draft, add a note to the seller, and open the Crypto Pay invoice from the Mini App.</li>
             </ul>
-            {miniAppUrl && <a className="card-action" href={miniAppUrl} target="_blank" rel="noreferrer"
-              onClick={isTelegramLink ? openTelegram : undefined}>
-              {publicUrl ? 'Open Mini App' : 'Open local Mini App'}
-            </a>}
             <BetaApplication />
           </div>
         </div>
