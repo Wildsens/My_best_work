@@ -183,6 +183,8 @@ img { display: block; max-width: 100%; }
   background: #fff;
 }
 .project-card-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #211a1c; }
+.project-card-wordmark { display: grid; place-items: center; background: radial-gradient(ellipse at top right, #38251b, #171411 72%); }
+.project-card-wordmark span { display: grid; place-items: center; width: 34%; aspect-ratio: 1; border-radius: 28%; background: #f5a56d; color: #23160f; font: 850 clamp(2rem, 6vw, 5rem)/1 system-ui, sans-serif; }
 .project-card-content { display: flex; flex: 1; flex-direction: column; gap: .65rem; padding: clamp(1rem, 1.9vw, 1.75rem); }
 .project-card-content h2 { margin: 0; font-size: clamp(1.4rem, 2.15vw, 2.1rem); font-weight: 650; letter-spacing: -.045em; }
 .project-card-content p { margin: 0; color: var(--muted); line-height: 1.5; }
@@ -207,6 +209,18 @@ img { display: block; max-width: 100%; }
 .card-action:hover { background: #f7b5bd; }
 .inactive { color: var(--muted); font-size: .875rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ads-project ul { max-width: 57ch; margin: 0 0 1.5rem; padding-inline-start: 1.35rem; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+.ads-project li + li { margin-top: .65rem; }
+.beta-application { max-width: 38rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.beta-application h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -.04em; }
+.beta-application p { margin: .5rem 0 1.25rem; color: var(--muted); }
+.beta-application form, .beta-application label { display: grid; gap: .45rem; }
+.beta-application form { gap: .9rem; justify-items: start; }
+.beta-application label { width: 100%; font-weight: 600; }
+.beta-application :is(input, textarea) { width: 100%; padding: .65rem .75rem; border: 1px solid #bdb2b0; border-radius: 3px; color: var(--ink); background: #fff; font: inherit; font-weight: 400; }
+.beta-application textarea { resize: vertical; }
+.beta-application button { cursor: pointer; }
 
 .project-band { flex: 1; background: var(--paper); }
 .tracker-head { margin-bottom: clamp(1.25rem, 3vw, 2.75rem); }

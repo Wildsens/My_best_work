@@ -10,6 +10,8 @@ export const tools = [
     description: 'Browse and search Dota 2 bug reports from Valve’s tracker.' },
   { name: 'Tail Bot', img: tailImg, to: '/tail-bot', label: 'Project details', showArtwork: true,
     description: 'A Telegram bot for group rules, reports and a tail-ranking game.' },
+  { name: 'WILDSEN Ads', wordmark: 'W', to: '/wildsen-ads', label: 'Project details',
+    description: 'A Telegram Mini App for booking channel ads and preparing posts for placement.' },
   { name: 'Convertor', img: convertorImg, label: 'Inactive', disabled: true,
     description: 'A visual prototype built around a dithering shader.' },
 ];
