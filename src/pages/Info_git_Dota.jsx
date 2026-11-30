@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { ProjectLayout } from "../SiteChrome";
@@ -110,6 +110,61 @@ function IssueCard({ issue }) {
     );
 }
 
+function IssueGrid({ issues }) {
+    const gridRef = useRef(null);
+
+    useLayoutEffect(() => {
+        if (typeof ResizeObserver === "undefined") return;
+
+        const grid = gridRef.current;
+        const cards = Array.from(grid.children);
+        let frame;
+
+        function layout() {
+            const style = getComputedStyle(grid);
+            const columns = Number(style.getPropertyValue("--issue-columns"));
+            if (columns < 2 || cards.length === 0) {
+                grid.classList.remove("issues-grid--packed");
+                grid.style.removeProperty("height");
+                return;
+            }
+
+            grid.classList.add("issues-grid--packed");
+            const gap = Number.parseFloat(style.columnGap);
+            const step = (grid.clientWidth + gap) / columns;
+            const heights = cards.map(card => card.getBoundingClientRect().height);
+            const nextTop = Array(columns).fill(0);
+
+            cards.forEach((card, index) => {
+                const column = nextTop.indexOf(Math.min(...nextTop));
+                card.style.setProperty("--issue-left", `${column * step}px`);
+                card.style.setProperty("--issue-top", `${nextTop[column]}px`);
+                nextTop[column] += heights[index] + gap;
+            });
+            grid.style.height = `${Math.max(...nextTop) - gap}px`;
+        }
+
+        layout();
+        const observer = new ResizeObserver(() => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(layout);
+        });
+        observer.observe(grid);
+        cards.forEach(card => observer.observe(card));
+
+        return () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+        };
+    }, [issues]);
+
+    return (
+        <div className="issues-grid" ref={gridRef}>
+            {issues.map(issue => <IssueCard key={issue.id} issue={issue} />)}
+        </div>
+    );
+}
+
 export default function Issues() {
     const [issues, setIssues] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -210,11 +265,7 @@ export default function Issues() {
                         {search ? "No matching reports on the loaded pages." : "No reports on this page."}
                     </p>
                 )}
-                <div className="issues-grid">
-                    {visibleIssues.map(issue => (
-                        <IssueCard key={issue.id} issue={issue} />
-                    ))}
-                </div>
+                <IssueGrid issues={visibleIssues} />
 
                 {loading && (
                     <p className="issues-message">Loading issues...</p>
