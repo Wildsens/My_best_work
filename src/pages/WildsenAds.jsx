@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from '../SiteChrome';
 
 function telegramBackend() {
   try {
-    const url = new URL(import.meta.env.VITE_WILDSEN_ADS_BACKEND);
+    const url = new URL(import.meta.env.VITE_WILDSEN_ADS_BACKEND || 'https://195.133.79.133');
     const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
       url.hostname === location.hostname && url.protocol === 'http:';
     if (url.origin === url.href.replace(/\/$/, '') && (url.protocol === 'https:' || local)) return url.origin;
@@ -40,13 +40,15 @@ function TelegramAds() {
     };
   }, [backend]);
 
-  if (!backend || failed) return <main className="shell work-inner">
-    <h1>WILDSEN Ads</h1>
-    <p>{backend ? 'Сервер Mini App временно недоступен.' : 'Сервер Mini App ещё не подключён.'}</p>
+  if (!backend || failed) return <main className="hero-band">
+    <div className="shell work-inner">
+      <h1>WILDSEN Ads</h1>
+      <p>{backend ? 'Сервер Mini App временно недоступен.' : 'Сервер Mini App ещё не подключён.'}</p>
+    </div>
   </main>;
 
   return <div data-wildsen-ads-embed data-api-origin={backend}>
-    <p className="shell work-inner" role="status">Загружаем витрины…</p>
+    <div className="hero-band"><p className="shell work-inner" role="status">Загружаем витрины…</p></div>
   </div>;
 }
 
