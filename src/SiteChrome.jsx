@@ -27,6 +27,7 @@ export function SiteHeader({ isHome = false }) {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Link className="site-brand" to="/">WILDSEN</Link>
       <nav className="top-nav" aria-label="Main navigation">
+        {isHome ? <a href="#work">Work</a> : <Link to="/#work">Work</Link>}
         {isHome ? <a href="#about">About me</a> : <Link to="/#about">About me</Link>}
         <Link to="/work/designs">Designs</Link>
         <Link to="/work/posts">Posts</Link>

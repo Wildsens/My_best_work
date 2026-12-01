@@ -1,0 +1,33 @@
+.issue-search {
+  max-width: 40rem;
+}
+
+.issue-search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .4rem;
+}
+
+.issue-search-controls .search-label {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.issue-search-clear {
+  min-height: 44px;
+  padding-inline: .65rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.issue-feed--single .issues-grid {
+  --issue-columns: 1;
+  max-width: 52rem;
+}
+
+.issues-message a {
+  color: var(--wine);
+}

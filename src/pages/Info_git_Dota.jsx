@@ -3,8 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { ProjectLayout } from "../SiteChrome";
+import { fetchIssuePage, getIssueRequest } from "./dotaIssues";
+import "./info-doter.css";
 
-const telegram = window.Telegram?.WebApp;
+const telegram = globalThis.window?.Telegram?.WebApp;
 const isTelegram = Boolean(telegram?.initData || (telegram?.platform && telegram.platform !== "unknown"));
 
 function getImages(body = "") {
@@ -18,9 +20,6 @@ function getImages(body = "") {
 
     return [...new Set([...markdown, ...html])];
 }
-
-const API =
-    "https://api.github.com/repos/ValveSoftware/Dota2-Gameplay/issues";
 
 function IssueCard({ issue }) {
     const [expanded, setExpanded] = useState(false);
@@ -165,21 +164,16 @@ function IssueGrid({ issues }) {
     );
 }
 
-export default function Issues() {
+function IssueFeed({ query = "", hidden = false }) {
     const [issues, setIssues] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [incomplete, setIncomplete] = useState(false);
     const [page, setPage] = useState(1);
-    const [query, setQuery] = useState("");
     const [attempt, setAttempt] = useState(0);
+    const [hasMore, setHasMore] = useState(false);
 
-    useEffect(() => {
-        if (isTelegram) {
-            telegram.ready();
-            telegram.expand();
-        }
-    }, []);
-    const [hasMore, setHasMore] = useState(true);
+    const request = getIssueRequest(query, page);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -189,54 +183,81 @@ export default function Issues() {
             setError("");
 
             try {
-                const response = await fetch(
-                    `${API}?state=all&sort=created&direction=desc&per_page=20&page=${page}`,
-                    { signal: controller.signal }
-                );
-
-                if (!response.ok) {
-                    throw new Error(`GitHub error: ${response.status}`);
-                }
-
-                const data = await response.json();
-
+                const data = await fetchIssuePage(getIssueRequest(query, page), controller.signal);
                 if (controller.signal.aborted) return;
-                setHasMore(
-                    response.headers.get("Link")?.includes('rel="next"') || false
-                );
-
+                setHasMore(data.hasMore);
+                setIncomplete(data.incomplete);
                 setIssues(previous => {
                     const combined = [
                         ...(page === 1 ? [] : previous),
-                        ...data.filter(issue => !issue.pull_request)
+                        ...data.issues
                     ];
-
-                    return [...new Map(
-                        combined.map(issue => [issue.id, issue])
-                    ).values()];
+                    return [...new Map(combined.map(issue => [issue.id, issue])).values()];
                 });
-
-            } catch (error) {
-                if (error.name !== "AbortError") {
-                    setError("Couldn’t load reports from GitHub. Please try again.");
-                }
+            } catch (failure) {
+                if (!controller.signal.aborted) setError(failure.message);
             } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
+                if (!controller.signal.aborted) setLoading(false);
             }
         }
 
         loadIssues();
 
         return () => controller.abort();
-    }, [page, attempt]);
+    }, [query, page, attempt]);
 
-    const search = query.trim().toLowerCase();
-    const visibleIssues = issues.filter(issue =>
-        [issue.title, issue.body, '#' + issue.number, ...issue.labels.map(label => label.name)]
-            .some(value => value?.toLowerCase().includes(search))
+    const single = request.type === "issue";
+    const noReports = single
+        ? `Report #${request.number} wasn't found.`
+        : query ? "No matching reports." : "No reports on this page.";
+
+    return (
+        <div hidden={hidden} className={single ? "issue-feed--single" : undefined}>
+            {loading && <p className="issues-message" role="status">Loading reports…</p>}
+            {error && (
+                <div className="issues-message" role="status">
+                    <p>{error}</p>
+                    <button type="button" className="issues-load-more" onClick={() => setAttempt(value => value + 1)}>Retry</button>
+                    {" "}<a href={request.githubUrl} target="_blank" rel="noopener noreferrer">Open on GitHub</a>
+                </div>
+            )}
+            {!loading && !error && incomplete && (
+                <p className="issues-message" role="status">GitHub returned partial results. <a href={request.githubUrl} target="_blank" rel="noopener noreferrer">Continue on GitHub</a></p>
+            )}
+            {!loading && !error && !incomplete && !issues.length && (
+                <p className="issues-message" role="status">{noReports}</p>
+            )}
+            {!loading && !error && !incomplete && query && issues.length > 0 && (
+                <p className="sr-only" role="status">{issues.length} matching reports loaded.</p>
+            )}
+            {issues.length > 0 && <IssueGrid issues={issues} />}
+            {!loading && !error && hasMore && (
+                <button type="button" className="issues-load-more" onClick={() => setPage(page + 1)}>Load more</button>
+            )}
+        </div>
     );
+}
+
+export default function Issues() {
+    const [input, setInput] = useState("");
+    const [query, setQuery] = useState("");
+
+    useEffect(() => {
+        if (isTelegram) {
+            telegram.ready();
+            telegram.expand();
+        }
+    }, []);
+
+    function submitSearch(event) {
+        event.preventDefault();
+        setQuery(input.trim());
+    }
+
+    function clearSearch() {
+        setInput("");
+        setQuery("");
+    }
 
     return (
         <ProjectLayout embedded={isTelegram}>
@@ -254,38 +275,23 @@ export default function Issues() {
                     )}
                     <p className="eyebrow">Info Doter</p>
                     <h1 className="issues-title">Dota 2 bug tracker</h1>
-                    <label className="search-label">
-                        Search loaded reports
-                        <input type="search" placeholder="Title, issue number or label" value={query}
-                            onChange={event => setQuery(event.target.value)} />
-                    </label>
+                    <form className="issue-search" role="search" aria-label="Bug reports" onSubmit={submitSearch}>
+                        <label className="search-label" htmlFor="issue-search">Search all reports</label>
+                        <div className="issue-search-controls">
+                            <div className="search-label">
+                                <input id="issue-search" type="search" enterKeyHint="search" maxLength={160}
+                                    placeholder="Keywords or #issue number" value={input} onChange={event => {
+                                        setInput(event.target.value);
+                                        if (!event.target.value) setQuery("");
+                                    }} />
+                            </div>
+                            <button type="submit" className="card-action">Search</button>
+                            {query && <button type="button" className="issue-search-clear" onClick={clearSearch}>Clear search</button>}
+                        </div>
+                    </form>
                 </header>
-                {!loading && !error && !visibleIssues.length && (
-                    <p className="issues-message" role="status">
-                        {search ? "No matching reports on the loaded pages." : "No reports on this page."}
-                    </p>
-                )}
-                <IssueGrid issues={visibleIssues} />
-
-                {loading && (
-                    <p className="issues-message">Loading issues...</p>
-                )}
-
-                {error && (
-                    <div className="issues-message" role="status">
-                        <p>{error}</p>
-                        <button className="issues-load-more" onClick={() => setAttempt(value => value + 1)}>Retry</button>
-                    </div>
-                )}
-
-                {!loading && !error && hasMore && (
-                    <button
-                        className="issues-load-more"
-                        onClick={() => setPage(page + 1)}
-                    >
-                        Load more
-                    </button>
-                )}
+                <IssueFeed hidden={Boolean(query)} />
+                {query && <IssueFeed query={query} key={query} />}
             </main>
         </ProjectLayout>
     );

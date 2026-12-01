@@ -14,7 +14,7 @@ export default function Home() {
               <p className="eyebrow">Personal portfolio</p>
               <h1 id="logo">WILDSEN</h1>
               <p className="hero-intro">Programs. Designs.<br />Digital expression.</p>
-              <a className="button button-pink" href="#about">
+              <a className="button button-pink" href="#work">
                 Explore the work <span aria-hidden="true">↙</span>
               </a>
             </div>
@@ -28,9 +28,10 @@ export default function Home() {
               <div className="about-copy">
                 <p className="eyebrow" aria-hidden="true">01 / Overview</p>
                 <h2 id="about-title">About me</h2>
-                <p>Creative work,<br />clearly organised.</p>
+                <p>I’m Makar. I’m 17 and I’ve been learning programming for over five years.</p>
+                <p>I build software, work on designs, run Telegram channels, and lead Dungeons &amp; Dragons sessions as a Dungeon Master.</p>
               </div>
-              <div>
+              <div id="work">
                 <div className="direction-heading">
                   <h3 className="eyebrow">Selected directions</h3>
                   <span aria-hidden="true">05</span>

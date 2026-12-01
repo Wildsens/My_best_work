@@ -5,11 +5,11 @@ import { ProjectLayout, openTelegram } from '../SiteChrome';
 const endpoint = import.meta.env.VITE_TAIL_BOT_API_URL;
 const botUrl = 'https://t.me/wildsen_henchman_bot';
 const decisionLabels = {
-  accept: 'Принят',
-  reject: 'Отклонён',
-  mute: 'Выдан мут',
-  ban: 'Участник забанен',
-  delete: 'Сообщение удалено',
+  accept: 'Accepted',
+  reject: 'Rejected',
+  mute: 'Muted',
+  ban: 'Member banned',
+  delete: 'Message deleted',
 };
 
 function ReportCard({ report, busy, onDecide }) {
@@ -18,12 +18,12 @@ function ReportCard({ report, busy, onDecide }) {
   return (
     <article className="issue-card tail-report-card">
       <header><h3>{report.title}</h3><span>#{report.id}</span></header>
-      <p>На участника {report.target}</p>
+      <p>Reported member: {report.target}</p>
       <p className="tail-report-reason">{report.reason}</p>
-      {report.link && <a href={report.link} target="_blank" rel="noreferrer">Открыть сообщение</a>}
+      {report.link && <a href={report.link} target="_blank" rel="noreferrer">Open message</a>}
       {report.decision ? (
         <p className="tail-report-status">{decisionLabels[report.decision]}
-          {report.muteMinutes ? ` · ${report.muteMinutes} мин` : ''}
+          {report.muteMinutes ? ` · ${report.muteMinutes} min` : ''}
           {report.decidedAt ? ` · ${new Date(report.decidedAt * 1000).toLocaleDateString('ru-RU')}` : ''}
         </p>
       ) : (
@@ -31,21 +31,21 @@ function ReportCard({ report, busy, onDecide }) {
           event.preventDefault();
           onDecide(report.id, decision, Number(minutes));
         }}>
-          <label>Действие
+          <label>Action
             <select value={decision} onChange={event => setDecision(event.target.value)} required>
-              <option value="">Выбери действие</option>
-              <option value="accept">Принять</option>
-              <option value="reject">Отклонить</option>
-              {report.canMute && <option value="mute">Выдать мут</option>}
-              {report.canBan && <option value="ban">Забанить участника</option>}
-              {report.canDelete && <option value="delete">Удалить сообщение</option>}
+              <option value="">Choose an action</option>
+              <option value="accept">Accept</option>
+              <option value="reject">Reject</option>
+              {report.canMute && <option value="mute">Mute member</option>}
+              {report.canBan && <option value="ban">Ban member</option>}
+              {report.canDelete && <option value="delete">Delete message</option>}
             </select>
           </label>
-          {decision === 'mute' && <label>Минуты
+          {decision === 'mute' && <label>Minutes
             <input type="number" min="1" max="525600" step="1" value={minutes}
               onChange={event => setMinutes(event.target.value)} required />
           </label>}
-          <button className="primary-link" disabled={busy || !decision}>Применить и архивировать</button>
+          <button className="primary-link" disabled={busy || !decision}>Apply and archive</button>
         </form>
       )}
     </article>
@@ -69,10 +69,10 @@ export default function TailBot() {
       signal,
     });
     if (!response.headers.get('content-type')?.includes('application/json')) {
-      throw new Error('Сервер бота недоступен.');
+      throw new Error('The bot server is unavailable.');
     }
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Не удалось загрузить данные.');
+    if (!response.ok) throw new Error(result.error || 'Could not load data.');
     return result;
   }, [initData]);
 
@@ -123,17 +123,17 @@ export default function TailBot() {
         <h1 className="issues-title">Tail Bot</h1>
         {!initData && (
           <section className="tail-chat-panel">
-            <p>Tail Bot помогает модерировать Telegram-группы и добавляет игру с хвостами.
-              Участники растят хвосты и проверяют свои размеры, а администраторы разбирают репорты.</p>
-            <a className="primary-link" href={botUrl} target="_blank" rel="noreferrer" onClick={openTelegram}>Открыть в Telegram</a>
+            <p>Tail Bot helps moderate Telegram groups and adds a tail-ranking game.
+              Members can grow their tails and check their ranking. Admins can review reports.</p>
+            <a className="primary-link" href={botUrl} target="_blank" rel="noreferrer" onClick={openTelegram}>Open in Telegram</a>
           </section>
         )}
-        {initData && !endpoint && <p>Mini App пока не подключена к серверу бота.</p>}
-        {initData && endpoint && !data && !error && <p role="status">Загружаю данные…</p>}
+        {initData && !endpoint && <p>The Mini App is not connected to the bot server yet.</p>}
+        {initData && endpoint && !data && !error && <p role="status">Loading data…</p>}
         {error && <p role="alert">{error}</p>}
         {data?.isOwner && (
           <section className="tail-chat-panel">
-            <div className="tail-section-heading"><h2>Мои чаты</h2><span>{data.chats.length}</span></div>
+            <div className="tail-section-heading"><h2>My chats</h2><span>{data.chats.length}</span></div>
             {data.chats.length > 0 ? (
               <ul className="tail-chat-list">{data.chats.map(group => (
                 <li key={group.id}>
@@ -141,32 +141,32 @@ export default function TailBot() {
                   <div><strong>{group.title}</strong><small>{group.username ? '@' + group.username : group.id}</small></div>
                 </li>
               ))}</ul>
-            ) : <p>Чаты ещё не подключены.</p>}
+            ) : <p>No chats connected yet.</p>}
             <form className="tail-chat-form" onSubmit={addChat}>
-              <label>Подключить группу
+              <label>Connect a group
                 <input value={chat} onChange={event => setChat(event.target.value)}
-                  placeholder="@username или ID из /chatid" maxLength={65} required />
+                  placeholder="@username or ID from /chatid" maxLength={65} required />
               </label>
               <button className="primary-link" disabled={busy || !chat.trim()}>
-                {busy ? 'Подключаю…' : 'Добавить чат'}
+                {busy ? 'Connecting…' : 'Add chat'}
               </button>
             </form>
           </section>
         )}
         {data?.tails?.length > 0 && (
           <section>
-            <h2>Мои хвосты</h2>
+            <h2>My tails</h2>
             <ul className="tail-chat-list">{data.tails.map(tail => (
-              <li key={tail.id} className="tail-size"><strong>{tail.title}</strong><span>{tail.length} см</span></li>
+              <li key={tail.id} className="tail-size"><strong>{tail.title}</strong><span>{tail.length} cm</span></li>
             ))}</ul>
           </section>
         )}
         {data && (
           <section aria-labelledby="reports-title">
-            <h2 id="reports-title">Репорты</h2>
-            <div className="tail-report-tabs" role="group" aria-label="Список репортов">
-              <button type="button" aria-pressed={!showArchive} onClick={() => setShowArchive(false)}>Новые</button>
-              <button type="button" aria-pressed={showArchive} onClick={() => setShowArchive(true)}>Архив</button>
+            <h2 id="reports-title">Reports</h2>
+            <div className="tail-report-tabs" role="group" aria-label="Report list">
+              <button type="button" aria-pressed={!showArchive} onClick={() => setShowArchive(false)}>New</button>
+              <button type="button" aria-pressed={showArchive} onClick={() => setShowArchive(true)}>Archive</button>
             </div>
             {reports.length ? (
               <div className="issues-grid">
@@ -174,7 +174,7 @@ export default function TailBot() {
                   <ReportCard key={report.id} report={report} busy={busy} onDecide={decideReport} />
                 ))}
               </div>
-            ) : <p>{showArchive ? 'Архив пока пуст.' : 'Новых репортов пока нет.'}</p>}
+            ) : <p>{showArchive ? 'The archive is empty.' : 'No new reports.'}</p>}
           </section>
         )}
       </main>

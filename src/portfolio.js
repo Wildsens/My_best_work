@@ -1,6 +1,6 @@
 import convertorImg from './IMAGES/Convertor.webp';
 import tailImg from './IMAGES/tail-avatar.jpg';
-import infoImg from './IMAGES/Info_Doter.webp';
+import infoImg from './IMAGES/info-doter-logo.jpg';
 import wildsenImg from './IMAGES/wildsen_channel_image.jpg';
 import djabImg from './IMAGES/DJAB_channel_image.jpg';
 import fixImg from './IMAGES/FID3_channel_image.jpg';
@@ -8,7 +8,7 @@ import fixImg from './IMAGES/FID3_channel_image.jpg';
 export const tools = [
   { name: 'Info Doter', img: infoImg, to: '/info', label: 'Bug reports',
     description: 'Browse and search Dota 2 bug reports from Valve’s tracker.' },
-  { name: 'Tail Bot', img: tailImg, to: '/tail-bot', label: 'Project details', showArtwork: true,
+  { name: 'Tail Bot', img: tailImg, to: '/tail-bot', label: 'Project details',
     description: 'A Telegram bot for group rules, reports and a tail-ranking game.' },
   { name: 'WILDSEN Ads', wordmark: 'W', to: '/wildsen-ads', label: 'Project details',
     description: 'A Telegram Mini App for booking channel ads and preparing posts for placement.' },
@@ -25,7 +25,7 @@ export const channels = [
 export const directions = [
   { slug: 'programs', title: 'Programs & Scripts', legacyAnchor: 'tools',
     description: 'Dota 2 bug reports, Telegram tools and software projects.' },
-  { slug: 'designs', title: 'Designs', description: 'Visual identity and artwork for Wildsen projects.' },
+  { slug: 'designs', title: 'Designs', description: 'Selected promotional graphics and templates.' },
   { slug: 'posts', title: 'Posts', legacyAnchor: 'channels',
     description: 'Updates, memes and Dota 2 discussions across my Telegram channels.' },
   { slug: 'dnd', title: 'D&D', description: 'I run Dungeons & Dragons sessions as a Dungeon Master.' },
