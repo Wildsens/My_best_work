@@ -1,0 +1,8027 @@
+{
+  "abuwtf": {
+    "source": "telegram-public",
+    "publicHandle": "abuwtf",
+    "fetchedAt": "2026-11-30T07:37:31.187Z",
+    "count": 16,
+    "average": 35869,
+    "median": 36050,
+    "min": 26300,
+    "max": 44300,
+    "posts": [
+      {
+        "id": 42996,
+        "views": 26300,
+        "publishedAt": "2026-11-29T19:53:37.000Z"
+      },
+      {
+        "id": 42995,
+        "views": 29000,
+        "publishedAt": "2026-11-29T18:42:58.000Z"
+      },
+      {
+        "id": 42994,
+        "views": 31900,
+        "publishedAt": "2026-11-29T16:50:44.000Z"
+      },
+      {
+        "id": 42993,
+        "views": 33500,
+        "publishedAt": "2026-11-29T14:11:04.000Z"
+      },
+      {
+        "id": 42991,
+        "views": 34800,
+        "publishedAt": "2026-11-29T13:10:48.000Z"
+      },
+      {
+        "id": 42990,
+        "views": 35300,
+        "publishedAt": "2026-11-29T12:01:49.000Z"
+      },
+      {
+        "id": 42988,
+        "views": 36100,
+        "publishedAt": "2026-11-29T10:53:47.000Z"
+      },
+      {
+        "id": 42987,
+        "views": 40200,
+        "publishedAt": "2026-11-29T07:31:49.000Z"
+      },
+      {
+        "id": 42986,
+        "views": 44300,
+        "publishedAt": "2026-11-28T19:17:49.000Z"
+      },
+      {
+        "id": 42985,
+        "views": 32700,
+        "publishedAt": "2026-11-28T18:23:58.000Z"
+      },
+      {
+        "id": 42984,
+        "views": 40500,
+        "publishedAt": "2026-11-28T16:43:12.000Z"
+      },
+      {
+        "id": 42983,
+        "views": 39800,
+        "publishedAt": "2026-11-28T16:32:31.000Z"
+      },
+      {
+        "id": 42982,
+        "views": 40000,
+        "publishedAt": "2026-11-28T15:20:06.000Z"
+      },
+      {
+        "id": 42981,
+        "views": 36900,
+        "publishedAt": "2026-11-28T13:45:24.000Z"
+      },
+      {
+        "id": 42980,
+        "views": 36600,
+        "publishedAt": "2026-11-28T12:45:24.000Z"
+      },
+      {
+        "id": 42972,
+        "views": 36000,
+        "publishedAt": "2026-11-28T11:51:25.000Z"
+      }
+    ]
+  },
+  "arcraiders": {
+    "source": "telegram-public",
+    "publicHandle": "arcraiders",
+    "fetchedAt": "2026-11-30T07:37:30.588Z",
+    "count": 15,
+    "average": 5896,
+    "median": 5950,
+    "min": 3400,
+    "max": 8380,
+    "posts": [
+      {
+        "id": 2336,
+        "views": 3400,
+        "publishedAt": "2026-11-29T17:20:27.000Z"
+      },
+      {
+        "id": 2335,
+        "views": 3450,
+        "publishedAt": "2026-11-29T17:08:17.000Z"
+      },
+      {
+        "id": 2334,
+        "views": 4410,
+        "publishedAt": "2026-11-29T12:10:35.000Z"
+      },
+      {
+        "id": 2333,
+        "views": 4780,
+        "publishedAt": "2026-11-29T09:01:58.000Z"
+      },
+      {
+        "id": 2332,
+        "views": 4800,
+        "publishedAt": "2026-11-29T08:00:17.000Z"
+      },
+      {
+        "id": 2331,
+        "views": 5500,
+        "publishedAt": "2026-11-28T11:59:32.000Z"
+      },
+      {
+        "id": 2330,
+        "views": 5580,
+        "publishedAt": "2026-11-28T08:12:45.000Z"
+      },
+      {
+        "id": 2329,
+        "views": 5950,
+        "publishedAt": "2026-11-28T07:29:29.000Z"
+      },
+      {
+        "id": 2328,
+        "views": 7060,
+        "publishedAt": "2026-11-27T09:01:01.000Z"
+      },
+      {
+        "id": 2326,
+        "views": 6900,
+        "publishedAt": "2026-11-26T14:01:00.000Z"
+      },
+      {
+        "id": 2324,
+        "views": 7100,
+        "publishedAt": "2026-11-26T12:39:40.000Z"
+      },
+      {
+        "id": 2323,
+        "views": 6940,
+        "publishedAt": "2026-11-26T09:00:50.000Z"
+      },
+      {
+        "id": 2322,
+        "views": 6810,
+        "publishedAt": "2026-11-26T08:00:22.000Z"
+      },
+      {
+        "id": 2321,
+        "views": 7380,
+        "publishedAt": "2026-11-25T10:09:08.000Z"
+      },
+      {
+        "id": 2313,
+        "views": 8380,
+        "publishedAt": "2026-11-24T10:04:42.000Z"
+      }
+    ]
+  },
+  "bf_k_30": {
+    "source": "telegram-public",
+    "publicHandle": "bf_k_30",
+    "fetchedAt": "2026-11-30T07:37:30.169Z",
+    "count": 20,
+    "average": 9508,
+    "median": 9530,
+    "min": 4280,
+    "max": 11300,
+    "posts": [
+      {
+        "id": 2972,
+        "views": 4280,
+        "publishedAt": "2026-11-30T02:40:16.000Z"
+      },
+      {
+        "id": 2971,
+        "views": 8820,
+        "publishedAt": "2026-11-29T14:59:01.000Z"
+      },
+      {
+        "id": 2970,
+        "views": 8280,
+        "publishedAt": "2026-11-29T06:59:01.000Z"
+      },
+      {
+        "id": 2969,
+        "views": 8840,
+        "publishedAt": "2026-11-28T13:55:05.000Z"
+      },
+      {
+        "id": 2968,
+        "views": 8640,
+        "publishedAt": "2026-11-28T07:55:41.000Z"
+      },
+      {
+        "id": 2967,
+        "views": 8490,
+        "publishedAt": "2026-11-27T16:15:34.000Z"
+      },
+      {
+        "id": 2966,
+        "views": 9250,
+        "publishedAt": "2026-11-27T08:34:57.000Z"
+      },
+      {
+        "id": 2964,
+        "views": 8730,
+        "publishedAt": "2026-11-26T15:59:01.000Z"
+      },
+      {
+        "id": 2961,
+        "views": 9150,
+        "publishedAt": "2026-11-26T06:59:01.000Z"
+      },
+      {
+        "id": 2960,
+        "views": 9160,
+        "publishedAt": "2026-11-25T12:50:22.000Z"
+      },
+      {
+        "id": 2959,
+        "views": 9810,
+        "publishedAt": "2026-11-25T06:13:29.000Z"
+      },
+      {
+        "id": 2958,
+        "views": 10200,
+        "publishedAt": "2026-11-24T17:24:18.000Z"
+      },
+      {
+        "id": 2956,
+        "views": 10500,
+        "publishedAt": "2026-11-24T06:29:00.000Z"
+      },
+      {
+        "id": 2955,
+        "views": 10100,
+        "publishedAt": "2026-11-23T07:59:01.000Z"
+      },
+      {
+        "id": 2954,
+        "views": 11000,
+        "publishedAt": "2026-11-22T17:03:30.000Z"
+      },
+      {
+        "id": 2953,
+        "views": 10700,
+        "publishedAt": "2026-11-22T10:39:22.000Z"
+      },
+      {
+        "id": 2952,
+        "views": 10900,
+        "publishedAt": "2026-11-21T18:20:06.000Z"
+      },
+      {
+        "id": 2951,
+        "views": 10900,
+        "publishedAt": "2026-11-21T11:03:16.000Z"
+      },
+      {
+        "id": 2950,
+        "views": 11100,
+        "publishedAt": "2026-11-20T19:00:12.000Z"
+      },
+      {
+        "id": 2944,
+        "views": 11300,
+        "publishedAt": "2026-11-20T07:36:58.000Z"
+      }
+    ]
+  },
+  "blyadotatwo": {
+    "source": "telegram-public",
+    "publicHandle": "BlyaDotaTwo",
+    "fetchedAt": "2026-11-30T07:37:30.149Z",
+    "count": 20,
+    "average": 5228,
+    "median": 5255,
+    "min": 2660,
+    "max": 7390,
+    "posts": [
+      {
+        "id": 3731,
+        "views": 2660,
+        "publishedAt": "2026-11-30T00:16:30.000Z"
+      },
+      {
+        "id": 3730,
+        "views": 3250,
+        "publishedAt": "2026-11-29T21:25:45.000Z"
+      },
+      {
+        "id": 3729,
+        "views": 4220,
+        "publishedAt": "2026-11-29T14:21:34.000Z"
+      },
+      {
+        "id": 3728,
+        "views": 4110,
+        "publishedAt": "2026-11-29T13:43:40.000Z"
+      },
+      {
+        "id": 3727,
+        "views": 4250,
+        "publishedAt": "2026-11-28T09:45:47.000Z"
+      },
+      {
+        "id": 3726,
+        "views": 4470,
+        "publishedAt": "2026-11-27T09:05:23.000Z"
+      },
+      {
+        "id": 3724,
+        "views": 4550,
+        "publishedAt": "2026-11-27T02:37:29.000Z"
+      },
+      {
+        "id": 3723,
+        "views": 5040,
+        "publishedAt": "2026-11-26T17:48:34.000Z"
+      },
+      {
+        "id": 3720,
+        "views": 5160,
+        "publishedAt": "2026-11-26T13:54:02.000Z"
+      },
+      {
+        "id": 3717,
+        "views": 4910,
+        "publishedAt": "2026-11-26T06:03:10.000Z"
+      },
+      {
+        "id": 3715,
+        "views": 5950,
+        "publishedAt": "2026-11-25T16:20:20.000Z"
+      },
+      {
+        "id": 3712,
+        "views": 5350,
+        "publishedAt": "2026-11-25T11:23:10.000Z"
+      },
+      {
+        "id": 3711,
+        "views": 5380,
+        "publishedAt": "2026-11-25T10:22:43.000Z"
+      },
+      {
+        "id": 3709,
+        "views": 6040,
+        "publishedAt": "2026-11-25T06:43:41.000Z"
+      },
+      {
+        "id": 3708,
+        "views": 6990,
+        "publishedAt": "2026-11-24T15:30:47.000Z"
+      },
+      {
+        "id": 3702,
+        "views": 6790,
+        "publishedAt": "2026-11-23T15:55:42.000Z"
+      },
+      {
+        "id": 3700,
+        "views": 5700,
+        "publishedAt": "2026-11-23T14:53:41.000Z"
+      },
+      {
+        "id": 3699,
+        "views": 5700,
+        "publishedAt": "2026-11-23T13:40:32.000Z"
+      },
+      {
+        "id": 3698,
+        "views": 6650,
+        "publishedAt": "2026-11-23T10:37:06.000Z"
+      },
+      {
+        "id": 3696,
+        "views": 7390,
+        "publishedAt": "2026-11-22T11:29:30.000Z"
+      }
+    ]
+  },
+  "csgo_russ": {
+    "source": "telegram-public",
+    "publicHandle": "csgo_russ",
+    "fetchedAt": "2026-11-30T07:37:29.721Z",
+    "count": 20,
+    "average": 10041,
+    "median": 10700,
+    "min": 1220,
+    "max": 10900,
+    "posts": [
+      {
+        "id": 41836,
+        "views": 1220,
+        "publishedAt": "2026-11-30T05:55:18.000Z"
+      },
+      {
+        "id": 41835,
+        "views": 7420,
+        "publishedAt": "2026-11-29T19:55:18.000Z"
+      },
+      {
+        "id": 41834,
+        "views": 9570,
+        "publishedAt": "2026-11-29T16:23:18.000Z"
+      },
+      {
+        "id": 41833,
+        "views": 10600,
+        "publishedAt": "2026-11-29T12:47:18.000Z"
+      },
+      {
+        "id": 41832,
+        "views": 10600,
+        "publishedAt": "2026-11-29T09:23:18.000Z"
+      },
+      {
+        "id": 41831,
+        "views": 10600,
+        "publishedAt": "2026-11-29T05:55:18.000Z"
+      },
+      {
+        "id": 41830,
+        "views": 10700,
+        "publishedAt": "2026-11-28T19:54:18.000Z"
+      },
+      {
+        "id": 41829,
+        "views": 10700,
+        "publishedAt": "2026-11-28T16:23:18.000Z"
+      },
+      {
+        "id": 41828,
+        "views": 10800,
+        "publishedAt": "2026-11-28T12:45:18.000Z"
+      },
+      {
+        "id": 41827,
+        "views": 10800,
+        "publishedAt": "2026-11-28T09:22:18.000Z"
+      },
+      {
+        "id": 41826,
+        "views": 10700,
+        "publishedAt": "2026-11-28T06:33:18.000Z"
+      },
+      {
+        "id": 41825,
+        "views": 10700,
+        "publishedAt": "2026-11-27T19:56:19.000Z"
+      },
+      {
+        "id": 41824,
+        "views": 10800,
+        "publishedAt": "2026-11-27T16:21:19.000Z"
+      },
+      {
+        "id": 41823,
+        "views": 10700,
+        "publishedAt": "2026-11-27T12:47:19.000Z"
+      },
+      {
+        "id": 41822,
+        "views": 10700,
+        "publishedAt": "2026-11-27T11:40:01.000Z"
+      },
+      {
+        "id": 41821,
+        "views": 10800,
+        "publishedAt": "2026-11-27T09:21:19.000Z"
+      },
+      {
+        "id": 41820,
+        "views": 10800,
+        "publishedAt": "2026-11-27T06:31:19.000Z"
+      },
+      {
+        "id": 41819,
+        "views": 10900,
+        "publishedAt": "2026-11-26T19:55:19.000Z"
+      },
+      {
+        "id": 41818,
+        "views": 10900,
+        "publishedAt": "2026-11-26T16:25:19.000Z"
+      },
+      {
+        "id": 41817,
+        "views": 10800,
+        "publishedAt": "2026-11-26T12:55:59.000Z"
+      }
+    ]
+  },
+  "csgoafk": {
+    "source": "telegram-public",
+    "publicHandle": "CSGOAFK",
+    "fetchedAt": "2026-11-30T07:37:29.614Z",
+    "count": 20,
+    "average": 2801,
+    "median": 2885,
+    "min": 1290,
+    "max": 4270,
+    "posts": [
+      {
+        "id": 16293,
+        "views": 1290,
+        "publishedAt": "2026-11-28T17:58:30.000Z"
+      },
+      {
+        "id": 16292,
+        "views": 1640,
+        "publishedAt": "2026-11-27T19:01:42.000Z"
+      },
+      {
+        "id": 16291,
+        "views": 1470,
+        "publishedAt": "2026-11-27T15:01:01.000Z"
+      },
+      {
+        "id": 16290,
+        "views": 1570,
+        "publishedAt": "2026-11-26T14:28:21.000Z"
+      },
+      {
+        "id": 16289,
+        "views": 1740,
+        "publishedAt": "2026-11-25T15:17:43.000Z"
+      },
+      {
+        "id": 16288,
+        "views": 1880,
+        "publishedAt": "2026-11-25T06:09:02.000Z"
+      },
+      {
+        "id": 16287,
+        "views": 2290,
+        "publishedAt": "2026-11-23T13:42:47.000Z"
+      },
+      {
+        "id": 16286,
+        "views": 2390,
+        "publishedAt": "2026-11-22T16:06:25.000Z"
+      },
+      {
+        "id": 16285,
+        "views": 3670,
+        "publishedAt": "2026-11-17T18:38:42.000Z"
+      },
+      {
+        "id": 16284,
+        "views": 3580,
+        "publishedAt": "2026-11-17T08:05:14.000Z"
+      },
+      {
+        "id": 16283,
+        "views": 4120,
+        "publishedAt": "2026-11-14T20:35:41.000Z"
+      },
+      {
+        "id": 16282,
+        "views": 4270,
+        "publishedAt": "2026-11-11T19:23:10.000Z"
+      },
+      {
+        "id": 16281,
+        "views": 3560,
+        "publishedAt": "2026-11-11T17:51:04.000Z"
+      },
+      {
+        "id": 16279,
+        "views": 3880,
+        "publishedAt": "2026-11-10T14:38:13.000Z"
+      },
+      {
+        "id": 16278,
+        "views": 3680,
+        "publishedAt": "2026-11-08T19:29:32.000Z"
+      },
+      {
+        "id": 16277,
+        "views": 3460,
+        "publishedAt": "2026-11-07T16:41:47.000Z"
+      },
+      {
+        "id": 16276,
+        "views": 3320,
+        "publishedAt": "2026-11-06T15:05:53.000Z"
+      },
+      {
+        "id": 16275,
+        "views": 3150,
+        "publishedAt": "2026-11-05T18:18:44.000Z"
+      },
+      {
+        "id": 16274,
+        "views": 2620,
+        "publishedAt": "2026-11-04T17:14:19.000Z"
+      },
+      {
+        "id": 16273,
+        "views": 2440,
+        "publishedAt": "2026-11-04T10:01:13.000Z"
+      }
+    ]
+  },
+  "csgoppa": {
+    "source": "telegram-public",
+    "publicHandle": "csgoppa",
+    "fetchedAt": "2026-11-30T07:37:29.828Z",
+    "count": 9,
+    "average": 5804,
+    "median": 5880,
+    "min": 4730,
+    "max": 6210,
+    "posts": [
+      {
+        "id": 3099,
+        "views": 4730,
+        "publishedAt": "2026-11-29T10:39:31.000Z"
+      },
+      {
+        "id": 3097,
+        "views": 5710,
+        "publishedAt": "2026-11-28T17:06:13.000Z"
+      },
+      {
+        "id": 3095,
+        "views": 5780,
+        "publishedAt": "2026-11-28T15:05:08.000Z"
+      },
+      {
+        "id": 3094,
+        "views": 5720,
+        "publishedAt": "2026-11-28T12:37:39.000Z"
+      },
+      {
+        "id": 3092,
+        "views": 5880,
+        "publishedAt": "2026-11-28T08:44:50.000Z"
+      },
+      {
+        "id": 3091,
+        "views": 6060,
+        "publishedAt": "2026-11-27T18:15:49.000Z"
+      },
+      {
+        "id": 3090,
+        "views": 6040,
+        "publishedAt": "2026-11-27T16:50:48.000Z"
+      },
+      {
+        "id": 3087,
+        "views": 6110,
+        "publishedAt": "2026-11-27T13:34:57.000Z"
+      },
+      {
+        "id": 3078,
+        "views": 6210,
+        "publishedAt": "2026-11-27T11:11:49.000Z"
+      }
+    ]
+  },
+  "cyberdoto": {
+    "source": "telegram-public",
+    "publicHandle": "CyberDOTO",
+    "fetchedAt": "2026-11-30T07:37:30.225Z",
+    "count": 13,
+    "average": 4379,
+    "median": 4650,
+    "min": 1240,
+    "max": 5050,
+    "posts": [
+      {
+        "id": 11814,
+        "views": 1240,
+        "publishedAt": "2026-11-30T06:27:59.000Z"
+      },
+      {
+        "id": 11813,
+        "views": 4650,
+        "publishedAt": "2026-11-29T17:55:34.000Z"
+      },
+      {
+        "id": 11812,
+        "views": 4350,
+        "publishedAt": "2026-11-29T17:00:12.000Z"
+      },
+      {
+        "id": 11811,
+        "views": 3970,
+        "publishedAt": "2026-11-29T16:00:13.000Z"
+      },
+      {
+        "id": 11810,
+        "views": 4100,
+        "publishedAt": "2026-11-29T15:25:38.000Z"
+      },
+      {
+        "id": 11809,
+        "views": 4200,
+        "publishedAt": "2026-11-29T14:13:55.000Z"
+      },
+      {
+        "id": 11808,
+        "views": 4560,
+        "publishedAt": "2026-11-29T12:09:57.000Z"
+      },
+      {
+        "id": 11807,
+        "views": 4760,
+        "publishedAt": "2026-11-29T10:19:38.000Z"
+      },
+      {
+        "id": 11806,
+        "views": 4950,
+        "publishedAt": "2026-11-29T08:23:21.000Z"
+      },
+      {
+        "id": 11805,
+        "views": 5040,
+        "publishedAt": "2026-11-29T06:42:50.000Z"
+      },
+      {
+        "id": 11804,
+        "views": 5040,
+        "publishedAt": "2026-11-28T18:47:44.000Z"
+      },
+      {
+        "id": 11803,
+        "views": 5020,
+        "publishedAt": "2026-11-28T17:10:29.000Z"
+      },
+      {
+        "id": 11793,
+        "views": 5050,
+        "publishedAt": "2026-11-28T16:09:01.000Z"
+      }
+    ]
+  },
+  "daibash": {
+    "source": "telegram-public",
+    "publicHandle": "DaiBash",
+    "fetchedAt": "2026-11-30T07:37:29.531Z",
+    "count": 19,
+    "average": 5709,
+    "median": 5770,
+    "min": 4040,
+    "max": 7310,
+    "posts": [
+      {
+        "id": 3349,
+        "views": 4040,
+        "publishedAt": "2026-11-29T20:09:18.000Z"
+      },
+      {
+        "id": 3348,
+        "views": 4800,
+        "publishedAt": "2026-11-29T16:10:41.000Z"
+      },
+      {
+        "id": 3346,
+        "views": 5100,
+        "publishedAt": "2026-11-29T11:35:33.000Z"
+      },
+      {
+        "id": 3345,
+        "views": 5250,
+        "publishedAt": "2026-11-29T07:15:37.000Z"
+      },
+      {
+        "id": 3343,
+        "views": 5450,
+        "publishedAt": "2026-11-28T16:47:25.000Z"
+      },
+      {
+        "id": 3342,
+        "views": 5680,
+        "publishedAt": "2026-11-28T14:50:41.000Z"
+      },
+      {
+        "id": 3341,
+        "views": 5740,
+        "publishedAt": "2026-11-27T17:05:49.000Z"
+      },
+      {
+        "id": 3340,
+        "views": 5770,
+        "publishedAt": "2026-11-27T10:33:01.000Z"
+      },
+      {
+        "id": 3339,
+        "views": 5670,
+        "publishedAt": "2026-11-27T08:59:01.000Z"
+      },
+      {
+        "id": 3338,
+        "views": 5800,
+        "publishedAt": "2026-11-27T02:28:42.000Z"
+      },
+      {
+        "id": 3337,
+        "views": 6060,
+        "publishedAt": "2026-11-26T20:38:01.000Z"
+      },
+      {
+        "id": 3336,
+        "views": 5940,
+        "publishedAt": "2026-11-26T18:59:01.000Z"
+      },
+      {
+        "id": 3335,
+        "views": 5930,
+        "publishedAt": "2026-11-26T18:02:01.000Z"
+      },
+      {
+        "id": 3333,
+        "views": 5550,
+        "publishedAt": "2026-11-26T15:36:01.000Z"
+      },
+      {
+        "id": 3331,
+        "views": 5820,
+        "publishedAt": "2026-11-26T13:31:01.000Z"
+      },
+      {
+        "id": 3329,
+        "views": 5770,
+        "publishedAt": "2026-11-26T08:59:58.000Z"
+      },
+      {
+        "id": 3328,
+        "views": 6330,
+        "publishedAt": "2026-11-25T16:17:01.000Z"
+      },
+      {
+        "id": 3327,
+        "views": 6470,
+        "publishedAt": "2026-11-25T10:18:59.000Z"
+      },
+      {
+        "id": 3326,
+        "views": 7310,
+        "publishedAt": "2026-11-25T06:02:56.000Z"
+      }
+    ]
+  },
+  "de_lowtab": {
+    "source": "telegram-public",
+    "publicHandle": "de_lowtab",
+    "fetchedAt": "2026-11-30T07:37:29.808Z",
+    "count": 15,
+    "average": 1981,
+    "median": 2040,
+    "min": 1270,
+    "max": 2470,
+    "posts": [
+      {
+        "id": 3975,
+        "views": 1270,
+        "publishedAt": "2026-11-29T16:02:13.000Z"
+      },
+      {
+        "id": 3974,
+        "views": 1460,
+        "publishedAt": "2026-11-29T13:57:08.000Z"
+      },
+      {
+        "id": 3973,
+        "views": 1680,
+        "publishedAt": "2026-11-29T10:35:01.000Z"
+      },
+      {
+        "id": 3972,
+        "views": 2050,
+        "publishedAt": "2026-11-28T18:00:26.000Z"
+      },
+      {
+        "id": 3971,
+        "views": 2010,
+        "publishedAt": "2026-11-28T15:06:24.000Z"
+      },
+      {
+        "id": 3969,
+        "views": 1860,
+        "publishedAt": "2026-11-28T08:32:19.000Z"
+      },
+      {
+        "id": 3966,
+        "views": 2040,
+        "publishedAt": "2026-11-27T19:50:35.000Z"
+      },
+      {
+        "id": 3965,
+        "views": 1970,
+        "publishedAt": "2026-11-27T15:50:27.000Z"
+      },
+      {
+        "id": 3964,
+        "views": 1800,
+        "publishedAt": "2026-11-27T15:10:11.000Z"
+      },
+      {
+        "id": 3963,
+        "views": 2080,
+        "publishedAt": "2026-11-27T12:05:02.000Z"
+      },
+      {
+        "id": 3962,
+        "views": 2270,
+        "publishedAt": "2026-11-26T17:05:04.000Z"
+      },
+      {
+        "id": 3961,
+        "views": 2140,
+        "publishedAt": "2026-11-26T17:00:36.000Z"
+      },
+      {
+        "id": 3960,
+        "views": 2150,
+        "publishedAt": "2026-11-26T15:38:38.000Z"
+      },
+      {
+        "id": 3958,
+        "views": 2470,
+        "publishedAt": "2026-11-25T18:33:27.000Z"
+      },
+      {
+        "id": 3953,
+        "views": 2470,
+        "publishedAt": "2026-11-25T16:03:29.000Z"
+      }
+    ]
+  },
+  "defox_nl": {
+    "source": "telegram-public",
+    "publicHandle": "defox_nl",
+    "fetchedAt": "2026-11-30T07:37:30.670Z",
+    "count": 20,
+    "average": 2241,
+    "median": 2380,
+    "min": 1390,
+    "max": 2850,
+    "posts": [
+      {
+        "id": 5908,
+        "views": 1390,
+        "publishedAt": "2026-11-29T13:19:22.000Z"
+      },
+      {
+        "id": 5907,
+        "views": 1570,
+        "publishedAt": "2026-11-28T16:46:00.000Z"
+      },
+      {
+        "id": 5906,
+        "views": 1560,
+        "publishedAt": "2026-11-28T08:22:02.000Z"
+      },
+      {
+        "id": 5905,
+        "views": 1640,
+        "publishedAt": "2026-11-27T10:11:08.000Z"
+      },
+      {
+        "id": 5904,
+        "views": 1670,
+        "publishedAt": "2026-11-27T07:42:42.000Z"
+      },
+      {
+        "id": 5903,
+        "views": 1800,
+        "publishedAt": "2026-11-26T18:18:25.000Z"
+      },
+      {
+        "id": 5902,
+        "views": 1910,
+        "publishedAt": "2026-11-26T09:39:45.000Z"
+      },
+      {
+        "id": 5901,
+        "views": 1820,
+        "publishedAt": "2026-11-26T07:02:32.000Z"
+      },
+      {
+        "id": 5900,
+        "views": 2700,
+        "publishedAt": "2026-11-23T14:51:33.000Z"
+      },
+      {
+        "id": 5899,
+        "views": 2760,
+        "publishedAt": "2026-11-22T16:39:21.000Z"
+      },
+      {
+        "id": 5898,
+        "views": 2690,
+        "publishedAt": "2026-11-22T13:15:16.000Z"
+      },
+      {
+        "id": 5897,
+        "views": 2620,
+        "publishedAt": "2026-11-22T10:44:16.000Z"
+      },
+      {
+        "id": 5896,
+        "views": 2800,
+        "publishedAt": "2026-11-20T08:12:28.000Z"
+      },
+      {
+        "id": 5895,
+        "views": 2850,
+        "publishedAt": "2026-11-19T10:05:24.000Z"
+      },
+      {
+        "id": 5894,
+        "views": 2720,
+        "publishedAt": "2026-11-18T17:05:11.000Z"
+      },
+      {
+        "id": 5893,
+        "views": 2660,
+        "publishedAt": "2026-11-18T13:36:27.000Z"
+      },
+      {
+        "id": 5892,
+        "views": 2760,
+        "publishedAt": "2026-11-17T10:26:10.000Z"
+      },
+      {
+        "id": 5891,
+        "views": 2560,
+        "publishedAt": "2026-11-16T12:02:54.000Z"
+      },
+      {
+        "id": 5890,
+        "views": 2130,
+        "publishedAt": "2026-11-15T13:15:24.000Z"
+      },
+      {
+        "id": 5889,
+        "views": 2200,
+        "publishedAt": "2026-11-15T08:56:37.000Z"
+      }
+    ]
+  },
+  "dekuk1dd": {
+    "source": "telegram-public",
+    "publicHandle": "dekuk1dd",
+    "fetchedAt": "2026-11-30T07:37:29.994Z",
+    "count": 19,
+    "average": 3413,
+    "median": 2840,
+    "min": 1280,
+    "max": 5570,
+    "posts": [
+      {
+        "id": 2961,
+        "views": 1280,
+        "publishedAt": "2026-11-29T09:19:57.000Z"
+      },
+      {
+        "id": 2959,
+        "views": 1690,
+        "publishedAt": "2026-11-27T21:56:09.000Z"
+      },
+      {
+        "id": 2958,
+        "views": 1660,
+        "publishedAt": "2026-11-27T20:06:50.000Z"
+      },
+      {
+        "id": 2956,
+        "views": 1950,
+        "publishedAt": "2026-11-26T20:00:14.000Z"
+      },
+      {
+        "id": 2953,
+        "views": 2320,
+        "publishedAt": "2026-11-25T20:52:28.000Z"
+      },
+      {
+        "id": 2951,
+        "views": 2370,
+        "publishedAt": "2026-11-25T16:16:26.000Z"
+      },
+      {
+        "id": 2948,
+        "views": 2330,
+        "publishedAt": "2026-11-24T18:57:13.000Z"
+      },
+      {
+        "id": 2945,
+        "views": 2490,
+        "publishedAt": "2026-11-23T15:42:47.000Z"
+      },
+      {
+        "id": 2940,
+        "views": 2640,
+        "publishedAt": "2026-11-22T12:45:50.000Z"
+      },
+      {
+        "id": 2937,
+        "views": 2860,
+        "publishedAt": "2026-11-21T16:31:23.000Z"
+      },
+      {
+        "id": 2936,
+        "views": 2840,
+        "publishedAt": "2026-11-20T17:24:24.000Z"
+      },
+      {
+        "id": 2917,
+        "views": 3860,
+        "publishedAt": "2026-11-15T07:06:18.000Z"
+      },
+      {
+        "id": 2911,
+        "views": 4580,
+        "publishedAt": "2026-11-11T20:01:22.000Z"
+      },
+      {
+        "id": 2903,
+        "views": 5190,
+        "publishedAt": "2026-11-06T15:56:15.000Z"
+      },
+      {
+        "id": 2896,
+        "views": 5570,
+        "publishedAt": "2026-11-03T14:08:52.000Z"
+      },
+      {
+        "id": 2895,
+        "views": 4900,
+        "publishedAt": "2026-11-03T07:33:15.000Z"
+      },
+      {
+        "id": 2883,
+        "views": 5570,
+        "publishedAt": "2026-10-31T10:56:28.000Z"
+      },
+      {
+        "id": 2880,
+        "views": 5300,
+        "publishedAt": "2026-10-29T21:08:02.000Z"
+      },
+      {
+        "id": 2877,
+        "views": 5450,
+        "publishedAt": "2026-10-29T05:39:04.000Z"
+      }
+    ]
+  },
+  "dontepan": {
+    "source": "telegram-public",
+    "publicHandle": "DONTEPAN",
+    "fetchedAt": "2026-11-30T07:37:30.103Z",
+    "count": 19,
+    "average": 21636,
+    "median": 22600,
+    "min": 5480,
+    "max": 25200,
+    "posts": [
+      {
+        "id": 2966,
+        "views": 5480,
+        "publishedAt": "2026-11-30T06:49:09.000Z"
+      },
+      {
+        "id": 2965,
+        "views": 18000,
+        "publishedAt": "2026-11-30T00:11:27.000Z"
+      },
+      {
+        "id": 2964,
+        "views": 22100,
+        "publishedAt": "2026-11-29T15:17:47.000Z"
+      },
+      {
+        "id": 2963,
+        "views": 22500,
+        "publishedAt": "2026-11-29T12:01:49.000Z"
+      },
+      {
+        "id": 2962,
+        "views": 22400,
+        "publishedAt": "2026-11-29T09:39:10.000Z"
+      },
+      {
+        "id": 2961,
+        "views": 23000,
+        "publishedAt": "2026-11-28T18:35:07.000Z"
+      },
+      {
+        "id": 2960,
+        "views": 22600,
+        "publishedAt": "2026-11-28T09:56:25.000Z"
+      },
+      {
+        "id": 2959,
+        "views": 21300,
+        "publishedAt": "2026-11-28T07:36:34.000Z"
+      },
+      {
+        "id": 2958,
+        "views": 23000,
+        "publishedAt": "2026-11-27T15:50:22.000Z"
+      },
+      {
+        "id": 2957,
+        "views": 22400,
+        "publishedAt": "2026-11-27T10:50:07.000Z"
+      },
+      {
+        "id": 2956,
+        "views": 22700,
+        "publishedAt": "2026-11-27T08:01:19.000Z"
+      },
+      {
+        "id": 2954,
+        "views": 22900,
+        "publishedAt": "2026-11-26T18:34:59.000Z"
+      },
+      {
+        "id": 2953,
+        "views": 22300,
+        "publishedAt": "2026-11-26T18:22:52.000Z"
+      },
+      {
+        "id": 2952,
+        "views": 23000,
+        "publishedAt": "2026-11-26T15:08:14.000Z"
+      },
+      {
+        "id": 2951,
+        "views": 23800,
+        "publishedAt": "2026-11-26T14:50:58.000Z"
+      },
+      {
+        "id": 2950,
+        "views": 22600,
+        "publishedAt": "2026-11-26T14:42:01.000Z"
+      },
+      {
+        "id": 2948,
+        "views": 23400,
+        "publishedAt": "2026-11-26T13:42:03.000Z"
+      },
+      {
+        "id": 2947,
+        "views": 22400,
+        "publishedAt": "2026-11-26T09:36:10.000Z"
+      },
+      {
+        "id": 2946,
+        "views": 25200,
+        "publishedAt": "2026-11-26T05:32:06.000Z"
+      }
+    ]
+  },
+  "dota_dm_spam": {
+    "source": "telegram-public",
+    "publicHandle": "DOTA_DM_SPAM",
+    "fetchedAt": "2026-11-30T07:37:30.260Z",
+    "count": 20,
+    "average": 6688,
+    "median": 6780,
+    "min": 4070,
+    "max": 8540,
+    "posts": [
+      {
+        "id": 20339,
+        "views": 4070,
+        "publishedAt": "2026-11-30T02:17:29.000Z"
+      },
+      {
+        "id": 20338,
+        "views": 4090,
+        "publishedAt": "2026-11-30T02:15:46.000Z"
+      },
+      {
+        "id": 20337,
+        "views": 6310,
+        "publishedAt": "2026-11-29T12:48:56.000Z"
+      },
+      {
+        "id": 20336,
+        "views": 6450,
+        "publishedAt": "2026-11-29T12:33:32.000Z"
+      },
+      {
+        "id": 20335,
+        "views": 6900,
+        "publishedAt": "2026-11-29T03:16:19.000Z"
+      },
+      {
+        "id": 20334,
+        "views": 6760,
+        "publishedAt": "2026-11-29T03:15:10.000Z"
+      },
+      {
+        "id": 20333,
+        "views": 6680,
+        "publishedAt": "2026-11-29T02:34:12.000Z"
+      },
+      {
+        "id": 20332,
+        "views": 6450,
+        "publishedAt": "2026-11-29T02:32:48.000Z"
+      },
+      {
+        "id": 20331,
+        "views": 6500,
+        "publishedAt": "2026-11-29T00:57:14.000Z"
+      },
+      {
+        "id": 20330,
+        "views": 6320,
+        "publishedAt": "2026-11-29T00:50:52.000Z"
+      },
+      {
+        "id": 20329,
+        "views": 6800,
+        "publishedAt": "2026-11-28T17:23:46.000Z"
+      },
+      {
+        "id": 20328,
+        "views": 6660,
+        "publishedAt": "2026-11-28T17:21:49.000Z"
+      },
+      {
+        "id": 20327,
+        "views": 6890,
+        "publishedAt": "2026-11-28T15:41:35.000Z"
+      },
+      {
+        "id": 20326,
+        "views": 6850,
+        "publishedAt": "2026-11-28T15:41:15.000Z"
+      },
+      {
+        "id": 20325,
+        "views": 7210,
+        "publishedAt": "2026-11-28T05:48:41.000Z"
+      },
+      {
+        "id": 20324,
+        "views": 7090,
+        "publishedAt": "2026-11-28T05:45:37.000Z"
+      },
+      {
+        "id": 20323,
+        "views": 7440,
+        "publishedAt": "2026-11-27T21:26:28.000Z"
+      },
+      {
+        "id": 20322,
+        "views": 7400,
+        "publishedAt": "2026-11-27T21:26:24.000Z"
+      },
+      {
+        "id": 20321,
+        "views": 8540,
+        "publishedAt": "2026-11-26T05:57:33.000Z"
+      },
+      {
+        "id": 20320,
+        "views": 8350,
+        "publishedAt": "2026-11-26T05:55:51.000Z"
+      }
+    ]
+  },
+  "dota2crownfall": {
+    "source": "telegram-public",
+    "publicHandle": "Dota2Crownfall",
+    "fetchedAt": "2026-11-30T07:37:29.966Z",
+    "count": 20,
+    "average": 31335,
+    "median": 30550,
+    "min": 19400,
+    "max": 39800,
+    "posts": [
+      {
+        "id": 3860,
+        "views": 19400,
+        "publishedAt": "2026-11-30T02:20:22.000Z"
+      },
+      {
+        "id": 3859,
+        "views": 20200,
+        "publishedAt": "2026-11-30T02:10:01.000Z"
+      },
+      {
+        "id": 3858,
+        "views": 25600,
+        "publishedAt": "2026-11-29T16:50:07.000Z"
+      },
+      {
+        "id": 3857,
+        "views": 27600,
+        "publishedAt": "2026-11-29T10:00:01.000Z"
+      },
+      {
+        "id": 3856,
+        "views": 28500,
+        "publishedAt": "2026-11-28T18:55:01.000Z"
+      },
+      {
+        "id": 3855,
+        "views": 28600,
+        "publishedAt": "2026-11-28T09:56:49.000Z"
+      },
+      {
+        "id": 3854,
+        "views": 27600,
+        "publishedAt": "2026-11-28T08:30:21.000Z"
+      },
+      {
+        "id": 3853,
+        "views": 28800,
+        "publishedAt": "2026-11-27T15:40:04.000Z"
+      },
+      {
+        "id": 3852,
+        "views": 29400,
+        "publishedAt": "2026-11-27T08:05:38.000Z"
+      },
+      {
+        "id": 3850,
+        "views": 29500,
+        "publishedAt": "2026-11-26T18:10:01.000Z"
+      },
+      {
+        "id": 3847,
+        "views": 32300,
+        "publishedAt": "2026-11-26T05:45:04.000Z"
+      },
+      {
+        "id": 3846,
+        "views": 31600,
+        "publishedAt": "2026-11-25T17:35:17.000Z"
+      },
+      {
+        "id": 3843,
+        "views": 34200,
+        "publishedAt": "2026-11-25T06:32:28.000Z"
+      },
+      {
+        "id": 3842,
+        "views": 37000,
+        "publishedAt": "2026-11-24T23:50:01.000Z"
+      },
+      {
+        "id": 3841,
+        "views": 36400,
+        "publishedAt": "2026-11-24T23:33:42.000Z"
+      },
+      {
+        "id": 3838,
+        "views": 38500,
+        "publishedAt": "2026-11-24T13:03:43.000Z"
+      },
+      {
+        "id": 3836,
+        "views": 36100,
+        "publishedAt": "2026-11-24T05:10:17.000Z"
+      },
+      {
+        "id": 3835,
+        "views": 37100,
+        "publishedAt": "2026-11-23T16:04:51.000Z"
+      },
+      {
+        "id": 3833,
+        "views": 38500,
+        "publishedAt": "2026-11-22T17:35:05.000Z"
+      },
+      {
+        "id": 3832,
+        "views": 39800,
+        "publishedAt": "2026-11-22T15:25:19.000Z"
+      }
+    ]
+  },
+  "dotairy": {
+    "source": "telegram-public",
+    "publicHandle": "dotairy",
+    "fetchedAt": "2026-11-30T07:37:30.048Z",
+    "count": 18,
+    "average": 46489,
+    "median": 45500,
+    "min": 30200,
+    "max": 56400,
+    "posts": [
+      {
+        "id": 5056,
+        "views": 30200,
+        "publishedAt": "2026-11-29T22:30:29.000Z"
+      },
+      {
+        "id": 5055,
+        "views": 38800,
+        "publishedAt": "2026-11-29T13:00:31.000Z"
+      },
+      {
+        "id": 5052,
+        "views": 41100,
+        "publishedAt": "2026-11-29T07:00:28.000Z"
+      },
+      {
+        "id": 5051,
+        "views": 42600,
+        "publishedAt": "2026-11-28T15:00:59.000Z"
+      },
+      {
+        "id": 5050,
+        "views": 43900,
+        "publishedAt": "2026-11-28T06:00:48.000Z"
+      },
+      {
+        "id": 5049,
+        "views": 44600,
+        "publishedAt": "2026-11-27T13:12:22.000Z"
+      },
+      {
+        "id": 5048,
+        "views": 43900,
+        "publishedAt": "2026-11-27T11:07:08.000Z"
+      },
+      {
+        "id": 5047,
+        "views": 43700,
+        "publishedAt": "2026-11-27T05:04:52.000Z"
+      },
+      {
+        "id": 5046,
+        "views": 44500,
+        "publishedAt": "2026-11-26T14:41:25.000Z"
+      },
+      {
+        "id": 5043,
+        "views": 46400,
+        "publishedAt": "2026-11-26T12:27:32.000Z"
+      },
+      {
+        "id": 5042,
+        "views": 47500,
+        "publishedAt": "2026-11-26T11:08:59.000Z"
+      },
+      {
+        "id": 5041,
+        "views": 48600,
+        "publishedAt": "2026-11-26T05:03:57.000Z"
+      },
+      {
+        "id": 5040,
+        "views": 52500,
+        "publishedAt": "2026-11-25T18:01:50.000Z"
+      },
+      {
+        "id": 5039,
+        "views": 56400,
+        "publishedAt": "2026-11-25T09:05:18.000Z"
+      },
+      {
+        "id": 5038,
+        "views": 56200,
+        "publishedAt": "2026-11-24T23:34:30.000Z"
+      },
+      {
+        "id": 5037,
+        "views": 56400,
+        "publishedAt": "2026-11-24T18:35:07.000Z"
+      },
+      {
+        "id": 5035,
+        "views": 50100,
+        "publishedAt": "2026-11-24T15:07:00.000Z"
+      },
+      {
+        "id": 5034,
+        "views": 49400,
+        "publishedAt": "2026-11-24T13:09:56.000Z"
+      }
+    ]
+  },
+  "dotamishka": {
+    "source": "telegram-public",
+    "publicHandle": "dotamishka",
+    "fetchedAt": "2026-11-30T07:37:30.434Z",
+    "count": 19,
+    "average": 2227,
+    "median": 2250,
+    "min": 1420,
+    "max": 2550,
+    "posts": [
+      {
+        "id": 2895,
+        "views": 1420,
+        "publishedAt": "2026-11-28T15:02:01.000Z"
+      },
+      {
+        "id": 2892,
+        "views": 2170,
+        "publishedAt": "2026-11-26T21:48:52.000Z"
+      },
+      {
+        "id": 2890,
+        "views": 2350,
+        "publishedAt": "2026-11-26T11:57:40.000Z"
+      },
+      {
+        "id": 2889,
+        "views": 2030,
+        "publishedAt": "2026-11-25T19:12:28.000Z"
+      },
+      {
+        "id": 2888,
+        "views": 2060,
+        "publishedAt": "2026-11-25T19:06:20.000Z"
+      },
+      {
+        "id": 2887,
+        "views": 2020,
+        "publishedAt": "2026-11-25T18:59:04.000Z"
+      },
+      {
+        "id": 2886,
+        "views": 2020,
+        "publishedAt": "2026-11-25T18:57:18.000Z"
+      },
+      {
+        "id": 2885,
+        "views": 2550,
+        "publishedAt": "2026-11-23T19:32:27.000Z"
+      },
+      {
+        "id": 2884,
+        "views": 2370,
+        "publishedAt": "2026-11-23T19:32:23.000Z"
+      },
+      {
+        "id": 2883,
+        "views": 2400,
+        "publishedAt": "2026-11-23T19:31:48.000Z"
+      },
+      {
+        "id": 2882,
+        "views": 2310,
+        "publishedAt": "2026-11-23T19:31:48.000Z"
+      },
+      {
+        "id": 2881,
+        "views": 2530,
+        "publishedAt": "2026-11-23T19:31:48.000Z"
+      },
+      {
+        "id": 2880,
+        "views": 2520,
+        "publishedAt": "2026-11-23T19:31:48.000Z"
+      },
+      {
+        "id": 2879,
+        "views": 2430,
+        "publishedAt": "2026-11-23T19:31:48.000Z"
+      },
+      {
+        "id": 2878,
+        "views": 2420,
+        "publishedAt": "2026-11-23T19:31:48.000Z"
+      },
+      {
+        "id": 2877,
+        "views": 2250,
+        "publishedAt": "2026-11-23T19:31:16.000Z"
+      },
+      {
+        "id": 2876,
+        "views": 2060,
+        "publishedAt": "2026-11-23T19:31:16.000Z"
+      },
+      {
+        "id": 2875,
+        "views": 2190,
+        "publishedAt": "2026-11-23T19:30:34.000Z"
+      },
+      {
+        "id": 2873,
+        "views": 2220,
+        "publishedAt": "2026-11-23T19:30:15.000Z"
+      }
+    ]
+  },
+  "dvachannel": {
+    "source": "telegram-public",
+    "publicHandle": "dvachannel",
+    "fetchedAt": "2026-11-30T07:37:31.149Z",
+    "count": 15,
+    "average": 94880,
+    "median": 96000,
+    "min": 39800,
+    "max": 128000,
+    "posts": [
+      {
+        "id": 194152,
+        "views": 39800,
+        "publishedAt": "2026-11-30T06:51:01.000Z"
+      },
+      {
+        "id": 194151,
+        "views": 60200,
+        "publishedAt": "2026-11-30T06:08:34.000Z"
+      },
+      {
+        "id": 194147,
+        "views": 68400,
+        "publishedAt": "2026-11-30T05:31:01.000Z"
+      },
+      {
+        "id": 194146,
+        "views": 75600,
+        "publishedAt": "2026-11-30T04:51:01.000Z"
+      },
+      {
+        "id": 194145,
+        "views": 84800,
+        "publishedAt": "2026-11-30T04:01:01.000Z"
+      },
+      {
+        "id": 194144,
+        "views": 89000,
+        "publishedAt": "2026-11-30T03:01:01.000Z"
+      },
+      {
+        "id": 194142,
+        "views": 93400,
+        "publishedAt": "2026-11-30T02:01:01.000Z"
+      },
+      {
+        "id": 194141,
+        "views": 96000,
+        "publishedAt": "2026-11-30T01:01:01.000Z"
+      },
+      {
+        "id": 194140,
+        "views": 100000,
+        "publishedAt": "2026-11-30T00:01:01.000Z"
+      },
+      {
+        "id": 194139,
+        "views": 109000,
+        "publishedAt": "2026-11-29T23:01:01.000Z"
+      },
+      {
+        "id": 194137,
+        "views": 108000,
+        "publishedAt": "2026-11-29T22:21:01.000Z"
+      },
+      {
+        "id": 194136,
+        "views": 120000,
+        "publishedAt": "2026-11-29T21:41:01.000Z"
+      },
+      {
+        "id": 194135,
+        "views": 124000,
+        "publishedAt": "2026-11-29T21:01:01.000Z"
+      },
+      {
+        "id": 194134,
+        "views": 127000,
+        "publishedAt": "2026-11-29T20:21:01.000Z"
+      },
+      {
+        "id": 194124,
+        "views": 128000,
+        "publishedAt": "2026-11-29T19:31:01.000Z"
+      }
+    ]
+  },
+  "dyy0u": {
+    "source": "telegram-public",
+    "publicHandle": "dyy0u",
+    "fetchedAt": "2026-11-30T07:37:29.941Z",
+    "count": 20,
+    "average": 2208,
+    "median": 2325,
+    "min": 1040,
+    "max": 3570,
+    "posts": [
+      {
+        "id": 11764,
+        "views": 1040,
+        "publishedAt": "2026-11-29T10:10:02.000Z"
+      },
+      {
+        "id": 11763,
+        "views": 1220,
+        "publishedAt": "2026-11-29T09:38:34.000Z"
+      },
+      {
+        "id": 11762,
+        "views": 1250,
+        "publishedAt": "2026-11-29T08:42:34.000Z"
+      },
+      {
+        "id": 11761,
+        "views": 1520,
+        "publishedAt": "2026-11-28T09:29:08.000Z"
+      },
+      {
+        "id": 11760,
+        "views": 1650,
+        "publishedAt": "2026-11-27T16:19:40.000Z"
+      },
+      {
+        "id": 11759,
+        "views": 1660,
+        "publishedAt": "2026-11-27T15:01:21.000Z"
+      },
+      {
+        "id": 11758,
+        "views": 1710,
+        "publishedAt": "2026-11-27T10:13:33.000Z"
+      },
+      {
+        "id": 11757,
+        "views": 2050,
+        "publishedAt": "2026-11-25T18:51:28.000Z"
+      },
+      {
+        "id": 11756,
+        "views": 2220,
+        "publishedAt": "2026-11-25T13:08:20.000Z"
+      },
+      {
+        "id": 11755,
+        "views": 2290,
+        "publishedAt": "2026-11-25T10:05:11.000Z"
+      },
+      {
+        "id": 11754,
+        "views": 2380,
+        "publishedAt": "2026-11-24T18:21:06.000Z"
+      },
+      {
+        "id": 11753,
+        "views": 2360,
+        "publishedAt": "2026-11-24T12:46:35.000Z"
+      },
+      {
+        "id": 11752,
+        "views": 2490,
+        "publishedAt": "2026-11-23T12:29:50.000Z"
+      },
+      {
+        "id": 11751,
+        "views": 2560,
+        "publishedAt": "2026-11-23T11:44:46.000Z"
+      },
+      {
+        "id": 11750,
+        "views": 2690,
+        "publishedAt": "2026-11-23T09:24:38.000Z"
+      },
+      {
+        "id": 11749,
+        "views": 2690,
+        "publishedAt": "2026-11-22T16:35:34.000Z"
+      },
+      {
+        "id": 11748,
+        "views": 2850,
+        "publishedAt": "2026-11-22T15:48:21.000Z"
+      },
+      {
+        "id": 11747,
+        "views": 2880,
+        "publishedAt": "2026-11-21T13:07:10.000Z"
+      },
+      {
+        "id": 11746,
+        "views": 3070,
+        "publishedAt": "2026-11-20T19:28:19.000Z"
+      },
+      {
+        "id": 11745,
+        "views": 3570,
+        "publishedAt": "2026-11-19T10:09:25.000Z"
+      }
+    ]
+  },
+  "epicgamesjournal": {
+    "source": "telegram-public",
+    "publicHandle": "EpicGamesJournal",
+    "fetchedAt": "2026-11-30T07:37:30.758Z",
+    "count": 11,
+    "average": 7025,
+    "median": 7170,
+    "min": 2910,
+    "max": 9070,
+    "posts": [
+      {
+        "id": 27609,
+        "views": 2910,
+        "publishedAt": "2026-11-30T06:04:01.000Z"
+      },
+      {
+        "id": 27608,
+        "views": 6690,
+        "publishedAt": "2026-11-29T18:02:01.000Z"
+      },
+      {
+        "id": 27607,
+        "views": 6600,
+        "publishedAt": "2026-11-29T17:00:11.000Z"
+      },
+      {
+        "id": 27606,
+        "views": 6990,
+        "publishedAt": "2026-11-29T15:43:42.000Z"
+      },
+      {
+        "id": 27605,
+        "views": 7460,
+        "publishedAt": "2026-11-29T13:02:53.000Z"
+      },
+      {
+        "id": 27604,
+        "views": 7690,
+        "publishedAt": "2026-11-29T11:06:01.000Z"
+      },
+      {
+        "id": 27600,
+        "views": 7330,
+        "publishedAt": "2026-11-29T10:05:00.000Z"
+      },
+      {
+        "id": 27596,
+        "views": 7170,
+        "publishedAt": "2026-11-29T09:14:17.000Z"
+      },
+      {
+        "id": 27595,
+        "views": 7140,
+        "publishedAt": "2026-11-29T08:18:38.000Z"
+      },
+      {
+        "id": 27594,
+        "views": 8230,
+        "publishedAt": "2026-11-29T06:08:01.000Z"
+      },
+      {
+        "id": 27585,
+        "views": 9070,
+        "publishedAt": "2026-11-28T19:21:23.000Z"
+      }
+    ]
+  },
+  "esportsindustry": {
+    "source": "telegram-public",
+    "publicHandle": "esportsindustry",
+    "fetchedAt": "2026-11-30T07:37:30.869Z",
+    "count": 20,
+    "average": 9106,
+    "median": 9340,
+    "min": 4260,
+    "max": 9790,
+    "posts": [
+      {
+        "id": 6977,
+        "views": 4260,
+        "publishedAt": "2026-11-30T06:30:16.000Z"
+      },
+      {
+        "id": 6976,
+        "views": 8670,
+        "publishedAt": "2026-11-29T16:45:37.000Z"
+      },
+      {
+        "id": 6975,
+        "views": 9530,
+        "publishedAt": "2026-11-29T10:45:22.000Z"
+      },
+      {
+        "id": 6974,
+        "views": 8990,
+        "publishedAt": "2026-11-28T12:35:28.000Z"
+      },
+      {
+        "id": 6973,
+        "views": 9140,
+        "publishedAt": "2026-11-28T10:45:27.000Z"
+      },
+      {
+        "id": 6972,
+        "views": 9230,
+        "publishedAt": "2026-11-27T14:01:10.000Z"
+      },
+      {
+        "id": 6971,
+        "views": 9470,
+        "publishedAt": "2026-11-27T10:51:49.000Z"
+      },
+      {
+        "id": 6970,
+        "views": 9460,
+        "publishedAt": "2026-11-26T13:41:25.000Z"
+      },
+      {
+        "id": 6969,
+        "views": 9330,
+        "publishedAt": "2026-11-26T10:45:27.000Z"
+      },
+      {
+        "id": 6968,
+        "views": 9640,
+        "publishedAt": "2026-11-25T11:02:00.000Z"
+      },
+      {
+        "id": 6967,
+        "views": 9220,
+        "publishedAt": "2026-11-24T15:44:10.000Z"
+      },
+      {
+        "id": 6966,
+        "views": 9690,
+        "publishedAt": "2026-11-24T10:45:25.000Z"
+      },
+      {
+        "id": 6965,
+        "views": 9310,
+        "publishedAt": "2026-11-24T07:45:58.000Z"
+      },
+      {
+        "id": 6964,
+        "views": 9560,
+        "publishedAt": "2026-11-23T07:33:07.000Z"
+      },
+      {
+        "id": 6963,
+        "views": 9230,
+        "publishedAt": "2026-11-23T05:41:56.000Z"
+      },
+      {
+        "id": 6962,
+        "views": 9630,
+        "publishedAt": "2026-11-20T12:15:00.000Z"
+      },
+      {
+        "id": 6961,
+        "views": 9790,
+        "publishedAt": "2026-11-20T07:25:52.000Z"
+      },
+      {
+        "id": 6960,
+        "views": 9540,
+        "publishedAt": "2026-11-19T09:01:01.000Z"
+      },
+      {
+        "id": 6959,
+        "views": 9080,
+        "publishedAt": "2026-11-18T16:34:22.000Z"
+      },
+      {
+        "id": 6958,
+        "views": 9350,
+        "publishedAt": "2026-11-18T12:53:39.000Z"
+      }
+    ]
+  },
+  "falconsesportsgg": {
+    "source": "telegram-public",
+    "publicHandle": "falconsesportsgg",
+    "fetchedAt": "2026-11-30T07:37:30.020Z",
+    "count": 15,
+    "average": 1001,
+    "median": 1070,
+    "min": 463,
+    "max": 1460,
+    "posts": [
+      {
+        "id": 2782,
+        "views": 463,
+        "publishedAt": "2026-11-29T14:04:46.000Z"
+      },
+      {
+        "id": 2781,
+        "views": 580,
+        "publishedAt": "2026-11-29T11:02:01.000Z"
+      },
+      {
+        "id": 2780,
+        "views": 686,
+        "publishedAt": "2026-11-28T11:02:04.000Z"
+      },
+      {
+        "id": 2779,
+        "views": 782,
+        "publishedAt": "2026-11-27T11:01:22.000Z"
+      },
+      {
+        "id": 2778,
+        "views": 844,
+        "publishedAt": "2026-11-26T20:53:45.000Z"
+      },
+      {
+        "id": 2777,
+        "views": 864,
+        "publishedAt": "2026-11-26T16:54:03.000Z"
+      },
+      {
+        "id": 2775,
+        "views": 900,
+        "publishedAt": "2026-11-26T15:00:07.000Z"
+      },
+      {
+        "id": 2774,
+        "views": 1090,
+        "publishedAt": "2026-11-25T20:50:48.000Z"
+      },
+      {
+        "id": 2773,
+        "views": 1070,
+        "publishedAt": "2026-11-25T19:42:34.000Z"
+      },
+      {
+        "id": 2772,
+        "views": 1070,
+        "publishedAt": "2026-11-25T19:38:38.000Z"
+      },
+      {
+        "id": 2771,
+        "views": 1400,
+        "publishedAt": "2026-11-25T18:44:52.000Z"
+      },
+      {
+        "id": 2769,
+        "views": 1210,
+        "publishedAt": "2026-11-22T14:01:43.000Z"
+      },
+      {
+        "id": 2766,
+        "views": 1440,
+        "publishedAt": "2026-11-20T13:43:20.000Z"
+      },
+      {
+        "id": 2759,
+        "views": 1460,
+        "publishedAt": "2026-11-18T12:54:23.000Z"
+      },
+      {
+        "id": 2758,
+        "views": 1160,
+        "publishedAt": "2026-11-18T00:27:29.000Z"
+      }
+    ]
+  },
+  "fortnite_kh": {
+    "source": "telegram-public",
+    "publicHandle": "Fortnite_KH",
+    "fetchedAt": "2026-11-30T07:37:30.408Z",
+    "count": 13,
+    "average": 27362,
+    "median": 28800,
+    "min": 13800,
+    "max": 35000,
+    "posts": [
+      {
+        "id": 17428,
+        "views": 13800,
+        "publishedAt": "2026-11-30T05:27:01.000Z"
+      },
+      {
+        "id": 17427,
+        "views": 18400,
+        "publishedAt": "2026-11-30T03:08:35.000Z"
+      },
+      {
+        "id": 17424,
+        "views": 18300,
+        "publishedAt": "2026-11-30T02:59:55.000Z"
+      },
+      {
+        "id": 17423,
+        "views": 26200,
+        "publishedAt": "2026-11-29T16:07:50.000Z"
+      },
+      {
+        "id": 17422,
+        "views": 28700,
+        "publishedAt": "2026-11-29T14:04:46.000Z"
+      },
+      {
+        "id": 17419,
+        "views": 28800,
+        "publishedAt": "2026-11-29T12:24:51.000Z"
+      },
+      {
+        "id": 17418,
+        "views": 29900,
+        "publishedAt": "2026-11-29T10:02:19.000Z"
+      },
+      {
+        "id": 17417,
+        "views": 29400,
+        "publishedAt": "2026-11-29T08:00:17.000Z"
+      },
+      {
+        "id": 17415,
+        "views": 28700,
+        "publishedAt": "2026-11-29T07:58:24.000Z"
+      },
+      {
+        "id": 17412,
+        "views": 30600,
+        "publishedAt": "2026-11-29T02:44:34.000Z"
+      },
+      {
+        "id": 17411,
+        "views": 33800,
+        "publishedAt": "2026-11-28T20:27:19.000Z"
+      },
+      {
+        "id": 17410,
+        "views": 35000,
+        "publishedAt": "2026-11-28T20:13:32.000Z"
+      },
+      {
+        "id": 17409,
+        "views": 34100,
+        "publishedAt": "2026-11-28T20:08:26.000Z"
+      }
+    ]
+  },
+  "free_gamer": {
+    "source": "telegram-public",
+    "publicHandle": "Free_Gamer",
+    "fetchedAt": "2026-11-30T07:37:31.096Z",
+    "count": 11,
+    "average": 1628,
+    "median": 1770,
+    "min": 409,
+    "max": 1880,
+    "posts": [
+      {
+        "id": 19437,
+        "views": 409,
+        "publishedAt": "2026-11-30T06:31:23.000Z"
+      },
+      {
+        "id": 19436,
+        "views": 1550,
+        "publishedAt": "2026-11-29T19:17:30.000Z"
+      },
+      {
+        "id": 19435,
+        "views": 1640,
+        "publishedAt": "2026-11-29T17:03:01.000Z"
+      },
+      {
+        "id": 19434,
+        "views": 1640,
+        "publishedAt": "2026-11-29T16:00:12.000Z"
+      },
+      {
+        "id": 19433,
+        "views": 1790,
+        "publishedAt": "2026-11-29T14:05:01.000Z"
+      },
+      {
+        "id": 19432,
+        "views": 1880,
+        "publishedAt": "2026-11-29T12:13:15.000Z"
+      },
+      {
+        "id": 19431,
+        "views": 1760,
+        "publishedAt": "2026-11-29T09:26:06.000Z"
+      },
+      {
+        "id": 19430,
+        "views": 1770,
+        "publishedAt": "2026-11-29T06:35:22.000Z"
+      },
+      {
+        "id": 19429,
+        "views": 1810,
+        "publishedAt": "2026-11-28T18:50:00.000Z"
+      },
+      {
+        "id": 19428,
+        "views": 1810,
+        "publishedAt": "2026-11-28T17:07:00.000Z"
+      },
+      {
+        "id": 19418,
+        "views": 1850,
+        "publishedAt": "2026-11-28T16:02:01.000Z"
+      }
+    ]
+  },
+  "gabenews": {
+    "source": "telegram-public",
+    "publicHandle": "gabenews",
+    "fetchedAt": "2026-11-30T07:37:29.921Z",
+    "count": 20,
+    "average": 18470,
+    "median": 19900,
+    "min": 3220,
+    "max": 22000,
+    "posts": [
+      {
+        "id": 29678,
+        "views": 3220,
+        "publishedAt": "2026-11-30T07:24:01.000Z"
+      },
+      {
+        "id": 29677,
+        "views": 8480,
+        "publishedAt": "2026-11-30T06:15:23.000Z"
+      },
+      {
+        "id": 29676,
+        "views": 14200,
+        "publishedAt": "2026-11-30T04:00:23.000Z"
+      },
+      {
+        "id": 29675,
+        "views": 21400,
+        "publishedAt": "2026-11-30T00:03:13.000Z"
+      },
+      {
+        "id": 29674,
+        "views": 21800,
+        "publishedAt": "2026-11-29T22:47:03.000Z"
+      },
+      {
+        "id": 29673,
+        "views": 21000,
+        "publishedAt": "2026-11-29T22:33:47.000Z"
+      },
+      {
+        "id": 29672,
+        "views": 20200,
+        "publishedAt": "2026-11-29T22:29:32.000Z"
+      },
+      {
+        "id": 29671,
+        "views": 20900,
+        "publishedAt": "2026-11-29T21:12:10.000Z"
+      },
+      {
+        "id": 29670,
+        "views": 22000,
+        "publishedAt": "2026-11-29T19:12:51.000Z"
+      },
+      {
+        "id": 29669,
+        "views": 21300,
+        "publishedAt": "2026-11-29T19:04:21.000Z"
+      },
+      {
+        "id": 29668,
+        "views": 20700,
+        "publishedAt": "2026-11-29T18:05:10.000Z"
+      },
+      {
+        "id": 29667,
+        "views": 19600,
+        "publishedAt": "2026-11-29T17:56:27.000Z"
+      },
+      {
+        "id": 29666,
+        "views": 18600,
+        "publishedAt": "2026-11-29T17:47:56.000Z"
+      },
+      {
+        "id": 29665,
+        "views": 18600,
+        "publishedAt": "2026-11-29T17:31:05.000Z"
+      },
+      {
+        "id": 29664,
+        "views": 18800,
+        "publishedAt": "2026-11-29T16:35:26.000Z"
+      },
+      {
+        "id": 29663,
+        "views": 19100,
+        "publishedAt": "2026-11-29T15:23:06.000Z"
+      },
+      {
+        "id": 29662,
+        "views": 19200,
+        "publishedAt": "2026-11-29T15:06:47.000Z"
+      },
+      {
+        "id": 29661,
+        "views": 19100,
+        "publishedAt": "2026-11-29T14:33:14.000Z"
+      },
+      {
+        "id": 29660,
+        "views": 20900,
+        "publishedAt": "2026-11-29T14:13:11.000Z"
+      },
+      {
+        "id": 29659,
+        "views": 20300,
+        "publishedAt": "2026-11-29T13:14:50.000Z"
+      }
+    ]
+  },
+  "gamer_give": {
+    "source": "telegram-public",
+    "publicHandle": "gamer_give",
+    "fetchedAt": "2026-11-30T07:37:29.663Z",
+    "count": 20,
+    "average": 4117,
+    "median": 4055,
+    "min": 2830,
+    "max": 6070,
+    "posts": [
+      {
+        "id": 1956,
+        "views": 3100,
+        "publishedAt": "2026-11-30T05:40:57.000Z"
+      },
+      {
+        "id": 1955,
+        "views": 3160,
+        "publishedAt": "2026-11-29T18:05:37.000Z"
+      },
+      {
+        "id": 1952,
+        "views": 3110,
+        "publishedAt": "2026-11-25T07:10:00.000Z"
+      },
+      {
+        "id": 1951,
+        "views": 2830,
+        "publishedAt": "2026-11-24T19:07:48.000Z"
+      },
+      {
+        "id": 1950,
+        "views": 3030,
+        "publishedAt": "2026-11-23T21:57:56.000Z"
+      },
+      {
+        "id": 1949,
+        "views": 2880,
+        "publishedAt": "2026-11-23T09:39:52.000Z"
+      },
+      {
+        "id": 1948,
+        "views": 3100,
+        "publishedAt": "2026-11-22T16:53:56.000Z"
+      },
+      {
+        "id": 1943,
+        "views": 4130,
+        "publishedAt": "2026-11-16T17:08:16.000Z"
+      },
+      {
+        "id": 1942,
+        "views": 5680,
+        "publishedAt": "2026-11-15T17:20:34.000Z"
+      },
+      {
+        "id": 1940,
+        "views": 5160,
+        "publishedAt": "2026-11-08T13:38:52.000Z"
+      },
+      {
+        "id": 1938,
+        "views": 5280,
+        "publishedAt": "2026-11-02T18:19:33.000Z"
+      },
+      {
+        "id": 1936,
+        "views": 5310,
+        "publishedAt": "2026-10-31T14:04:45.000Z"
+      },
+      {
+        "id": 1933,
+        "views": 6070,
+        "publishedAt": "2026-10-29T09:33:44.000Z"
+      },
+      {
+        "id": 1929,
+        "views": 3990,
+        "publishedAt": "2026-10-22T06:40:47.000Z"
+      },
+      {
+        "id": 1928,
+        "views": 4540,
+        "publishedAt": "2026-10-20T09:37:33.000Z"
+      },
+      {
+        "id": 1927,
+        "views": 4470,
+        "publishedAt": "2026-10-16T20:54:48.000Z"
+      },
+      {
+        "id": 1926,
+        "views": 4020,
+        "publishedAt": "2026-10-16T16:47:24.000Z"
+      },
+      {
+        "id": 1925,
+        "views": 4090,
+        "publishedAt": "2026-10-15T08:32:52.000Z"
+      },
+      {
+        "id": 1924,
+        "views": 4450,
+        "publishedAt": "2026-10-14T18:10:50.000Z"
+      },
+      {
+        "id": 1922,
+        "views": 3940,
+        "publishedAt": "2026-10-14T07:27:39.000Z"
+      }
+    ]
+  },
+  "give_cs2": {
+    "source": "telegram-public",
+    "publicHandle": "give_cs2",
+    "fetchedAt": "2026-11-30T07:37:29.594Z",
+    "count": 19,
+    "average": 3867,
+    "median": 4080,
+    "min": 1230,
+    "max": 4880,
+    "posts": [
+      {
+        "id": 2031,
+        "views": 1230,
+        "publishedAt": "2026-11-29T21:33:58.000Z"
+      },
+      {
+        "id": 2030,
+        "views": 1880,
+        "publishedAt": "2026-11-29T18:34:51.000Z"
+      },
+      {
+        "id": 2029,
+        "views": 2230,
+        "publishedAt": "2026-11-29T14:18:31.000Z"
+      },
+      {
+        "id": 2028,
+        "views": 4300,
+        "publishedAt": "2026-11-28T22:16:41.000Z"
+      },
+      {
+        "id": 2027,
+        "views": 4330,
+        "publishedAt": "2026-11-28T17:45:37.000Z"
+      },
+      {
+        "id": 2026,
+        "views": 4100,
+        "publishedAt": "2026-11-28T14:26:56.000Z"
+      },
+      {
+        "id": 2025,
+        "views": 4080,
+        "publishedAt": "2026-11-27T19:26:28.000Z"
+      },
+      {
+        "id": 2024,
+        "views": 3850,
+        "publishedAt": "2026-11-27T16:54:09.000Z"
+      },
+      {
+        "id": 2023,
+        "views": 3900,
+        "publishedAt": "2026-11-27T14:09:53.000Z"
+      },
+      {
+        "id": 2022,
+        "views": 4210,
+        "publishedAt": "2026-11-26T21:28:59.000Z"
+      },
+      {
+        "id": 2021,
+        "views": 4070,
+        "publishedAt": "2026-11-26T18:17:41.000Z"
+      },
+      {
+        "id": 2020,
+        "views": 3970,
+        "publishedAt": "2026-11-26T15:55:41.000Z"
+      },
+      {
+        "id": 2018,
+        "views": 4070,
+        "publishedAt": "2026-11-26T14:18:05.000Z"
+      },
+      {
+        "id": 2016,
+        "views": 4690,
+        "publishedAt": "2026-11-25T23:21:14.000Z"
+      },
+      {
+        "id": 2015,
+        "views": 4490,
+        "publishedAt": "2026-11-25T18:31:58.000Z"
+      },
+      {
+        "id": 2014,
+        "views": 3780,
+        "publishedAt": "2026-11-25T15:32:34.000Z"
+      },
+      {
+        "id": 2013,
+        "views": 4600,
+        "publishedAt": "2026-11-25T13:48:53.000Z"
+      },
+      {
+        "id": 2012,
+        "views": 4820,
+        "publishedAt": "2026-11-24T21:58:59.000Z"
+      },
+      {
+        "id": 2011,
+        "views": 4880,
+        "publishedAt": "2026-11-24T19:30:23.000Z"
+      }
+    ]
+  },
+  "gta6_6": {
+    "source": "telegram-public",
+    "publicHandle": "GTA6_6",
+    "fetchedAt": "2026-11-30T07:37:30.610Z",
+    "count": 15,
+    "average": 4978,
+    "median": 5110,
+    "min": 3140,
+    "max": 6070,
+    "posts": [
+      {
+        "id": 1105,
+        "views": 3140,
+        "publishedAt": "2026-11-29T18:04:01.000Z"
+      },
+      {
+        "id": 1104,
+        "views": 3880,
+        "publishedAt": "2026-11-29T15:02:50.000Z"
+      },
+      {
+        "id": 1103,
+        "views": 4330,
+        "publishedAt": "2026-11-29T14:02:39.000Z"
+      },
+      {
+        "id": 1102,
+        "views": 4580,
+        "publishedAt": "2026-11-29T12:09:20.000Z"
+      },
+      {
+        "id": 1101,
+        "views": 5110,
+        "publishedAt": "2026-11-29T10:33:55.000Z"
+      },
+      {
+        "id": 1099,
+        "views": 5110,
+        "publishedAt": "2026-11-29T09:02:29.000Z"
+      },
+      {
+        "id": 1096,
+        "views": 4910,
+        "publishedAt": "2026-11-29T07:55:41.000Z"
+      },
+      {
+        "id": 1095,
+        "views": 4820,
+        "publishedAt": "2026-11-29T06:09:52.000Z"
+      },
+      {
+        "id": 1094,
+        "views": 5600,
+        "publishedAt": "2026-11-28T13:43:14.000Z"
+      },
+      {
+        "id": 1093,
+        "views": 5360,
+        "publishedAt": "2026-11-28T13:02:34.000Z"
+      },
+      {
+        "id": 1092,
+        "views": 5600,
+        "publishedAt": "2026-11-28T11:53:35.000Z"
+      },
+      {
+        "id": 1091,
+        "views": 5380,
+        "publishedAt": "2026-11-28T11:01:29.000Z"
+      },
+      {
+        "id": 1090,
+        "views": 5520,
+        "publishedAt": "2026-11-28T09:05:16.000Z"
+      },
+      {
+        "id": 1089,
+        "views": 5260,
+        "publishedAt": "2026-11-28T08:12:45.000Z"
+      },
+      {
+        "id": 1085,
+        "views": 6070,
+        "publishedAt": "2026-11-27T17:00:35.000Z"
+      }
+    ]
+  },
+  "headshottcs": {
+    "source": "telegram-public",
+    "publicHandle": "HEADSHOTTcs",
+    "fetchedAt": "2026-11-30T07:37:29.581Z",
+    "count": 20,
+    "average": 4182,
+    "median": 4395,
+    "min": 2520,
+    "max": 5520,
+    "posts": [
+      {
+        "id": 7743,
+        "views": 2520,
+        "publishedAt": "2026-11-29T20:05:27.000Z"
+      },
+      {
+        "id": 7742,
+        "views": 3230,
+        "publishedAt": "2026-11-29T15:48:58.000Z"
+      },
+      {
+        "id": 7741,
+        "views": 4640,
+        "publishedAt": "2026-11-28T22:32:15.000Z"
+      },
+      {
+        "id": 7740,
+        "views": 4750,
+        "publishedAt": "2026-11-28T18:02:39.000Z"
+      },
+      {
+        "id": 7739,
+        "views": 4640,
+        "publishedAt": "2026-11-27T19:21:23.000Z"
+      },
+      {
+        "id": 7738,
+        "views": 4040,
+        "publishedAt": "2026-11-27T16:54:15.000Z"
+      },
+      {
+        "id": 7737,
+        "views": 3460,
+        "publishedAt": "2026-11-27T16:17:42.000Z"
+      },
+      {
+        "id": 7736,
+        "views": 3070,
+        "publishedAt": "2026-11-27T15:03:31.000Z"
+      },
+      {
+        "id": 7735,
+        "views": 3030,
+        "publishedAt": "2026-11-27T14:58:59.000Z"
+      },
+      {
+        "id": 7734,
+        "views": 3490,
+        "publishedAt": "2026-11-26T19:57:25.000Z"
+      },
+      {
+        "id": 7733,
+        "views": 3550,
+        "publishedAt": "2026-11-26T17:19:59.000Z"
+      },
+      {
+        "id": 7732,
+        "views": 3630,
+        "publishedAt": "2026-11-26T14:41:03.000Z"
+      },
+      {
+        "id": 7731,
+        "views": 4310,
+        "publishedAt": "2026-11-25T20:41:41.000Z"
+      },
+      {
+        "id": 7730,
+        "views": 4610,
+        "publishedAt": "2026-11-25T18:52:58.000Z"
+      },
+      {
+        "id": 7729,
+        "views": 4480,
+        "publishedAt": "2026-11-25T18:22:49.000Z"
+      },
+      {
+        "id": 7728,
+        "views": 4950,
+        "publishedAt": "2026-11-25T13:59:04.000Z"
+      },
+      {
+        "id": 7727,
+        "views": 5050,
+        "publishedAt": "2026-11-24T19:35:43.000Z"
+      },
+      {
+        "id": 7726,
+        "views": 5350,
+        "publishedAt": "2026-11-24T13:44:01.000Z"
+      },
+      {
+        "id": 7725,
+        "views": 5520,
+        "publishedAt": "2026-11-23T19:50:59.000Z"
+      },
+      {
+        "id": 7724,
+        "views": 5310,
+        "publishedAt": "2026-11-23T14:00:15.000Z"
+      }
+    ]
+  },
+  "igr0v0y": {
+    "source": "telegram-public",
+    "publicHandle": "IGR0V0Y",
+    "fetchedAt": "2026-11-30T07:37:30.850Z",
+    "count": 13,
+    "average": 4793,
+    "median": 4990,
+    "min": 1550,
+    "max": 5940,
+    "posts": [
+      {
+        "id": 11479,
+        "views": 1550,
+        "publishedAt": "2026-11-30T06:08:01.000Z"
+      },
+      {
+        "id": 11478,
+        "views": 3790,
+        "publishedAt": "2026-11-29T17:15:14.000Z"
+      },
+      {
+        "id": 11477,
+        "views": 3990,
+        "publishedAt": "2026-11-29T16:00:14.000Z"
+      },
+      {
+        "id": 11476,
+        "views": 4430,
+        "publishedAt": "2026-11-29T15:14:37.000Z"
+      },
+      {
+        "id": 11475,
+        "views": 4660,
+        "publishedAt": "2026-11-29T14:25:32.000Z"
+      },
+      {
+        "id": 11474,
+        "views": 4680,
+        "publishedAt": "2026-11-29T12:49:44.000Z"
+      },
+      {
+        "id": 11469,
+        "views": 4990,
+        "publishedAt": "2026-11-29T10:16:26.000Z"
+      },
+      {
+        "id": 11468,
+        "views": 5400,
+        "publishedAt": "2026-11-29T08:11:54.000Z"
+      },
+      {
+        "id": 11467,
+        "views": 5430,
+        "publishedAt": "2026-11-29T06:02:01.000Z"
+      },
+      {
+        "id": 11465,
+        "views": 5940,
+        "publishedAt": "2026-11-28T19:31:08.000Z"
+      },
+      {
+        "id": 11464,
+        "views": 5900,
+        "publishedAt": "2026-11-28T18:33:49.000Z"
+      },
+      {
+        "id": 11463,
+        "views": 5700,
+        "publishedAt": "2026-11-28T16:17:58.000Z"
+      },
+      {
+        "id": 11453,
+        "views": 5850,
+        "publishedAt": "2026-11-28T15:04:21.000Z"
+      }
+    ]
+  },
+  "igramanit": {
+    "source": "telegram-public",
+    "publicHandle": "igramanit",
+    "fetchedAt": "2026-11-30T07:37:31.079Z",
+    "count": 12,
+    "average": 1693,
+    "median": 1825,
+    "min": 420,
+    "max": 2090,
+    "posts": [
+      {
+        "id": 18889,
+        "views": 420,
+        "publishedAt": "2026-11-30T06:34:35.000Z"
+      },
+      {
+        "id": 18888,
+        "views": 1310,
+        "publishedAt": "2026-11-29T18:58:32.000Z"
+      },
+      {
+        "id": 18882,
+        "views": 1580,
+        "publishedAt": "2026-11-29T17:05:01.000Z"
+      },
+      {
+        "id": 18881,
+        "views": 1550,
+        "publishedAt": "2026-11-29T16:00:13.000Z"
+      },
+      {
+        "id": 18880,
+        "views": 1640,
+        "publishedAt": "2026-11-29T14:06:00.000Z"
+      },
+      {
+        "id": 18879,
+        "views": 1800,
+        "publishedAt": "2026-11-29T12:09:33.000Z"
+      },
+      {
+        "id": 18878,
+        "views": 1850,
+        "publishedAt": "2026-11-29T09:33:05.000Z"
+      },
+      {
+        "id": 18877,
+        "views": 2010,
+        "publishedAt": "2026-11-29T06:33:08.000Z"
+      },
+      {
+        "id": 18876,
+        "views": 2090,
+        "publishedAt": "2026-11-28T19:06:00.000Z"
+      },
+      {
+        "id": 18872,
+        "views": 2020,
+        "publishedAt": "2026-11-28T17:16:01.000Z"
+      },
+      {
+        "id": 18871,
+        "views": 1990,
+        "publishedAt": "2026-11-28T15:36:00.000Z"
+      },
+      {
+        "id": 18861,
+        "views": 2060,
+        "publishedAt": "2026-11-28T14:33:01.000Z"
+      }
+    ]
+  },
+  "igromanit": {
+    "source": "telegram-public",
+    "publicHandle": "Igromanit",
+    "fetchedAt": "2026-11-30T07:37:30.880Z",
+    "count": 12,
+    "average": 3069,
+    "median": 3180,
+    "min": 1100,
+    "max": 3690,
+    "posts": [
+      {
+        "id": 30953,
+        "views": 1100,
+        "publishedAt": "2026-11-30T06:37:10.000Z"
+      },
+      {
+        "id": 30952,
+        "views": 2630,
+        "publishedAt": "2026-11-29T19:02:39.000Z"
+      },
+      {
+        "id": 30951,
+        "views": 2960,
+        "publishedAt": "2026-11-29T17:04:05.000Z"
+      },
+      {
+        "id": 30950,
+        "views": 2940,
+        "publishedAt": "2026-11-29T16:00:16.000Z"
+      },
+      {
+        "id": 30949,
+        "views": 3100,
+        "publishedAt": "2026-11-29T14:04:01.000Z"
+      },
+      {
+        "id": 30948,
+        "views": 3120,
+        "publishedAt": "2026-11-29T12:06:55.000Z"
+      },
+      {
+        "id": 30947,
+        "views": 3240,
+        "publishedAt": "2026-11-29T09:27:29.000Z"
+      },
+      {
+        "id": 30946,
+        "views": 3500,
+        "publishedAt": "2026-11-29T06:30:58.000Z"
+      },
+      {
+        "id": 30945,
+        "views": 3690,
+        "publishedAt": "2026-11-28T18:58:00.000Z"
+      },
+      {
+        "id": 30944,
+        "views": 3510,
+        "publishedAt": "2026-11-28T17:16:05.000Z"
+      },
+      {
+        "id": 30935,
+        "views": 3500,
+        "publishedAt": "2026-11-28T16:06:00.000Z"
+      },
+      {
+        "id": 30925,
+        "views": 3540,
+        "publishedAt": "2026-11-28T15:02:01.000Z"
+      }
+    ]
+  },
+  "igrovaya_palata": {
+    "source": "telegram-public",
+    "publicHandle": "igrovaya_palata",
+    "fetchedAt": "2026-11-30T07:37:31.128Z",
+    "count": 12,
+    "average": 2366,
+    "median": 2415,
+    "min": 1620,
+    "max": 3010,
+    "posts": [
+      {
+        "id": 12031,
+        "views": 1620,
+        "publishedAt": "2026-11-29T16:41:09.000Z"
+      },
+      {
+        "id": 12030,
+        "views": 1990,
+        "publishedAt": "2026-11-29T10:21:34.000Z"
+      },
+      {
+        "id": 12029,
+        "views": 1980,
+        "publishedAt": "2026-11-29T10:21:23.000Z"
+      },
+      {
+        "id": 12028,
+        "views": 2170,
+        "publishedAt": "2026-11-29T06:09:08.000Z"
+      },
+      {
+        "id": 12027,
+        "views": 2170,
+        "publishedAt": "2026-11-29T06:09:07.000Z"
+      },
+      {
+        "id": 12026,
+        "views": 2390,
+        "publishedAt": "2026-11-28T17:24:07.000Z"
+      },
+      {
+        "id": 12025,
+        "views": 2460,
+        "publishedAt": "2026-11-28T15:41:15.000Z"
+      },
+      {
+        "id": 12024,
+        "views": 2440,
+        "publishedAt": "2026-11-28T15:24:16.000Z"
+      },
+      {
+        "id": 12019,
+        "views": 2670,
+        "publishedAt": "2026-11-28T12:13:21.000Z"
+      },
+      {
+        "id": 12018,
+        "views": 2680,
+        "publishedAt": "2026-11-28T08:58:20.000Z"
+      },
+      {
+        "id": 12017,
+        "views": 2810,
+        "publishedAt": "2026-11-27T18:55:43.000Z"
+      },
+      {
+        "id": 12012,
+        "views": 3010,
+        "publishedAt": "2026-11-27T16:41:01.000Z"
+      }
+    ]
+  },
+  "keygabe": {
+    "source": "telegram-public",
+    "publicHandle": "KeyGabe",
+    "fetchedAt": "2026-11-30T07:37:31.080Z",
+    "count": 17,
+    "average": 18427,
+    "median": 20600,
+    "min": 3500,
+    "max": 25500,
+    "posts": [
+      {
+        "id": 30,
+        "views": 3500,
+        "publishedAt": "2026-11-29T15:02:56.000Z"
+      },
+      {
+        "id": 29,
+        "views": 6060,
+        "publishedAt": "2026-11-26T17:25:20.000Z"
+      },
+      {
+        "id": 28,
+        "views": 12200,
+        "publishedAt": "2026-11-20T19:00:22.000Z"
+      },
+      {
+        "id": 24,
+        "views": 25500,
+        "publishedAt": "2026-11-06T18:02:11.000Z"
+      },
+      {
+        "id": 23,
+        "views": 22800,
+        "publishedAt": "2026-11-03T15:57:58.000Z"
+      },
+      {
+        "id": 21,
+        "views": 20000,
+        "publishedAt": "2026-10-31T15:38:54.000Z"
+      },
+      {
+        "id": 20,
+        "views": 20600,
+        "publishedAt": "2026-10-29T18:21:41.000Z"
+      },
+      {
+        "id": 18,
+        "views": 22700,
+        "publishedAt": "2026-10-18T16:40:43.000Z"
+      },
+      {
+        "id": 17,
+        "views": 20000,
+        "publishedAt": "2026-10-17T17:38:23.000Z"
+      },
+      {
+        "id": 13,
+        "views": 17000,
+        "publishedAt": "2026-10-12T17:22:53.000Z"
+      },
+      {
+        "id": 12,
+        "views": 21000,
+        "publishedAt": "2026-10-06T18:18:46.000Z"
+      },
+      {
+        "id": 11,
+        "views": 16200,
+        "publishedAt": "2026-10-04T17:00:38.000Z"
+      },
+      {
+        "id": 9,
+        "views": 21600,
+        "publishedAt": "2026-09-19T19:54:42.000Z"
+      },
+      {
+        "id": 8,
+        "views": 25000,
+        "publishedAt": "2026-09-12T15:17:00.000Z"
+      },
+      {
+        "id": 5,
+        "views": 20700,
+        "publishedAt": "2026-08-24T16:39:16.000Z"
+      },
+      {
+        "id": 4,
+        "views": 21900,
+        "publishedAt": "2026-08-20T12:31:23.000Z"
+      },
+      {
+        "id": 3,
+        "views": 16500,
+        "publishedAt": "2026-08-12T15:48:30.000Z"
+      }
+    ]
+  },
+  "keymanvlr": {
+    "source": "telegram-public",
+    "publicHandle": "keymanvlr",
+    "fetchedAt": "2026-11-30T07:37:30.562Z",
+    "count": 19,
+    "average": 5171,
+    "median": 5100,
+    "min": 1550,
+    "max": 7260,
+    "posts": [
+      {
+        "id": 6820,
+        "views": 1550,
+        "publishedAt": "2026-11-30T04:08:54.000Z"
+      },
+      {
+        "id": 6819,
+        "views": 3030,
+        "publishedAt": "2026-11-29T20:30:01.000Z"
+      },
+      {
+        "id": 6818,
+        "views": 3660,
+        "publishedAt": "2026-11-29T15:03:47.000Z"
+      },
+      {
+        "id": 6817,
+        "views": 4230,
+        "publishedAt": "2026-11-29T13:04:30.000Z"
+      },
+      {
+        "id": 6815,
+        "views": 4300,
+        "publishedAt": "2026-11-29T10:00:49.000Z"
+      },
+      {
+        "id": 6814,
+        "views": 4530,
+        "publishedAt": "2026-11-29T06:16:16.000Z"
+      },
+      {
+        "id": 6813,
+        "views": 5040,
+        "publishedAt": "2026-11-28T14:22:06.000Z"
+      },
+      {
+        "id": 6812,
+        "views": 4920,
+        "publishedAt": "2026-11-28T10:22:30.000Z"
+      },
+      {
+        "id": 6811,
+        "views": 4470,
+        "publishedAt": "2026-11-28T09:52:46.000Z"
+      },
+      {
+        "id": 6805,
+        "views": 5100,
+        "publishedAt": "2026-11-27T20:58:01.000Z"
+      },
+      {
+        "id": 6804,
+        "views": 5270,
+        "publishedAt": "2026-11-27T14:11:04.000Z"
+      },
+      {
+        "id": 6798,
+        "views": 5660,
+        "publishedAt": "2026-11-26T15:02:46.000Z"
+      },
+      {
+        "id": 6792,
+        "views": 6370,
+        "publishedAt": "2026-11-26T05:32:16.000Z"
+      },
+      {
+        "id": 6791,
+        "views": 6730,
+        "publishedAt": "2026-11-25T16:33:02.000Z"
+      },
+      {
+        "id": 6790,
+        "views": 6060,
+        "publishedAt": "2026-11-25T08:00:01.000Z"
+      },
+      {
+        "id": 6789,
+        "views": 6470,
+        "publishedAt": "2026-11-24T17:10:44.000Z"
+      },
+      {
+        "id": 6788,
+        "views": 6550,
+        "publishedAt": "2026-11-24T10:25:30.000Z"
+      },
+      {
+        "id": 6787,
+        "views": 7040,
+        "publishedAt": "2026-11-23T20:35:01.000Z"
+      },
+      {
+        "id": 6786,
+        "views": 7260,
+        "publishedAt": "2026-11-23T14:00:01.000Z"
+      }
+    ]
+  },
+  "kezhol": {
+    "source": "telegram-public",
+    "publicHandle": "kezhol",
+    "fetchedAt": "2026-11-30T07:37:30.473Z",
+    "count": 19,
+    "average": 2601,
+    "median": 2630,
+    "min": 1610,
+    "max": 3530,
+    "posts": [
+      {
+        "id": 5501,
+        "views": 1610,
+        "publishedAt": "2026-11-27T16:56:27.000Z"
+      },
+      {
+        "id": 5499,
+        "views": 1920,
+        "publishedAt": "2026-11-27T03:44:58.000Z"
+      },
+      {
+        "id": 5498,
+        "views": 1900,
+        "publishedAt": "2026-11-26T21:24:16.000Z"
+      },
+      {
+        "id": 5497,
+        "views": 1940,
+        "publishedAt": "2026-11-26T21:20:34.000Z"
+      },
+      {
+        "id": 5496,
+        "views": 2070,
+        "publishedAt": "2026-11-26T14:04:02.000Z"
+      },
+      {
+        "id": 5495,
+        "views": 2050,
+        "publishedAt": "2026-11-25T15:09:21.000Z"
+      },
+      {
+        "id": 5493,
+        "views": 2100,
+        "publishedAt": "2026-11-25T15:06:19.000Z"
+      },
+      {
+        "id": 5492,
+        "views": 2160,
+        "publishedAt": "2026-11-25T14:28:10.000Z"
+      },
+      {
+        "id": 5491,
+        "views": 2630,
+        "publishedAt": "2026-11-25T01:20:09.000Z"
+      },
+      {
+        "id": 5490,
+        "views": 2610,
+        "publishedAt": "2026-11-24T23:48:02.000Z"
+      },
+      {
+        "id": 5489,
+        "views": 2690,
+        "publishedAt": "2026-11-24T23:37:04.000Z"
+      },
+      {
+        "id": 5488,
+        "views": 2780,
+        "publishedAt": "2026-11-24T21:56:10.000Z"
+      },
+      {
+        "id": 5486,
+        "views": 3330,
+        "publishedAt": "2026-11-20T11:33:37.000Z"
+      },
+      {
+        "id": 5485,
+        "views": 3030,
+        "publishedAt": "2026-11-20T09:26:48.000Z"
+      },
+      {
+        "id": 5484,
+        "views": 3320,
+        "publishedAt": "2026-11-19T20:09:15.000Z"
+      },
+      {
+        "id": 5482,
+        "views": 3530,
+        "publishedAt": "2026-11-19T13:33:08.000Z"
+      },
+      {
+        "id": 5481,
+        "views": 3260,
+        "publishedAt": "2026-11-19T13:21:33.000Z"
+      },
+      {
+        "id": 5480,
+        "views": 3100,
+        "publishedAt": "2026-11-19T13:07:43.000Z"
+      },
+      {
+        "id": 5479,
+        "views": 3390,
+        "publishedAt": "2026-11-19T12:38:54.000Z"
+      }
+    ]
+  },
+  "kh_apex": {
+    "source": "telegram-public",
+    "publicHandle": "kh_apex",
+    "fetchedAt": "2026-11-30T07:37:30.586Z",
+    "count": 13,
+    "average": 5664,
+    "median": 6100,
+    "min": 4460,
+    "max": 6440,
+    "posts": [
+      {
+        "id": 15526,
+        "views": 4460,
+        "publishedAt": "2026-11-29T13:05:07.000Z"
+      },
+      {
+        "id": 15525,
+        "views": 4910,
+        "publishedAt": "2026-11-29T11:00:54.000Z"
+      },
+      {
+        "id": 15523,
+        "views": 4840,
+        "publishedAt": "2026-11-29T09:01:59.000Z"
+      },
+      {
+        "id": 15522,
+        "views": 4670,
+        "publishedAt": "2026-11-29T08:00:17.000Z"
+      },
+      {
+        "id": 15519,
+        "views": 5680,
+        "publishedAt": "2026-11-28T09:05:17.000Z"
+      },
+      {
+        "id": 15518,
+        "views": 5250,
+        "publishedAt": "2026-11-28T08:12:45.000Z"
+      },
+      {
+        "id": 15517,
+        "views": 6100,
+        "publishedAt": "2026-11-27T18:43:01.000Z"
+      },
+      {
+        "id": 15516,
+        "views": 6440,
+        "publishedAt": "2026-11-27T10:02:10.000Z"
+      },
+      {
+        "id": 15514,
+        "views": 6310,
+        "publishedAt": "2026-11-27T05:02:32.000Z"
+      },
+      {
+        "id": 15512,
+        "views": 6380,
+        "publishedAt": "2026-11-26T22:10:29.000Z"
+      },
+      {
+        "id": 15511,
+        "views": 6300,
+        "publishedAt": "2026-11-26T13:47:01.000Z"
+      },
+      {
+        "id": 15508,
+        "views": 6170,
+        "publishedAt": "2026-11-26T12:02:08.000Z"
+      },
+      {
+        "id": 15502,
+        "views": 6120,
+        "publishedAt": "2026-11-26T10:01:01.000Z"
+      }
+    ]
+  },
+  "kynil0ver": {
+    "source": "telegram-public",
+    "publicHandle": "kynil0ver",
+    "fetchedAt": "2026-11-30T07:37:30.407Z",
+    "count": 19,
+    "average": 3620,
+    "median": 3840,
+    "min": 2330,
+    "max": 4330,
+    "posts": [
+      {
+        "id": 4166,
+        "views": 2330,
+        "publishedAt": "2026-11-25T13:25:57.000Z"
+      },
+      {
+        "id": 4164,
+        "views": 3040,
+        "publishedAt": "2026-11-24T07:18:24.000Z"
+      },
+      {
+        "id": 4163,
+        "views": 3070,
+        "publishedAt": "2026-11-23T12:57:27.000Z"
+      },
+      {
+        "id": 4162,
+        "views": 3360,
+        "publishedAt": "2026-11-22T10:01:20.000Z"
+      },
+      {
+        "id": 4161,
+        "views": 3290,
+        "publishedAt": "2026-11-22T00:52:19.000Z"
+      },
+      {
+        "id": 4160,
+        "views": 3070,
+        "publishedAt": "2026-11-21T22:34:19.000Z"
+      },
+      {
+        "id": 4159,
+        "views": 3220,
+        "publishedAt": "2026-11-21T11:46:41.000Z"
+      },
+      {
+        "id": 4158,
+        "views": 3170,
+        "publishedAt": "2026-11-21T11:16:10.000Z"
+      },
+      {
+        "id": 4155,
+        "views": 3890,
+        "publishedAt": "2026-11-19T04:18:11.000Z"
+      },
+      {
+        "id": 4154,
+        "views": 4040,
+        "publishedAt": "2026-11-18T23:26:31.000Z"
+      },
+      {
+        "id": 4153,
+        "views": 3820,
+        "publishedAt": "2026-11-18T20:48:55.000Z"
+      },
+      {
+        "id": 4152,
+        "views": 3990,
+        "publishedAt": "2026-11-18T20:42:59.000Z"
+      },
+      {
+        "id": 4151,
+        "views": 4330,
+        "publishedAt": "2026-11-18T20:19:32.000Z"
+      },
+      {
+        "id": 4150,
+        "views": 4170,
+        "publishedAt": "2026-11-18T20:11:41.000Z"
+      },
+      {
+        "id": 4149,
+        "views": 3910,
+        "publishedAt": "2026-11-18T20:07:34.000Z"
+      },
+      {
+        "id": 4148,
+        "views": 4200,
+        "publishedAt": "2026-11-18T18:29:07.000Z"
+      },
+      {
+        "id": 4147,
+        "views": 4190,
+        "publishedAt": "2026-11-18T15:43:58.000Z"
+      },
+      {
+        "id": 4146,
+        "views": 3850,
+        "publishedAt": "2026-11-18T11:51:59.000Z"
+      },
+      {
+        "id": 4143,
+        "views": 3840,
+        "publishedAt": "2026-11-18T08:39:32.000Z"
+      }
+    ]
+  },
+  "lakmyscs2": {
+    "source": "telegram-public",
+    "publicHandle": "lakmysCS2",
+    "fetchedAt": "2026-11-30T07:37:29.546Z",
+    "count": 19,
+    "average": 5342,
+    "median": 5400,
+    "min": 3510,
+    "max": 6740,
+    "posts": [
+      {
+        "id": 6269,
+        "views": 3510,
+        "publishedAt": "2026-11-29T19:25:32.000Z"
+      },
+      {
+        "id": 6268,
+        "views": 4900,
+        "publishedAt": "2026-11-29T10:37:33.000Z"
+      },
+      {
+        "id": 6267,
+        "views": 5760,
+        "publishedAt": "2026-11-28T16:44:15.000Z"
+      },
+      {
+        "id": 6264,
+        "views": 5410,
+        "publishedAt": "2026-11-28T11:59:03.000Z"
+      },
+      {
+        "id": 6263,
+        "views": 5400,
+        "publishedAt": "2026-11-28T06:03:01.000Z"
+      },
+      {
+        "id": 6261,
+        "views": 5500,
+        "publishedAt": "2026-11-27T19:02:35.000Z"
+      },
+      {
+        "id": 6260,
+        "views": 5240,
+        "publishedAt": "2026-11-27T16:15:17.000Z"
+      },
+      {
+        "id": 6259,
+        "views": 4800,
+        "publishedAt": "2026-11-27T15:13:57.000Z"
+      },
+      {
+        "id": 6257,
+        "views": 4580,
+        "publishedAt": "2026-11-27T12:01:24.000Z"
+      },
+      {
+        "id": 6256,
+        "views": 4620,
+        "publishedAt": "2026-11-27T11:04:05.000Z"
+      },
+      {
+        "id": 6255,
+        "views": 5100,
+        "publishedAt": "2026-11-26T16:26:57.000Z"
+      },
+      {
+        "id": 6253,
+        "views": 5210,
+        "publishedAt": "2026-11-26T15:04:49.000Z"
+      },
+      {
+        "id": 6252,
+        "views": 5150,
+        "publishedAt": "2026-11-26T14:14:29.000Z"
+      },
+      {
+        "id": 6250,
+        "views": 5760,
+        "publishedAt": "2026-11-25T18:51:31.000Z"
+      },
+      {
+        "id": 6248,
+        "views": 6070,
+        "publishedAt": "2026-11-25T18:16:39.000Z"
+      },
+      {
+        "id": 6247,
+        "views": 5900,
+        "publishedAt": "2026-11-25T13:12:23.000Z"
+      },
+      {
+        "id": 6246,
+        "views": 5940,
+        "publishedAt": "2026-11-25T13:00:04.000Z"
+      },
+      {
+        "id": 6245,
+        "views": 5910,
+        "publishedAt": "2026-11-25T11:06:17.000Z"
+      },
+      {
+        "id": 6244,
+        "views": 6740,
+        "publishedAt": "2026-11-24T20:56:13.000Z"
+      }
+    ]
+  },
+  "lemchanskiy": {
+    "source": "telegram-public",
+    "publicHandle": "Lemchanskiy",
+    "fetchedAt": "2026-11-30T07:37:30.287Z",
+    "count": 19,
+    "average": 15332,
+    "median": 16100,
+    "min": 8610,
+    "max": 20200,
+    "posts": [
+      {
+        "id": 2650,
+        "views": 8610,
+        "publishedAt": "2026-11-30T00:24:25.000Z"
+      },
+      {
+        "id": 2648,
+        "views": 12500,
+        "publishedAt": "2026-11-29T14:49:45.000Z"
+      },
+      {
+        "id": 2647,
+        "views": 11600,
+        "publishedAt": "2026-11-29T09:04:59.000Z"
+      },
+      {
+        "id": 2646,
+        "views": 12600,
+        "publishedAt": "2026-11-28T05:01:20.000Z"
+      },
+      {
+        "id": 2643,
+        "views": 16100,
+        "publishedAt": "2026-11-25T04:40:42.000Z"
+      },
+      {
+        "id": 2642,
+        "views": 15500,
+        "publishedAt": "2026-11-24T23:38:22.000Z"
+      },
+      {
+        "id": 2641,
+        "views": 14400,
+        "publishedAt": "2026-11-24T23:34:02.000Z"
+      },
+      {
+        "id": 2640,
+        "views": 16400,
+        "publishedAt": "2026-11-23T05:47:01.000Z"
+      },
+      {
+        "id": 2639,
+        "views": 16300,
+        "publishedAt": "2026-11-22T05:12:06.000Z"
+      },
+      {
+        "id": 2638,
+        "views": 18100,
+        "publishedAt": "2026-11-20T04:40:54.000Z"
+      },
+      {
+        "id": 2637,
+        "views": 18100,
+        "publishedAt": "2026-11-19T05:18:19.000Z"
+      },
+      {
+        "id": 2636,
+        "views": 17200,
+        "publishedAt": "2026-11-19T01:14:18.000Z"
+      },
+      {
+        "id": 2635,
+        "views": 15600,
+        "publishedAt": "2026-11-18T22:38:18.000Z"
+      },
+      {
+        "id": 2634,
+        "views": 16800,
+        "publishedAt": "2026-11-18T19:58:56.000Z"
+      },
+      {
+        "id": 2633,
+        "views": 16100,
+        "publishedAt": "2026-11-18T15:59:39.000Z"
+      },
+      {
+        "id": 2632,
+        "views": 14900,
+        "publishedAt": "2026-11-18T11:02:01.000Z"
+      },
+      {
+        "id": 2630,
+        "views": 14000,
+        "publishedAt": "2026-11-17T09:00:30.000Z"
+      },
+      {
+        "id": 2629,
+        "views": 16300,
+        "publishedAt": "2026-11-14T17:04:41.000Z"
+      },
+      {
+        "id": 2627,
+        "views": 20200,
+        "publishedAt": "2026-11-13T02:03:13.000Z"
+      }
+    ]
+  },
+  "lesdoto": {
+    "source": "telegram-public",
+    "publicHandle": "lesdoto",
+    "fetchedAt": "2026-11-30T07:37:29.570Z",
+    "count": 18,
+    "average": 3876,
+    "median": 3635,
+    "min": 2590,
+    "max": 5430,
+    "posts": [
+      {
+        "id": 2290,
+        "views": 2590,
+        "publishedAt": "2026-11-29T14:35:37.000Z"
+      },
+      {
+        "id": 2287,
+        "views": 3120,
+        "publishedAt": "2026-11-29T11:06:18.000Z"
+      },
+      {
+        "id": 2286,
+        "views": 3350,
+        "publishedAt": "2026-11-28T16:48:38.000Z"
+      },
+      {
+        "id": 2285,
+        "views": 3330,
+        "publishedAt": "2026-11-28T14:37:02.000Z"
+      },
+      {
+        "id": 2284,
+        "views": 3480,
+        "publishedAt": "2026-11-27T17:22:01.000Z"
+      },
+      {
+        "id": 2283,
+        "views": 3540,
+        "publishedAt": "2026-11-27T10:21:01.000Z"
+      },
+      {
+        "id": 2282,
+        "views": 3520,
+        "publishedAt": "2026-11-27T08:59:01.000Z"
+      },
+      {
+        "id": 2281,
+        "views": 3700,
+        "publishedAt": "2026-11-26T20:35:27.000Z"
+      },
+      {
+        "id": 2280,
+        "views": 3680,
+        "publishedAt": "2026-11-26T18:59:01.000Z"
+      },
+      {
+        "id": 2279,
+        "views": 3640,
+        "publishedAt": "2026-11-26T18:02:01.000Z"
+      },
+      {
+        "id": 2277,
+        "views": 3590,
+        "publishedAt": "2026-11-26T15:36:01.000Z"
+      },
+      {
+        "id": 2275,
+        "views": 3630,
+        "publishedAt": "2026-11-26T13:31:01.000Z"
+      },
+      {
+        "id": 2273,
+        "views": 3910,
+        "publishedAt": "2026-11-26T10:38:21.000Z"
+      },
+      {
+        "id": 2272,
+        "views": 4210,
+        "publishedAt": "2026-11-25T16:23:02.000Z"
+      },
+      {
+        "id": 2271,
+        "views": 4500,
+        "publishedAt": "2026-11-24T10:43:41.000Z"
+      },
+      {
+        "id": 2270,
+        "views": 5230,
+        "publishedAt": "2026-11-22T10:15:10.000Z"
+      },
+      {
+        "id": 2269,
+        "views": 5430,
+        "publishedAt": "2026-11-21T22:31:03.000Z"
+      },
+      {
+        "id": 2268,
+        "views": 5310,
+        "publishedAt": "2026-11-21T18:04:38.000Z"
+      }
+    ]
+  },
+  "maelstormone": {
+    "source": "telegram-public",
+    "publicHandle": "maelstormone",
+    "fetchedAt": "2026-11-30T07:37:30.189Z",
+    "count": 19,
+    "average": 7292,
+    "median": 7440,
+    "min": 5510,
+    "max": 9040,
+    "posts": [
+      {
+        "id": 23032,
+        "views": 5510,
+        "publishedAt": "2026-11-29T22:41:11.000Z"
+      },
+      {
+        "id": 23031,
+        "views": 5530,
+        "publishedAt": "2026-11-29T22:40:38.000Z"
+      },
+      {
+        "id": 23030,
+        "views": 5850,
+        "publishedAt": "2026-11-29T22:31:04.000Z"
+      },
+      {
+        "id": 23029,
+        "views": 6070,
+        "publishedAt": "2026-11-29T21:41:11.000Z"
+      },
+      {
+        "id": 23028,
+        "views": 6410,
+        "publishedAt": "2026-11-29T21:17:41.000Z"
+      },
+      {
+        "id": 23027,
+        "views": 6370,
+        "publishedAt": "2026-11-29T21:13:55.000Z"
+      },
+      {
+        "id": 23026,
+        "views": 6590,
+        "publishedAt": "2026-11-29T21:01:10.000Z"
+      },
+      {
+        "id": 23025,
+        "views": 6790,
+        "publishedAt": "2026-11-29T20:35:58.000Z"
+      },
+      {
+        "id": 23024,
+        "views": 7110,
+        "publishedAt": "2026-11-29T20:09:49.000Z"
+      },
+      {
+        "id": 23022,
+        "views": 7840,
+        "publishedAt": "2026-11-29T15:50:47.000Z"
+      },
+      {
+        "id": 23021,
+        "views": 7840,
+        "publishedAt": "2026-11-29T10:11:49.000Z"
+      },
+      {
+        "id": 23020,
+        "views": 7440,
+        "publishedAt": "2026-11-29T08:01:08.000Z"
+      },
+      {
+        "id": 23019,
+        "views": 8010,
+        "publishedAt": "2026-11-28T16:50:06.000Z"
+      },
+      {
+        "id": 23018,
+        "views": 7730,
+        "publishedAt": "2026-11-28T16:49:09.000Z"
+      },
+      {
+        "id": 23017,
+        "views": 8220,
+        "publishedAt": "2026-11-28T14:08:48.000Z"
+      },
+      {
+        "id": 23016,
+        "views": 8510,
+        "publishedAt": "2026-11-28T11:25:48.000Z"
+      },
+      {
+        "id": 23015,
+        "views": 8740,
+        "publishedAt": "2026-11-28T09:30:02.000Z"
+      },
+      {
+        "id": 23014,
+        "views": 8950,
+        "publishedAt": "2026-11-27T21:09:45.000Z"
+      },
+      {
+        "id": 23013,
+        "views": 9040,
+        "publishedAt": "2026-11-27T20:33:34.000Z"
+      }
+    ]
+  },
+  "marvelrivalskh": {
+    "source": "telegram-public",
+    "publicHandle": "MarvelRivalsKH",
+    "fetchedAt": "2026-11-30T07:37:30.761Z",
+    "count": 15,
+    "average": 4354,
+    "median": 4690,
+    "min": 1360,
+    "max": 5580,
+    "posts": [
+      {
+        "id": 4840,
+        "views": 1360,
+        "publishedAt": "2026-11-30T06:00:24.000Z"
+      },
+      {
+        "id": 4839,
+        "views": 3220,
+        "publishedAt": "2026-11-29T09:00:25.000Z"
+      },
+      {
+        "id": 4838,
+        "views": 3160,
+        "publishedAt": "2026-11-29T08:00:22.000Z"
+      },
+      {
+        "id": 4837,
+        "views": 3810,
+        "publishedAt": "2026-11-28T15:04:09.000Z"
+      },
+      {
+        "id": 4836,
+        "views": 4210,
+        "publishedAt": "2026-11-27T15:10:10.000Z"
+      },
+      {
+        "id": 4835,
+        "views": 4560,
+        "publishedAt": "2026-11-27T09:10:12.000Z"
+      },
+      {
+        "id": 4832,
+        "views": 4710,
+        "publishedAt": "2026-11-26T13:46:01.000Z"
+      },
+      {
+        "id": 4829,
+        "views": 4670,
+        "publishedAt": "2026-11-26T09:09:58.000Z"
+      },
+      {
+        "id": 4825,
+        "views": 4820,
+        "publishedAt": "2026-11-26T09:06:32.000Z"
+      },
+      {
+        "id": 4824,
+        "views": 4690,
+        "publishedAt": "2026-11-26T08:00:22.000Z"
+      },
+      {
+        "id": 4823,
+        "views": 5050,
+        "publishedAt": "2026-11-25T17:02:06.000Z"
+      },
+      {
+        "id": 4822,
+        "views": 5020,
+        "publishedAt": "2026-11-25T16:03:08.000Z"
+      },
+      {
+        "id": 4820,
+        "views": 5580,
+        "publishedAt": "2026-11-24T18:16:55.000Z"
+      },
+      {
+        "id": 4819,
+        "views": 5390,
+        "publishedAt": "2026-11-24T17:08:35.000Z"
+      },
+      {
+        "id": 4818,
+        "views": 5060,
+        "publishedAt": "2026-11-24T16:02:20.000Z"
+      }
+    ]
+  },
+  "mechanogun": {
+    "source": "telegram-public",
+    "publicHandle": "mechanogun",
+    "fetchedAt": "2026-11-30T07:37:29.484Z",
+    "count": 20,
+    "average": 18309,
+    "median": 18950,
+    "min": 5920,
+    "max": 23400,
+    "posts": [
+      {
+        "id": 37306,
+        "views": 5920,
+        "publishedAt": "2026-11-30T04:59:55.000Z"
+      },
+      {
+        "id": 37305,
+        "views": 7950,
+        "publishedAt": "2026-11-30T03:59:55.000Z"
+      },
+      {
+        "id": 37303,
+        "views": 18800,
+        "publishedAt": "2026-11-29T13:32:53.000Z"
+      },
+      {
+        "id": 37301,
+        "views": 18400,
+        "publishedAt": "2026-11-29T10:08:01.000Z"
+      },
+      {
+        "id": 37300,
+        "views": 18000,
+        "publishedAt": "2026-11-29T10:00:10.000Z"
+      },
+      {
+        "id": 37299,
+        "views": 18100,
+        "publishedAt": "2026-11-29T08:25:36.000Z"
+      },
+      {
+        "id": 37298,
+        "views": 18200,
+        "publishedAt": "2026-11-29T07:19:57.000Z"
+      },
+      {
+        "id": 37297,
+        "views": 18700,
+        "publishedAt": "2026-11-29T03:59:57.000Z"
+      },
+      {
+        "id": 37283,
+        "views": 23100,
+        "publishedAt": "2026-11-27T20:14:32.000Z"
+      },
+      {
+        "id": 37281,
+        "views": 23400,
+        "publishedAt": "2026-11-27T19:47:32.000Z"
+      },
+      {
+        "id": 37280,
+        "views": 23000,
+        "publishedAt": "2026-11-27T19:46:22.000Z"
+      },
+      {
+        "id": 37279,
+        "views": 18400,
+        "publishedAt": "2026-11-27T18:58:30.000Z"
+      },
+      {
+        "id": 37278,
+        "views": 20400,
+        "publishedAt": "2026-11-27T15:07:20.000Z"
+      },
+      {
+        "id": 37277,
+        "views": 19100,
+        "publishedAt": "2026-11-27T14:58:29.000Z"
+      },
+      {
+        "id": 37274,
+        "views": 19000,
+        "publishedAt": "2026-11-27T11:41:13.000Z"
+      },
+      {
+        "id": 37273,
+        "views": 19100,
+        "publishedAt": "2026-11-27T09:33:58.000Z"
+      },
+      {
+        "id": 37271,
+        "views": 19000,
+        "publishedAt": "2026-11-27T08:04:41.000Z"
+      },
+      {
+        "id": 37270,
+        "views": 18900,
+        "publishedAt": "2026-11-27T07:59:27.000Z"
+      },
+      {
+        "id": 37269,
+        "views": 19200,
+        "publishedAt": "2026-11-27T05:03:19.000Z"
+      },
+      {
+        "id": 37268,
+        "views": 19500,
+        "publishedAt": "2026-11-27T00:29:05.000Z"
+      }
+    ]
+  },
+  "mlbbfanarts": {
+    "source": "telegram-public",
+    "publicHandle": "MlbbFanArts",
+    "fetchedAt": "2026-11-30T07:37:30.811Z",
+    "count": 12,
+    "average": 2091,
+    "median": 2430,
+    "min": 688,
+    "max": 2770,
+    "posts": [
+      {
+        "id": 29535,
+        "views": 688,
+        "publishedAt": "2026-11-30T05:45:46.000Z"
+      },
+      {
+        "id": 29533,
+        "views": 842,
+        "publishedAt": "2026-11-30T05:22:19.000Z"
+      },
+      {
+        "id": 29532,
+        "views": 1040,
+        "publishedAt": "2026-11-30T05:14:16.000Z"
+      },
+      {
+        "id": 29529,
+        "views": 2210,
+        "publishedAt": "2026-11-28T12:46:49.000Z"
+      },
+      {
+        "id": 29527,
+        "views": 2440,
+        "publishedAt": "2026-11-28T06:31:02.000Z"
+      },
+      {
+        "id": 29526,
+        "views": 2500,
+        "publishedAt": "2026-11-27T16:29:12.000Z"
+      },
+      {
+        "id": 29525,
+        "views": 2530,
+        "publishedAt": "2026-11-27T15:44:16.000Z"
+      },
+      {
+        "id": 29524,
+        "views": 2520,
+        "publishedAt": "2026-11-27T11:27:00.000Z"
+      },
+      {
+        "id": 29523,
+        "views": 2410,
+        "publishedAt": "2026-11-27T11:21:59.000Z"
+      },
+      {
+        "id": 29522,
+        "views": 2420,
+        "publishedAt": "2026-11-27T11:18:10.000Z"
+      },
+      {
+        "id": 29521,
+        "views": 2720,
+        "publishedAt": "2026-11-26T15:36:39.000Z"
+      },
+      {
+        "id": 29518,
+        "views": 2770,
+        "publishedAt": "2026-11-26T15:07:24.000Z"
+      }
+    ]
+  },
+  "monesy_cs_two": {
+    "source": "telegram-public",
+    "publicHandle": "monesy_cs_two",
+    "fetchedAt": "2026-11-30T07:37:29.769Z",
+    "count": 20,
+    "average": 5561,
+    "median": 5970,
+    "min": 128,
+    "max": 6150,
+    "posts": [
+      {
+        "id": 2937,
+        "views": 128,
+        "publishedAt": "2026-11-30T07:31:18.000Z"
+      },
+      {
+        "id": 2936,
+        "views": 4200,
+        "publishedAt": "2026-11-29T19:31:18.000Z"
+      },
+      {
+        "id": 2935,
+        "views": 5060,
+        "publishedAt": "2026-11-29T16:59:07.000Z"
+      },
+      {
+        "id": 2934,
+        "views": 5570,
+        "publishedAt": "2026-11-29T15:27:28.000Z"
+      },
+      {
+        "id": 2933,
+        "views": 5900,
+        "publishedAt": "2026-11-29T07:33:18.000Z"
+      },
+      {
+        "id": 2932,
+        "views": 5950,
+        "publishedAt": "2026-11-28T18:56:18.000Z"
+      },
+      {
+        "id": 2931,
+        "views": 5960,
+        "publishedAt": "2026-11-28T15:33:18.000Z"
+      },
+      {
+        "id": 2930,
+        "views": 6010,
+        "publishedAt": "2026-11-28T11:48:18.000Z"
+      },
+      {
+        "id": 2929,
+        "views": 6030,
+        "publishedAt": "2026-11-28T07:34:18.000Z"
+      },
+      {
+        "id": 2928,
+        "views": 6010,
+        "publishedAt": "2026-11-27T18:57:19.000Z"
+      },
+      {
+        "id": 2927,
+        "views": 5960,
+        "publishedAt": "2026-11-27T16:02:19.000Z"
+      },
+      {
+        "id": 2926,
+        "views": 5940,
+        "publishedAt": "2026-11-27T15:00:12.000Z"
+      },
+      {
+        "id": 2925,
+        "views": 5900,
+        "publishedAt": "2026-11-27T11:45:19.000Z"
+      },
+      {
+        "id": 2924,
+        "views": 5980,
+        "publishedAt": "2026-11-27T07:31:19.000Z"
+      },
+      {
+        "id": 2923,
+        "views": 6010,
+        "publishedAt": "2026-11-26T18:57:19.000Z"
+      },
+      {
+        "id": 2922,
+        "views": 6080,
+        "publishedAt": "2026-11-26T15:33:19.000Z"
+      },
+      {
+        "id": 2920,
+        "views": 6100,
+        "publishedAt": "2026-11-26T11:43:19.000Z"
+      },
+      {
+        "id": 2919,
+        "views": 6130,
+        "publishedAt": "2026-11-26T07:31:19.000Z"
+      },
+      {
+        "id": 2918,
+        "views": 6150,
+        "publishedAt": "2026-11-25T18:56:19.000Z"
+      },
+      {
+        "id": 2917,
+        "views": 6150,
+        "publishedAt": "2026-11-25T15:33:19.000Z"
+      }
+    ]
+  },
+  "mrtwisternews": {
+    "source": "telegram-public",
+    "publicHandle": "mrtwisternews",
+    "fetchedAt": "2026-11-30T07:37:29.518Z",
+    "count": 20,
+    "average": 16050,
+    "median": 15900,
+    "min": 10400,
+    "max": 19700,
+    "posts": [
+      {
+        "id": 4361,
+        "views": 10400,
+        "publishedAt": "2026-11-29T15:16:29.000Z"
+      },
+      {
+        "id": 4360,
+        "views": 14500,
+        "publishedAt": "2026-11-29T10:22:08.000Z"
+      },
+      {
+        "id": 4358,
+        "views": 14400,
+        "publishedAt": "2026-11-28T09:12:09.000Z"
+      },
+      {
+        "id": 4357,
+        "views": 14300,
+        "publishedAt": "2026-11-27T15:20:43.000Z"
+      },
+      {
+        "id": 4356,
+        "views": 14300,
+        "publishedAt": "2026-11-27T09:05:24.000Z"
+      },
+      {
+        "id": 4355,
+        "views": 14600,
+        "publishedAt": "2026-11-26T09:32:11.000Z"
+      },
+      {
+        "id": 4354,
+        "views": 14900,
+        "publishedAt": "2026-11-25T13:12:46.000Z"
+      },
+      {
+        "id": 4353,
+        "views": 15500,
+        "publishedAt": "2026-11-25T09:09:11.000Z"
+      },
+      {
+        "id": 4352,
+        "views": 15800,
+        "publishedAt": "2026-11-24T14:37:00.000Z"
+      },
+      {
+        "id": 4351,
+        "views": 16000,
+        "publishedAt": "2026-11-24T08:10:21.000Z"
+      },
+      {
+        "id": 4350,
+        "views": 17200,
+        "publishedAt": "2026-11-23T13:36:18.000Z"
+      },
+      {
+        "id": 4349,
+        "views": 17000,
+        "publishedAt": "2026-11-23T09:38:13.000Z"
+      },
+      {
+        "id": 4348,
+        "views": 17800,
+        "publishedAt": "2026-11-22T09:27:13.000Z"
+      },
+      {
+        "id": 4346,
+        "views": 17600,
+        "publishedAt": "2026-11-21T12:34:08.000Z"
+      },
+      {
+        "id": 4345,
+        "views": 18900,
+        "publishedAt": "2026-11-20T10:01:16.000Z"
+      },
+      {
+        "id": 4344,
+        "views": 19700,
+        "publishedAt": "2026-11-19T09:33:15.000Z"
+      },
+      {
+        "id": 4343,
+        "views": 19000,
+        "publishedAt": "2026-11-18T14:35:16.000Z"
+      },
+      {
+        "id": 4342,
+        "views": 18400,
+        "publishedAt": "2026-11-18T08:44:16.000Z"
+      },
+      {
+        "id": 4341,
+        "views": 16100,
+        "publishedAt": "2026-11-18T04:05:46.000Z"
+      },
+      {
+        "id": 4340,
+        "views": 14600,
+        "publishedAt": "2026-11-18T00:39:53.000Z"
+      }
+    ]
+  },
+  "nedlowpeek": {
+    "source": "telegram-public",
+    "publicHandle": "nedlowpeek",
+    "fetchedAt": "2026-11-30T07:37:30.291Z",
+    "count": 20,
+    "average": 6301,
+    "median": 6795,
+    "min": 2940,
+    "max": 8210,
+    "posts": [
+      {
+        "id": 2918,
+        "views": 2940,
+        "publishedAt": "2026-11-30T02:42:46.000Z"
+      },
+      {
+        "id": 2917,
+        "views": 3920,
+        "publishedAt": "2026-11-29T04:51:59.000Z"
+      },
+      {
+        "id": 2916,
+        "views": 4440,
+        "publishedAt": "2026-11-27T08:56:20.000Z"
+      },
+      {
+        "id": 2911,
+        "views": 5000,
+        "publishedAt": "2026-11-26T07:59:01.000Z"
+      },
+      {
+        "id": 2908,
+        "views": 5670,
+        "publishedAt": "2026-11-25T06:13:02.000Z"
+      },
+      {
+        "id": 2906,
+        "views": 5730,
+        "publishedAt": "2026-11-24T10:09:29.000Z"
+      },
+      {
+        "id": 2904,
+        "views": 6030,
+        "publishedAt": "2026-11-22T13:37:11.000Z"
+      },
+      {
+        "id": 2903,
+        "views": 6110,
+        "publishedAt": "2026-11-21T17:36:28.000Z"
+      },
+      {
+        "id": 2902,
+        "views": 6730,
+        "publishedAt": "2026-11-20T18:33:01.000Z"
+      },
+      {
+        "id": 2900,
+        "views": 6460,
+        "publishedAt": "2026-11-20T06:02:11.000Z"
+      },
+      {
+        "id": 2899,
+        "views": 7190,
+        "publishedAt": "2026-11-19T02:29:15.000Z"
+      },
+      {
+        "id": 2898,
+        "views": 7110,
+        "publishedAt": "2026-11-18T11:13:01.000Z"
+      },
+      {
+        "id": 2897,
+        "views": 7100,
+        "publishedAt": "2026-11-17T15:21:20.000Z"
+      },
+      {
+        "id": 2896,
+        "views": 6900,
+        "publishedAt": "2026-11-17T12:31:28.000Z"
+      },
+      {
+        "id": 2895,
+        "views": 7820,
+        "publishedAt": "2026-11-16T15:55:16.000Z"
+      },
+      {
+        "id": 2892,
+        "views": 6860,
+        "publishedAt": "2026-11-15T06:13:35.000Z"
+      },
+      {
+        "id": 2891,
+        "views": 8210,
+        "publishedAt": "2026-11-13T18:19:09.000Z"
+      },
+      {
+        "id": 2890,
+        "views": 7460,
+        "publishedAt": "2026-11-13T15:19:39.000Z"
+      },
+      {
+        "id": 2889,
+        "views": 7230,
+        "publishedAt": "2026-11-13T09:42:37.000Z"
+      },
+      {
+        "id": 2888,
+        "views": 7110,
+        "publishedAt": "2026-11-12T19:59:01.000Z"
+      }
+    ]
+  },
+  "newgameproject": {
+    "source": "telegram-public",
+    "publicHandle": "NewGameProject",
+    "fetchedAt": "2026-11-30T07:37:30.822Z",
+    "count": 13,
+    "average": 5038,
+    "median": 5350,
+    "min": 1600,
+    "max": 6070,
+    "posts": [
+      {
+        "id": 33913,
+        "views": 1600,
+        "publishedAt": "2026-11-30T06:02:01.000Z"
+      },
+      {
+        "id": 33912,
+        "views": 4640,
+        "publishedAt": "2026-11-29T17:13:16.000Z"
+      },
+      {
+        "id": 33911,
+        "views": 4550,
+        "publishedAt": "2026-11-29T16:00:11.000Z"
+      },
+      {
+        "id": 33909,
+        "views": 4750,
+        "publishedAt": "2026-11-29T15:29:01.000Z"
+      },
+      {
+        "id": 33908,
+        "views": 5150,
+        "publishedAt": "2026-11-29T14:39:01.000Z"
+      },
+      {
+        "id": 33907,
+        "views": 4960,
+        "publishedAt": "2026-11-29T13:38:43.000Z"
+      },
+      {
+        "id": 33906,
+        "views": 5350,
+        "publishedAt": "2026-11-29T12:21:06.000Z"
+      },
+      {
+        "id": 33905,
+        "views": 5570,
+        "publishedAt": "2026-11-29T10:25:51.000Z"
+      },
+      {
+        "id": 33904,
+        "views": 5460,
+        "publishedAt": "2026-11-29T08:10:11.000Z"
+      },
+      {
+        "id": 33903,
+        "views": 5610,
+        "publishedAt": "2026-11-29T06:02:01.000Z"
+      },
+      {
+        "id": 33902,
+        "views": 5790,
+        "publishedAt": "2026-11-28T18:53:08.000Z"
+      },
+      {
+        "id": 33901,
+        "views": 6070,
+        "publishedAt": "2026-11-28T17:20:53.000Z"
+      },
+      {
+        "id": 33891,
+        "views": 5990,
+        "publishedAt": "2026-11-28T16:04:01.000Z"
+      }
+    ]
+  },
+  "poseidonskiy": {
+    "source": "telegram-public",
+    "publicHandle": "poseidonskiy",
+    "fetchedAt": "2026-11-30T07:37:29.848Z",
+    "count": 20,
+    "average": 3138,
+    "median": 2980,
+    "min": 877,
+    "max": 4420,
+    "posts": [
+      {
+        "id": 2478,
+        "views": 877,
+        "publishedAt": "2026-11-28T16:31:39.000Z"
+      },
+      {
+        "id": 2477,
+        "views": 1180,
+        "publishedAt": "2026-11-27T19:08:57.000Z"
+      },
+      {
+        "id": 2470,
+        "views": 2400,
+        "publishedAt": "2026-11-23T17:56:18.000Z"
+      },
+      {
+        "id": 2468,
+        "views": 2520,
+        "publishedAt": "2026-11-21T19:21:57.000Z"
+      },
+      {
+        "id": 2465,
+        "views": 2740,
+        "publishedAt": "2026-11-20T18:34:49.000Z"
+      },
+      {
+        "id": 2459,
+        "views": 2880,
+        "publishedAt": "2026-11-18T21:45:04.000Z"
+      },
+      {
+        "id": 2458,
+        "views": 3030,
+        "publishedAt": "2026-11-18T11:30:19.000Z"
+      },
+      {
+        "id": 2457,
+        "views": 2930,
+        "publishedAt": "2026-11-17T23:48:36.000Z"
+      },
+      {
+        "id": 2456,
+        "views": 2850,
+        "publishedAt": "2026-11-17T18:44:32.000Z"
+      },
+      {
+        "id": 2453,
+        "views": 2920,
+        "publishedAt": "2026-11-16T18:27:31.000Z"
+      },
+      {
+        "id": 2452,
+        "views": 2730,
+        "publishedAt": "2026-11-15T19:14:10.000Z"
+      },
+      {
+        "id": 2449,
+        "views": 3500,
+        "publishedAt": "2026-11-14T13:02:48.000Z"
+      },
+      {
+        "id": 2444,
+        "views": 4420,
+        "publishedAt": "2026-11-09T22:03:10.000Z"
+      },
+      {
+        "id": 2443,
+        "views": 3940,
+        "publishedAt": "2026-11-09T20:05:02.000Z"
+      },
+      {
+        "id": 2441,
+        "views": 4230,
+        "publishedAt": "2026-11-08T20:36:35.000Z"
+      },
+      {
+        "id": 2440,
+        "views": 3940,
+        "publishedAt": "2026-11-08T18:24:26.000Z"
+      },
+      {
+        "id": 2433,
+        "views": 3940,
+        "publishedAt": "2026-11-06T21:19:45.000Z"
+      },
+      {
+        "id": 2429,
+        "views": 3790,
+        "publishedAt": "2026-11-06T15:29:54.000Z"
+      },
+      {
+        "id": 2424,
+        "views": 3850,
+        "publishedAt": "2026-11-03T17:52:18.000Z"
+      },
+      {
+        "id": 2417,
+        "views": 4100,
+        "publishedAt": "2026-11-01T14:46:36.000Z"
+      }
+    ]
+  },
+  "rcifercs": {
+    "source": "telegram-public",
+    "publicHandle": "RciferCS",
+    "fetchedAt": "2026-11-30T07:37:29.737Z",
+    "count": 17,
+    "average": 2006,
+    "median": 1850,
+    "min": 1030,
+    "max": 3440,
+    "posts": [
+      {
+        "id": 3242,
+        "views": 1030,
+        "publishedAt": "2026-11-29T18:36:49.000Z"
+      },
+      {
+        "id": 3237,
+        "views": 1480,
+        "publishedAt": "2026-11-29T10:27:01.000Z"
+      },
+      {
+        "id": 3236,
+        "views": 1480,
+        "publishedAt": "2026-11-28T19:51:01.000Z"
+      },
+      {
+        "id": 3235,
+        "views": 1490,
+        "publishedAt": "2026-11-28T17:33:20.000Z"
+      },
+      {
+        "id": 3234,
+        "views": 1700,
+        "publishedAt": "2026-11-28T09:22:01.000Z"
+      },
+      {
+        "id": 3231,
+        "views": 2980,
+        "publishedAt": "2026-11-27T18:22:01.000Z"
+      },
+      {
+        "id": 3230,
+        "views": 3440,
+        "publishedAt": "2026-11-27T17:15:57.000Z"
+      },
+      {
+        "id": 3229,
+        "views": 2790,
+        "publishedAt": "2026-11-27T15:01:56.000Z"
+      },
+      {
+        "id": 3228,
+        "views": 2010,
+        "publishedAt": "2026-11-27T09:22:01.000Z"
+      },
+      {
+        "id": 3227,
+        "views": 2220,
+        "publishedAt": "2026-11-26T16:02:01.000Z"
+      },
+      {
+        "id": 3226,
+        "views": 1850,
+        "publishedAt": "2026-11-26T09:26:01.000Z"
+      },
+      {
+        "id": 3225,
+        "views": 1650,
+        "publishedAt": "2026-11-25T18:22:01.000Z"
+      },
+      {
+        "id": 3222,
+        "views": 2890,
+        "publishedAt": "2026-11-25T12:57:07.000Z"
+      },
+      {
+        "id": 3221,
+        "views": 1960,
+        "publishedAt": "2026-11-25T12:22:01.000Z"
+      },
+      {
+        "id": 3220,
+        "views": 1690,
+        "publishedAt": "2026-11-24T12:47:01.000Z"
+      },
+      {
+        "id": 3219,
+        "views": 1870,
+        "publishedAt": "2026-11-24T09:22:01.000Z"
+      },
+      {
+        "id": 3215,
+        "views": 1580,
+        "publishedAt": "2026-11-23T18:22:01.000Z"
+      }
+    ]
+  },
+  "relaxcis": {
+    "source": "telegram-public",
+    "publicHandle": "relaxcis",
+    "fetchedAt": "2026-11-30T07:37:30.494Z",
+    "count": 18,
+    "average": 10506,
+    "median": 10025,
+    "min": 3580,
+    "max": 19400,
+    "posts": [
+      {
+        "id": 3184,
+        "views": 3580,
+        "publishedAt": "2026-11-27T23:02:15.000Z"
+      },
+      {
+        "id": 3183,
+        "views": 3600,
+        "publishedAt": "2026-11-27T23:00:10.000Z"
+      },
+      {
+        "id": 3181,
+        "views": 5410,
+        "publishedAt": "2026-11-26T22:03:36.000Z"
+      },
+      {
+        "id": 3180,
+        "views": 5800,
+        "publishedAt": "2026-11-26T16:13:48.000Z"
+      },
+      {
+        "id": 3178,
+        "views": 5770,
+        "publishedAt": "2026-11-25T16:06:13.000Z"
+      },
+      {
+        "id": 3177,
+        "views": 5540,
+        "publishedAt": "2026-11-25T16:06:04.000Z"
+      },
+      {
+        "id": 3176,
+        "views": 6820,
+        "publishedAt": "2026-11-23T17:03:11.000Z"
+      },
+      {
+        "id": 3174,
+        "views": 7640,
+        "publishedAt": "2026-11-23T12:57:16.000Z"
+      },
+      {
+        "id": 3173,
+        "views": 8250,
+        "publishedAt": "2026-11-22T23:18:52.000Z"
+      },
+      {
+        "id": 3172,
+        "views": 11800,
+        "publishedAt": "2026-11-19T19:27:34.000Z"
+      },
+      {
+        "id": 3171,
+        "views": 13300,
+        "publishedAt": "2026-11-18T16:35:54.000Z"
+      },
+      {
+        "id": 3170,
+        "views": 14100,
+        "publishedAt": "2026-11-17T21:14:26.000Z"
+      },
+      {
+        "id": 3169,
+        "views": 18800,
+        "publishedAt": "2026-11-14T17:43:08.000Z"
+      },
+      {
+        "id": 3168,
+        "views": 19400,
+        "publishedAt": "2026-11-13T13:55:22.000Z"
+      },
+      {
+        "id": 3167,
+        "views": 18000,
+        "publishedAt": "2026-11-12T16:22:01.000Z"
+      },
+      {
+        "id": 3166,
+        "views": 13700,
+        "publishedAt": "2026-11-10T16:11:00.000Z"
+      },
+      {
+        "id": 3164,
+        "views": 13300,
+        "publishedAt": "2026-11-09T11:21:09.000Z"
+      },
+      {
+        "id": 3159,
+        "views": 14300,
+        "publishedAt": "2026-11-06T10:05:19.000Z"
+      }
+    ]
+  },
+  "reportdota2": {
+    "source": "telegram-public",
+    "publicHandle": "reportdota2",
+    "fetchedAt": "2026-11-30T07:37:30.230Z",
+    "count": 18,
+    "average": 7730,
+    "median": 8080,
+    "min": 2230,
+    "max": 8830,
+    "posts": [
+      {
+        "id": 2962,
+        "views": 2230,
+        "publishedAt": "2026-11-30T05:30:50.000Z"
+      },
+      {
+        "id": 2961,
+        "views": 7490,
+        "publishedAt": "2026-11-29T15:34:27.000Z"
+      },
+      {
+        "id": 2960,
+        "views": 6990,
+        "publishedAt": "2026-11-29T10:30:43.000Z"
+      },
+      {
+        "id": 2959,
+        "views": 7560,
+        "publishedAt": "2026-11-29T05:32:24.000Z"
+      },
+      {
+        "id": 2958,
+        "views": 7510,
+        "publishedAt": "2026-11-28T15:34:53.000Z"
+      },
+      {
+        "id": 2956,
+        "views": 7800,
+        "publishedAt": "2026-11-28T10:34:25.000Z"
+      },
+      {
+        "id": 2955,
+        "views": 7660,
+        "publishedAt": "2026-11-28T05:33:41.000Z"
+      },
+      {
+        "id": 2954,
+        "views": 8020,
+        "publishedAt": "2026-11-27T15:30:37.000Z"
+      },
+      {
+        "id": 2953,
+        "views": 7950,
+        "publishedAt": "2026-11-27T10:32:02.000Z"
+      },
+      {
+        "id": 2952,
+        "views": 8400,
+        "publishedAt": "2026-11-27T05:33:45.000Z"
+      },
+      {
+        "id": 2951,
+        "views": 8140,
+        "publishedAt": "2026-11-26T15:31:05.000Z"
+      },
+      {
+        "id": 2947,
+        "views": 8400,
+        "publishedAt": "2026-11-26T10:33:33.000Z"
+      },
+      {
+        "id": 2946,
+        "views": 8650,
+        "publishedAt": "2026-11-26T05:33:34.000Z"
+      },
+      {
+        "id": 2945,
+        "views": 8200,
+        "publishedAt": "2026-11-25T16:32:31.000Z"
+      },
+      {
+        "id": 2943,
+        "views": 8150,
+        "publishedAt": "2026-11-25T10:32:51.000Z"
+      },
+      {
+        "id": 2942,
+        "views": 8560,
+        "publishedAt": "2026-11-25T05:35:04.000Z"
+      },
+      {
+        "id": 2940,
+        "views": 8600,
+        "publishedAt": "2026-11-24T16:35:19.000Z"
+      },
+      {
+        "id": 2938,
+        "views": 8830,
+        "publishedAt": "2026-11-24T10:34:06.000Z"
+      }
+    ]
+  },
+  "ru2ch": {
+    "source": "telegram-public",
+    "publicHandle": "ru2ch",
+    "fetchedAt": "2026-11-30T07:37:31.193Z",
+    "count": 18,
+    "average": 107683,
+    "median": 129000,
+    "min": 28500,
+    "max": 137000,
+    "posts": [
+      {
+        "id": 183254,
+        "views": 28500,
+        "publishedAt": "2026-11-30T07:18:42.000Z"
+      },
+      {
+        "id": 183253,
+        "views": 46900,
+        "publishedAt": "2026-11-30T06:55:07.000Z"
+      },
+      {
+        "id": 183252,
+        "views": 60100,
+        "publishedAt": "2026-11-30T06:25:30.000Z"
+      },
+      {
+        "id": 183251,
+        "views": 70000,
+        "publishedAt": "2026-11-30T05:55:34.000Z"
+      },
+      {
+        "id": 183250,
+        "views": 79100,
+        "publishedAt": "2026-11-30T05:28:41.000Z"
+      },
+      {
+        "id": 183249,
+        "views": 85700,
+        "publishedAt": "2026-11-30T05:01:00.000Z"
+      },
+      {
+        "id": 183248,
+        "views": 125000,
+        "publishedAt": "2026-11-29T22:40:10.000Z"
+      },
+      {
+        "id": 183247,
+        "views": 133000,
+        "publishedAt": "2026-11-29T21:26:47.000Z"
+      },
+      {
+        "id": 183246,
+        "views": 137000,
+        "publishedAt": "2026-11-29T20:45:08.000Z"
+      },
+      {
+        "id": 183245,
+        "views": 132000,
+        "publishedAt": "2026-11-29T20:05:11.000Z"
+      },
+      {
+        "id": 183244,
+        "views": 131000,
+        "publishedAt": "2026-11-29T19:25:11.000Z"
+      },
+      {
+        "id": 183243,
+        "views": 130000,
+        "publishedAt": "2026-11-29T18:45:11.000Z"
+      },
+      {
+        "id": 183242,
+        "views": 129000,
+        "publishedAt": "2026-11-29T18:29:44.000Z"
+      },
+      {
+        "id": 183241,
+        "views": 133000,
+        "publishedAt": "2026-11-29T18:01:24.000Z"
+      },
+      {
+        "id": 183240,
+        "views": 130000,
+        "publishedAt": "2026-11-29T17:45:13.000Z"
+      },
+      {
+        "id": 183238,
+        "views": 130000,
+        "publishedAt": "2026-11-29T17:10:12.000Z"
+      },
+      {
+        "id": 183237,
+        "views": 129000,
+        "publishedAt": "2026-11-29T16:40:30.000Z"
+      },
+      {
+        "id": 183230,
+        "views": 129000,
+        "publishedAt": "2026-11-29T16:25:16.000Z"
+      }
+    ]
+  },
+  "ru2chvg": {
+    "source": "telegram-public",
+    "publicHandle": "ru2chvg",
+    "fetchedAt": "2026-11-30T07:37:30.810Z",
+    "count": 10,
+    "average": 32608,
+    "median": 38900,
+    "min": 5480,
+    "max": 44300,
+    "posts": [
+      {
+        "id": 66259,
+        "views": 5480,
+        "publishedAt": "2026-11-30T07:26:05.000Z"
+      },
+      {
+        "id": 66256,
+        "views": 14700,
+        "publishedAt": "2026-11-30T06:42:01.000Z"
+      },
+      {
+        "id": 66255,
+        "views": 20100,
+        "publishedAt": "2026-11-30T05:58:54.000Z"
+      },
+      {
+        "id": 66254,
+        "views": 34500,
+        "publishedAt": "2026-11-29T19:51:16.000Z"
+      },
+      {
+        "id": 66250,
+        "views": 36800,
+        "publishedAt": "2026-11-29T18:48:39.000Z"
+      },
+      {
+        "id": 66249,
+        "views": 41000,
+        "publishedAt": "2026-11-29T17:47:03.000Z"
+      },
+      {
+        "id": 66243,
+        "views": 42100,
+        "publishedAt": "2026-11-29T16:47:14.000Z"
+      },
+      {
+        "id": 66242,
+        "views": 42900,
+        "publishedAt": "2026-11-29T15:43:18.000Z"
+      },
+      {
+        "id": 66241,
+        "views": 44300,
+        "publishedAt": "2026-11-29T14:45:19.000Z"
+      },
+      {
+        "id": 66240,
+        "views": 44200,
+        "publishedAt": "2026-11-29T13:48:18.000Z"
+      }
+    ]
+  },
+  "rush_plent": {
+    "source": "telegram-public",
+    "publicHandle": "rush_plent",
+    "fetchedAt": "2026-11-30T07:37:29.934Z",
+    "count": 20,
+    "average": 2029,
+    "median": 1935,
+    "min": 1610,
+    "max": 3120,
+    "posts": [
+      {
+        "id": 525,
+        "views": 1850,
+        "publishedAt": "2026-11-30T05:43:26.000Z"
+      },
+      {
+        "id": 524,
+        "views": 1720,
+        "publishedAt": "2026-11-29T19:42:42.000Z"
+      },
+      {
+        "id": 522,
+        "views": 1850,
+        "publishedAt": "2026-11-22T16:59:57.000Z"
+      },
+      {
+        "id": 521,
+        "views": 3120,
+        "publishedAt": "2026-11-16T01:56:59.000Z"
+      },
+      {
+        "id": 519,
+        "views": 1610,
+        "publishedAt": "2026-10-25T11:30:59.000Z"
+      },
+      {
+        "id": 518,
+        "views": 1820,
+        "publishedAt": "2026-10-20T09:39:23.000Z"
+      },
+      {
+        "id": 517,
+        "views": 1790,
+        "publishedAt": "2026-10-15T12:33:02.000Z"
+      },
+      {
+        "id": 516,
+        "views": 1890,
+        "publishedAt": "2026-10-12T08:20:50.000Z"
+      },
+      {
+        "id": 513,
+        "views": 2170,
+        "publishedAt": "2026-09-23T23:55:43.000Z"
+      },
+      {
+        "id": 512,
+        "views": 1970,
+        "publishedAt": "2026-09-13T12:20:04.000Z"
+      },
+      {
+        "id": 510,
+        "views": 2090,
+        "publishedAt": "2026-09-11T06:04:24.000Z"
+      },
+      {
+        "id": 503,
+        "views": 2470,
+        "publishedAt": "2026-08-31T20:10:03.000Z"
+      },
+      {
+        "id": 502,
+        "views": 2240,
+        "publishedAt": "2026-08-30T12:11:11.000Z"
+      },
+      {
+        "id": 496,
+        "views": 2160,
+        "publishedAt": "2026-08-25T17:32:11.000Z"
+      },
+      {
+        "id": 495,
+        "views": 1970,
+        "publishedAt": "2026-08-25T09:02:06.000Z"
+      },
+      {
+        "id": 494,
+        "views": 1910,
+        "publishedAt": "2026-08-23T13:10:56.000Z"
+      },
+      {
+        "id": 491,
+        "views": 1890,
+        "publishedAt": "2026-08-22T22:01:11.000Z"
+      },
+      {
+        "id": 487,
+        "views": 1910,
+        "publishedAt": "2026-08-21T20:34:42.000Z"
+      },
+      {
+        "id": 485,
+        "views": 2180,
+        "publishedAt": "2026-08-20T09:24:05.000Z"
+      },
+      {
+        "id": 476,
+        "views": 1960,
+        "publishedAt": "2026-08-06T10:25:02.000Z"
+      }
+    ]
+  },
+  "rush_priz": {
+    "source": "telegram-public",
+    "publicHandle": "rush_priz",
+    "fetchedAt": "2026-11-30T07:37:29.751Z",
+    "count": 20,
+    "average": 3737,
+    "median": 3430,
+    "min": 2200,
+    "max": 5650,
+    "posts": [
+      {
+        "id": 528,
+        "views": 3730,
+        "publishedAt": "2026-11-29T17:57:18.000Z"
+      },
+      {
+        "id": 525,
+        "views": 2270,
+        "publishedAt": "2026-11-18T14:56:32.000Z"
+      },
+      {
+        "id": 522,
+        "views": 2280,
+        "publishedAt": "2026-11-12T13:58:01.000Z"
+      },
+      {
+        "id": 521,
+        "views": 2200,
+        "publishedAt": "2026-11-10T16:59:10.000Z"
+      },
+      {
+        "id": 518,
+        "views": 2320,
+        "publishedAt": "2026-11-08T13:41:32.000Z"
+      },
+      {
+        "id": 514,
+        "views": 2660,
+        "publishedAt": "2026-11-02T18:22:51.000Z"
+      },
+      {
+        "id": 512,
+        "views": 2890,
+        "publishedAt": "2026-10-29T18:57:32.000Z"
+      },
+      {
+        "id": 510,
+        "views": 3130,
+        "publishedAt": "2026-10-24T14:06:51.000Z"
+      },
+      {
+        "id": 509,
+        "views": 3050,
+        "publishedAt": "2026-10-23T18:34:21.000Z"
+      },
+      {
+        "id": 505,
+        "views": 3000,
+        "publishedAt": "2026-10-13T19:22:01.000Z"
+      },
+      {
+        "id": 500,
+        "views": 3380,
+        "publishedAt": "2026-10-10T18:00:39.000Z"
+      },
+      {
+        "id": 498,
+        "views": 3480,
+        "publishedAt": "2026-10-09T11:30:47.000Z"
+      },
+      {
+        "id": 494,
+        "views": 5650,
+        "publishedAt": "2026-10-07T20:15:51.000Z"
+      },
+      {
+        "id": 488,
+        "views": 4420,
+        "publishedAt": "2026-09-24T00:59:40.000Z"
+      },
+      {
+        "id": 472,
+        "views": 4990,
+        "publishedAt": "2026-08-26T11:47:56.000Z"
+      },
+      {
+        "id": 464,
+        "views": 5250,
+        "publishedAt": "2026-08-17T11:29:28.000Z"
+      },
+      {
+        "id": 462,
+        "views": 4750,
+        "publishedAt": "2026-08-15T12:53:34.000Z"
+      },
+      {
+        "id": 457,
+        "views": 5550,
+        "publishedAt": "2026-08-08T15:58:46.000Z"
+      },
+      {
+        "id": 450,
+        "views": 4850,
+        "publishedAt": "2026-07-30T17:37:21.000Z"
+      },
+      {
+        "id": 442,
+        "views": 4890,
+        "publishedAt": "2026-07-27T12:48:44.000Z"
+      }
+    ]
+  },
+  "rushbeecsgo": {
+    "source": "telegram-public",
+    "publicHandle": "rushbeecsgo",
+    "fetchedAt": "2026-11-30T07:37:29.965Z",
+    "count": 19,
+    "average": 2424,
+    "median": 2600,
+    "min": 838,
+    "max": 2800,
+    "posts": [
+      {
+        "id": 9479,
+        "views": 838,
+        "publishedAt": "2026-11-30T05:51:45.000Z"
+      },
+      {
+        "id": 9477,
+        "views": 1880,
+        "publishedAt": "2026-11-29T17:00:51.000Z"
+      },
+      {
+        "id": 9476,
+        "views": 2130,
+        "publishedAt": "2026-11-29T13:30:09.000Z"
+      },
+      {
+        "id": 9475,
+        "views": 2230,
+        "publishedAt": "2026-11-29T12:57:36.000Z"
+      },
+      {
+        "id": 9474,
+        "views": 2300,
+        "publishedAt": "2026-11-29T05:57:53.000Z"
+      },
+      {
+        "id": 9473,
+        "views": 2600,
+        "publishedAt": "2026-11-28T18:34:37.000Z"
+      },
+      {
+        "id": 9472,
+        "views": 2600,
+        "publishedAt": "2026-11-28T13:13:33.000Z"
+      },
+      {
+        "id": 9471,
+        "views": 2600,
+        "publishedAt": "2026-11-28T07:14:41.000Z"
+      },
+      {
+        "id": 9470,
+        "views": 2540,
+        "publishedAt": "2026-11-28T05:02:00.000Z"
+      },
+      {
+        "id": 9469,
+        "views": 2650,
+        "publishedAt": "2026-11-27T19:08:38.000Z"
+      },
+      {
+        "id": 9468,
+        "views": 2630,
+        "publishedAt": "2026-11-27T18:46:05.000Z"
+      },
+      {
+        "id": 9467,
+        "views": 2640,
+        "publishedAt": "2026-11-27T17:12:21.000Z"
+      },
+      {
+        "id": 9466,
+        "views": 2550,
+        "publishedAt": "2026-11-27T15:19:16.000Z"
+      },
+      {
+        "id": 9465,
+        "views": 2530,
+        "publishedAt": "2026-11-27T14:59:17.000Z"
+      },
+      {
+        "id": 9463,
+        "views": 2680,
+        "publishedAt": "2026-11-27T13:08:14.000Z"
+      },
+      {
+        "id": 9461,
+        "views": 2800,
+        "publishedAt": "2026-11-27T10:17:35.000Z"
+      },
+      {
+        "id": 9460,
+        "views": 2600,
+        "publishedAt": "2026-11-27T08:09:46.000Z"
+      },
+      {
+        "id": 9459,
+        "views": 2610,
+        "publishedAt": "2026-11-27T05:15:06.000Z"
+      },
+      {
+        "id": 9458,
+        "views": 2650,
+        "publishedAt": "2026-11-26T19:22:49.000Z"
+      }
+    ]
+  },
+  "sadbagg": {
+    "source": "telegram-public",
+    "publicHandle": "sadbagg",
+    "fetchedAt": "2026-11-30T07:37:30.492Z",
+    "count": 20,
+    "average": 30845,
+    "median": 28750,
+    "min": 15700,
+    "max": 45300,
+    "posts": [
+      {
+        "id": 3858,
+        "views": 15700,
+        "publishedAt": "2026-11-26T17:36:24.000Z"
+      },
+      {
+        "id": 3848,
+        "views": 26900,
+        "publishedAt": "2026-11-23T14:27:22.000Z"
+      },
+      {
+        "id": 3840,
+        "views": 31300,
+        "publishedAt": "2026-11-19T16:59:54.000Z"
+      },
+      {
+        "id": 3838,
+        "views": 29900,
+        "publishedAt": "2026-11-19T12:25:19.000Z"
+      },
+      {
+        "id": 3837,
+        "views": 28500,
+        "publishedAt": "2026-11-19T11:49:54.000Z"
+      },
+      {
+        "id": 3836,
+        "views": 28000,
+        "publishedAt": "2026-11-18T14:00:03.000Z"
+      },
+      {
+        "id": 3835,
+        "views": 23500,
+        "publishedAt": "2026-11-18T11:19:34.000Z"
+      },
+      {
+        "id": 3834,
+        "views": 26600,
+        "publishedAt": "2026-11-17T14:01:34.000Z"
+      },
+      {
+        "id": 3832,
+        "views": 24400,
+        "publishedAt": "2026-11-16T17:53:28.000Z"
+      },
+      {
+        "id": 3831,
+        "views": 23900,
+        "publishedAt": "2026-11-16T17:16:23.000Z"
+      },
+      {
+        "id": 3829,
+        "views": 20500,
+        "publishedAt": "2026-11-15T14:50:42.000Z"
+      },
+      {
+        "id": 3822,
+        "views": 29000,
+        "publishedAt": "2026-11-13T13:15:55.000Z"
+      },
+      {
+        "id": 3816,
+        "views": 37600,
+        "publishedAt": "2026-11-11T16:36:33.000Z"
+      },
+      {
+        "id": 3815,
+        "views": 35700,
+        "publishedAt": "2026-11-11T13:32:00.000Z"
+      },
+      {
+        "id": 3814,
+        "views": 27900,
+        "publishedAt": "2026-11-11T11:49:55.000Z"
+      },
+      {
+        "id": 3805,
+        "views": 34700,
+        "publishedAt": "2026-11-07T14:34:27.000Z"
+      },
+      {
+        "id": 3796,
+        "views": 42200,
+        "publishedAt": "2026-11-05T11:48:07.000Z"
+      },
+      {
+        "id": 3787,
+        "views": 41600,
+        "publishedAt": "2026-11-02T15:31:29.000Z"
+      },
+      {
+        "id": 3780,
+        "views": 45300,
+        "publishedAt": "2026-10-27T15:01:13.000Z"
+      },
+      {
+        "id": 3778,
+        "views": 43700,
+        "publishedAt": "2026-10-26T17:12:01.000Z"
+      }
+    ]
+  },
+  "samondota2": {
+    "source": "telegram-public",
+    "publicHandle": "samondota2",
+    "fetchedAt": "2026-11-30T07:37:30.356Z",
+    "count": 20,
+    "average": 25833,
+    "median": 25800,
+    "min": 8460,
+    "max": 43300,
+    "posts": [
+      {
+        "id": 851,
+        "views": 8460,
+        "publishedAt": "2026-11-21T16:27:24.000Z"
+      },
+      {
+        "id": 850,
+        "views": 14700,
+        "publishedAt": "2026-11-10T16:50:34.000Z"
+      },
+      {
+        "id": 846,
+        "views": 22300,
+        "publishedAt": "2026-10-20T10:55:14.000Z"
+      },
+      {
+        "id": 842,
+        "views": 22400,
+        "publishedAt": "2026-10-19T06:27:41.000Z"
+      },
+      {
+        "id": 840,
+        "views": 21500,
+        "publishedAt": "2026-10-17T20:13:13.000Z"
+      },
+      {
+        "id": 839,
+        "views": 20700,
+        "publishedAt": "2026-10-17T19:51:50.000Z"
+      },
+      {
+        "id": 838,
+        "views": 19200,
+        "publishedAt": "2026-10-17T19:49:38.000Z"
+      },
+      {
+        "id": 833,
+        "views": 43300,
+        "publishedAt": "2026-10-01T09:45:08.000Z"
+      },
+      {
+        "id": 831,
+        "views": 35100,
+        "publishedAt": "2026-09-29T20:55:56.000Z"
+      },
+      {
+        "id": 830,
+        "views": 27000,
+        "publishedAt": "2026-09-29T16:00:10.000Z"
+      },
+      {
+        "id": 828,
+        "views": 28400,
+        "publishedAt": "2026-09-25T09:47:55.000Z"
+      },
+      {
+        "id": 825,
+        "views": 24400,
+        "publishedAt": "2026-09-23T13:25:44.000Z"
+      },
+      {
+        "id": 822,
+        "views": 23600,
+        "publishedAt": "2026-09-22T14:05:21.000Z"
+      },
+      {
+        "id": 821,
+        "views": 29200,
+        "publishedAt": "2026-09-14T15:58:09.000Z"
+      },
+      {
+        "id": 819,
+        "views": 27900,
+        "publishedAt": "2026-09-12T13:16:28.000Z"
+      },
+      {
+        "id": 815,
+        "views": 34100,
+        "publishedAt": "2026-08-23T11:56:54.000Z"
+      },
+      {
+        "id": 814,
+        "views": 24600,
+        "publishedAt": "2026-08-22T17:27:32.000Z"
+      },
+      {
+        "id": 812,
+        "views": 30700,
+        "publishedAt": "2026-08-17T07:24:12.000Z"
+      },
+      {
+        "id": 811,
+        "views": 29000,
+        "publishedAt": "2026-08-14T12:51:19.000Z"
+      },
+      {
+        "id": 810,
+        "views": 30100,
+        "publishedAt": "2026-08-10T18:55:42.000Z"
+      }
+    ]
+  },
+  "seijomaru": {
+    "source": "telegram-public",
+    "publicHandle": "seijomaru",
+    "fetchedAt": "2026-11-30T07:37:30.928Z",
+    "count": 20,
+    "average": 14502,
+    "median": 15950,
+    "min": 3860,
+    "max": 18600,
+    "posts": [
+      {
+        "id": 694,
+        "views": 3860,
+        "publishedAt": "2026-11-26T16:00:03.000Z"
+      },
+      {
+        "id": 692,
+        "views": 6480,
+        "publishedAt": "2026-11-21T16:00:04.000Z"
+      },
+      {
+        "id": 687,
+        "views": 10600,
+        "publishedAt": "2026-11-13T16:31:04.000Z"
+      },
+      {
+        "id": 686,
+        "views": 10100,
+        "publishedAt": "2026-11-13T16:30:02.000Z"
+      },
+      {
+        "id": 681,
+        "views": 11100,
+        "publishedAt": "2026-11-10T16:30:02.000Z"
+      },
+      {
+        "id": 676,
+        "views": 13300,
+        "publishedAt": "2026-11-01T15:57:08.000Z"
+      },
+      {
+        "id": 674,
+        "views": 13900,
+        "publishedAt": "2026-10-26T17:01:01.000Z"
+      },
+      {
+        "id": 673,
+        "views": 13700,
+        "publishedAt": "2026-10-26T17:00:06.000Z"
+      },
+      {
+        "id": 671,
+        "views": 15400,
+        "publishedAt": "2026-10-21T16:01:02.000Z"
+      },
+      {
+        "id": 670,
+        "views": 14900,
+        "publishedAt": "2026-10-21T16:00:02.000Z"
+      },
+      {
+        "id": 668,
+        "views": 16500,
+        "publishedAt": "2026-10-16T16:01:02.000Z"
+      },
+      {
+        "id": 667,
+        "views": 16600,
+        "publishedAt": "2026-10-16T16:00:03.000Z"
+      },
+      {
+        "id": 665,
+        "views": 18500,
+        "publishedAt": "2026-10-10T15:05:02.000Z"
+      },
+      {
+        "id": 663,
+        "views": 18100,
+        "publishedAt": "2026-10-03T16:01:04.000Z"
+      },
+      {
+        "id": 662,
+        "views": 18500,
+        "publishedAt": "2026-10-03T16:00:05.000Z"
+      },
+      {
+        "id": 660,
+        "views": 18100,
+        "publishedAt": "2026-10-02T17:39:02.000Z"
+      },
+      {
+        "id": 659,
+        "views": 18600,
+        "publishedAt": "2026-10-02T17:38:19.000Z"
+      },
+      {
+        "id": 657,
+        "views": 17200,
+        "publishedAt": "2026-10-01T18:00:03.000Z"
+      },
+      {
+        "id": 655,
+        "views": 16600,
+        "publishedAt": "2026-09-28T19:00:02.000Z"
+      },
+      {
+        "id": 653,
+        "views": 18000,
+        "publishedAt": "2026-09-25T23:46:04.000Z"
+      }
+    ]
+  },
+  "skesti": {
+    "source": "telegram-public",
+    "publicHandle": "skesti",
+    "fetchedAt": "2026-11-30T07:37:30.973Z",
+    "count": 20,
+    "average": 13406,
+    "median": 13500,
+    "min": 8420,
+    "max": 16700,
+    "posts": [
+      {
+        "id": 4913,
+        "views": 8420,
+        "publishedAt": "2026-11-29T20:04:56.000Z"
+      },
+      {
+        "id": 4912,
+        "views": 10500,
+        "publishedAt": "2026-11-29T15:35:36.000Z"
+      },
+      {
+        "id": 4911,
+        "views": 12200,
+        "publishedAt": "2026-11-28T20:35:44.000Z"
+      },
+      {
+        "id": 4910,
+        "views": 12300,
+        "publishedAt": "2026-11-28T17:54:01.000Z"
+      },
+      {
+        "id": 4909,
+        "views": 12200,
+        "publishedAt": "2026-11-28T16:48:45.000Z"
+      },
+      {
+        "id": 4908,
+        "views": 13000,
+        "publishedAt": "2026-11-27T19:16:39.000Z"
+      },
+      {
+        "id": 4907,
+        "views": 12900,
+        "publishedAt": "2026-11-27T17:45:12.000Z"
+      },
+      {
+        "id": 4906,
+        "views": 12600,
+        "publishedAt": "2026-11-27T16:40:37.000Z"
+      },
+      {
+        "id": 4904,
+        "views": 13300,
+        "publishedAt": "2026-11-27T13:10:54.000Z"
+      },
+      {
+        "id": 4902,
+        "views": 13900,
+        "publishedAt": "2026-11-26T19:16:51.000Z"
+      },
+      {
+        "id": 4901,
+        "views": 13500,
+        "publishedAt": "2026-11-26T18:06:40.000Z"
+      },
+      {
+        "id": 4900,
+        "views": 13500,
+        "publishedAt": "2026-11-26T16:01:50.000Z"
+      },
+      {
+        "id": 4898,
+        "views": 14000,
+        "publishedAt": "2026-11-26T14:03:45.000Z"
+      },
+      {
+        "id": 4897,
+        "views": 14100,
+        "publishedAt": "2026-11-26T13:43:14.000Z"
+      },
+      {
+        "id": 4894,
+        "views": 13900,
+        "publishedAt": "2026-11-26T11:26:02.000Z"
+      },
+      {
+        "id": 4893,
+        "views": 14800,
+        "publishedAt": "2026-11-25T19:12:10.000Z"
+      },
+      {
+        "id": 4892,
+        "views": 16700,
+        "publishedAt": "2026-11-25T14:34:05.000Z"
+      },
+      {
+        "id": 4891,
+        "views": 15500,
+        "publishedAt": "2026-11-24T18:51:27.000Z"
+      },
+      {
+        "id": 4890,
+        "views": 15200,
+        "publishedAt": "2026-11-24T17:33:53.000Z"
+      },
+      {
+        "id": 4889,
+        "views": 15600,
+        "publishedAt": "2026-11-23T21:47:22.000Z"
+      }
+    ]
+  },
+  "solution00page": {
+    "source": "telegram-public",
+    "publicHandle": "solutioN00page",
+    "fetchedAt": "2026-11-30T07:37:29.931Z",
+    "count": 18,
+    "average": 1221,
+    "median": 1315,
+    "min": 431,
+    "max": 1870,
+    "posts": [
+      {
+        "id": 1661,
+        "views": 431,
+        "publishedAt": "2026-11-29T16:59:24.000Z"
+      },
+      {
+        "id": 1660,
+        "views": 643,
+        "publishedAt": "2026-11-29T13:29:26.000Z"
+      },
+      {
+        "id": 1659,
+        "views": 772,
+        "publishedAt": "2026-11-29T11:39:49.000Z"
+      },
+      {
+        "id": 1658,
+        "views": 898,
+        "publishedAt": "2026-11-27T21:03:22.000Z"
+      },
+      {
+        "id": 1657,
+        "views": 986,
+        "publishedAt": "2026-11-26T20:49:48.000Z"
+      },
+      {
+        "id": 1656,
+        "views": 945,
+        "publishedAt": "2026-11-26T15:49:18.000Z"
+      },
+      {
+        "id": 1655,
+        "views": 1050,
+        "publishedAt": "2026-11-25T18:49:05.000Z"
+      },
+      {
+        "id": 1653,
+        "views": 1390,
+        "publishedAt": "2026-11-22T20:01:52.000Z"
+      },
+      {
+        "id": 1652,
+        "views": 1420,
+        "publishedAt": "2026-11-22T14:38:02.000Z"
+      },
+      {
+        "id": 1651,
+        "views": 1570,
+        "publishedAt": "2026-11-20T12:23:42.000Z"
+      },
+      {
+        "id": 1649,
+        "views": 1560,
+        "publishedAt": "2026-11-18T15:32:27.000Z"
+      },
+      {
+        "id": 1648,
+        "views": 1230,
+        "publishedAt": "2026-11-18T15:31:26.000Z"
+      },
+      {
+        "id": 1647,
+        "views": 1240,
+        "publishedAt": "2026-11-18T14:30:42.000Z"
+      },
+      {
+        "id": 1643,
+        "views": 1400,
+        "publishedAt": "2026-11-17T11:59:36.000Z"
+      },
+      {
+        "id": 1641,
+        "views": 1530,
+        "publishedAt": "2026-11-16T12:55:48.000Z"
+      },
+      {
+        "id": 1640,
+        "views": 1610,
+        "publishedAt": "2026-11-16T11:07:33.000Z"
+      },
+      {
+        "id": 1636,
+        "views": 1430,
+        "publishedAt": "2026-11-14T13:31:03.000Z"
+      },
+      {
+        "id": 1635,
+        "views": 1870,
+        "publishedAt": "2026-11-10T13:50:43.000Z"
+      }
+    ]
+  },
+  "soshiteru": {
+    "source": "telegram-public",
+    "publicHandle": "soshiteru",
+    "fetchedAt": "2026-11-30T07:37:30.510Z",
+    "count": 16,
+    "average": 3342,
+    "median": 3235,
+    "min": 1160,
+    "max": 6490,
+    "posts": [
+      {
+        "id": 2829,
+        "views": 1160,
+        "publishedAt": "2026-11-29T15:21:25.000Z"
+      },
+      {
+        "id": 2828,
+        "views": 3970,
+        "publishedAt": "2026-11-24T23:38:56.000Z"
+      },
+      {
+        "id": 2827,
+        "views": 3550,
+        "publishedAt": "2026-11-18T20:21:53.000Z"
+      },
+      {
+        "id": 2826,
+        "views": 6490,
+        "publishedAt": "2026-11-18T19:58:25.000Z"
+      },
+      {
+        "id": 2825,
+        "views": 3700,
+        "publishedAt": "2026-11-18T19:12:58.000Z"
+      },
+      {
+        "id": 2824,
+        "views": 3310,
+        "publishedAt": "2026-11-16T23:14:20.000Z"
+      },
+      {
+        "id": 2823,
+        "views": 3130,
+        "publishedAt": "2026-11-16T19:55:38.000Z"
+      },
+      {
+        "id": 2822,
+        "views": 3040,
+        "publishedAt": "2026-11-16T13:27:44.000Z"
+      },
+      {
+        "id": 2821,
+        "views": 3180,
+        "publishedAt": "2026-11-15T21:34:40.000Z"
+      },
+      {
+        "id": 2820,
+        "views": 3310,
+        "publishedAt": "2026-11-14T19:17:29.000Z"
+      },
+      {
+        "id": 2819,
+        "views": 3470,
+        "publishedAt": "2026-11-13T01:49:08.000Z"
+      },
+      {
+        "id": 2818,
+        "views": 3290,
+        "publishedAt": "2026-11-12T19:05:03.000Z"
+      },
+      {
+        "id": 2815,
+        "views": 2900,
+        "publishedAt": "2026-11-12T16:38:29.000Z"
+      },
+      {
+        "id": 2813,
+        "views": 2700,
+        "publishedAt": "2026-11-12T10:05:29.000Z"
+      },
+      {
+        "id": 2810,
+        "views": 3160,
+        "publishedAt": "2026-11-11T19:13:25.000Z"
+      },
+      {
+        "id": 2808,
+        "views": 3110,
+        "publishedAt": "2026-11-11T16:05:53.000Z"
+      }
+    ]
+  },
+  "soshiteru_dota": {
+    "source": "telegram-public",
+    "publicHandle": "soshiteru_dota",
+    "fetchedAt": "2026-11-30T07:37:30.484Z",
+    "count": 19,
+    "average": 2609,
+    "median": 2560,
+    "min": 740,
+    "max": 4660,
+    "posts": [
+      {
+        "id": 1368,
+        "views": 740,
+        "publishedAt": "2026-11-30T05:27:56.000Z"
+      },
+      {
+        "id": 1367,
+        "views": 1460,
+        "publishedAt": "2026-11-28T15:37:59.000Z"
+      },
+      {
+        "id": 1366,
+        "views": 2010,
+        "publishedAt": "2026-11-24T23:39:01.000Z"
+      },
+      {
+        "id": 1365,
+        "views": 2660,
+        "publishedAt": "2026-11-18T19:58:29.000Z"
+      },
+      {
+        "id": 1364,
+        "views": 3120,
+        "publishedAt": "2026-11-18T18:45:34.000Z"
+      },
+      {
+        "id": 1363,
+        "views": 3470,
+        "publishedAt": "2026-11-12T21:10:53.000Z"
+      },
+      {
+        "id": 1362,
+        "views": 3090,
+        "publishedAt": "2026-11-12T19:56:27.000Z"
+      },
+      {
+        "id": 1361,
+        "views": 2760,
+        "publishedAt": "2026-11-12T19:49:26.000Z"
+      },
+      {
+        "id": 1360,
+        "views": 2360,
+        "publishedAt": "2026-11-12T19:48:02.000Z"
+      },
+      {
+        "id": 1359,
+        "views": 2380,
+        "publishedAt": "2026-11-12T19:44:07.000Z"
+      },
+      {
+        "id": 1358,
+        "views": 2220,
+        "publishedAt": "2026-11-12T19:31:42.000Z"
+      },
+      {
+        "id": 1357,
+        "views": 2010,
+        "publishedAt": "2026-11-12T19:04:51.000Z"
+      },
+      {
+        "id": 1356,
+        "views": 2210,
+        "publishedAt": "2026-11-12T13:34:44.000Z"
+      },
+      {
+        "id": 1354,
+        "views": 4660,
+        "publishedAt": "2026-11-12T10:03:24.000Z"
+      },
+      {
+        "id": 1353,
+        "views": 2510,
+        "publishedAt": "2026-11-10T18:17:31.000Z"
+      },
+      {
+        "id": 1352,
+        "views": 2560,
+        "publishedAt": "2026-11-10T07:01:06.000Z"
+      },
+      {
+        "id": 1350,
+        "views": 3380,
+        "publishedAt": "2026-11-02T20:12:02.000Z"
+      },
+      {
+        "id": 1349,
+        "views": 3040,
+        "publishedAt": "2026-11-01T17:16:08.000Z"
+      },
+      {
+        "id": 1348,
+        "views": 2940,
+        "publishedAt": "2026-11-01T10:08:17.000Z"
+      }
+    ]
+  },
+  "spaceware": {
+    "source": "telegram-public",
+    "publicHandle": "SpaceWare",
+    "fetchedAt": "2026-11-30T07:37:29.865Z",
+    "count": 20,
+    "average": 5595,
+    "median": 5870,
+    "min": 2720,
+    "max": 7590,
+    "posts": [
+      {
+        "id": 2680,
+        "views": 2720,
+        "publishedAt": "2026-11-29T12:28:52.000Z"
+      },
+      {
+        "id": 2679,
+        "views": 3030,
+        "publishedAt": "2026-11-29T09:48:03.000Z"
+      },
+      {
+        "id": 2678,
+        "views": 2910,
+        "publishedAt": "2026-11-29T09:43:42.000Z"
+      },
+      {
+        "id": 2676,
+        "views": 4160,
+        "publishedAt": "2026-11-26T12:10:03.000Z"
+      },
+      {
+        "id": 2675,
+        "views": 4320,
+        "publishedAt": "2026-11-26T05:59:36.000Z"
+      },
+      {
+        "id": 2673,
+        "views": 4950,
+        "publishedAt": "2026-11-23T09:02:25.000Z"
+      },
+      {
+        "id": 2671,
+        "views": 5900,
+        "publishedAt": "2026-11-20T09:15:11.000Z"
+      },
+      {
+        "id": 2668,
+        "views": 6200,
+        "publishedAt": "2026-11-18T11:37:17.000Z"
+      },
+      {
+        "id": 2667,
+        "views": 5930,
+        "publishedAt": "2026-11-18T11:36:09.000Z"
+      },
+      {
+        "id": 2665,
+        "views": 5820,
+        "publishedAt": "2026-11-18T07:15:12.000Z"
+      },
+      {
+        "id": 2664,
+        "views": 5460,
+        "publishedAt": "2026-11-17T19:01:42.000Z"
+      },
+      {
+        "id": 2663,
+        "views": 5430,
+        "publishedAt": "2026-11-17T18:56:06.000Z"
+      },
+      {
+        "id": 2662,
+        "views": 5840,
+        "publishedAt": "2026-11-16T08:30:58.000Z"
+      },
+      {
+        "id": 2660,
+        "views": 6650,
+        "publishedAt": "2026-11-13T09:52:14.000Z"
+      },
+      {
+        "id": 2658,
+        "views": 7370,
+        "publishedAt": "2026-11-10T10:28:36.000Z"
+      },
+      {
+        "id": 2657,
+        "views": 7030,
+        "publishedAt": "2026-11-10T09:54:57.000Z"
+      },
+      {
+        "id": 2655,
+        "views": 6830,
+        "publishedAt": "2026-11-07T15:45:37.000Z"
+      },
+      {
+        "id": 2654,
+        "views": 6670,
+        "publishedAt": "2026-11-07T15:45:37.000Z"
+      },
+      {
+        "id": 2653,
+        "views": 7590,
+        "publishedAt": "2026-11-07T09:27:47.000Z"
+      },
+      {
+        "id": 2651,
+        "views": 7080,
+        "publishedAt": "2026-11-05T17:49:19.000Z"
+      }
+    ]
+  },
+  "steamnetwork": {
+    "source": "telegram-public",
+    "publicHandle": "SteamNetwork",
+    "fetchedAt": "2026-11-30T07:37:30.653Z",
+    "count": 1,
+    "average": 26800,
+    "median": 26800,
+    "min": 26800,
+    "max": 26800,
+    "posts": [
+      {
+        "id": 3,
+        "views": 26800,
+        "publishedAt": "2024-02-10T19:22:46.000Z"
+      }
+    ]
+  },
+  "steamsalee": {
+    "source": "telegram-public",
+    "publicHandle": "Steamsalee",
+    "fetchedAt": "2026-11-30T07:37:31.163Z",
+    "count": 5,
+    "average": 797,
+    "median": 889,
+    "min": 463,
+    "max": 904,
+    "posts": [
+      {
+        "id": 6593,
+        "views": 463,
+        "publishedAt": "2026-11-30T06:29:17.000Z"
+      },
+      {
+        "id": 6589,
+        "views": 832,
+        "publishedAt": "2026-11-29T16:32:01.000Z"
+      },
+      {
+        "id": 6585,
+        "views": 889,
+        "publishedAt": "2026-11-29T14:32:02.000Z"
+      },
+      {
+        "id": 6581,
+        "views": 904,
+        "publishedAt": "2026-11-29T12:32:02.000Z"
+      },
+      {
+        "id": 6577,
+        "views": 897,
+        "publishedAt": "2026-11-29T10:32:01.000Z"
+      }
+    ]
+  },
+  "steamwinner": {
+    "source": "telegram-public",
+    "publicHandle": "SteamWinner",
+    "fetchedAt": "2026-11-30T07:37:31.037Z",
+    "count": 15,
+    "average": 691,
+    "median": 692,
+    "min": 377,
+    "max": 779,
+    "posts": [
+      {
+        "id": 6789,
+        "views": 377,
+        "publishedAt": "2026-11-30T06:28:50.000Z"
+      },
+      {
+        "id": 6788,
+        "views": 641,
+        "publishedAt": "2026-11-29T18:33:14.000Z"
+      },
+      {
+        "id": 6787,
+        "views": 642,
+        "publishedAt": "2026-11-29T16:31:39.000Z"
+      },
+      {
+        "id": 6786,
+        "views": 633,
+        "publishedAt": "2026-11-29T14:33:01.000Z"
+      },
+      {
+        "id": 6782,
+        "views": 653,
+        "publishedAt": "2026-11-29T12:33:49.000Z"
+      },
+      {
+        "id": 6781,
+        "views": 666,
+        "publishedAt": "2026-11-29T10:29:01.000Z"
+      },
+      {
+        "id": 6780,
+        "views": 692,
+        "publishedAt": "2026-11-29T08:29:36.000Z"
+      },
+      {
+        "id": 6779,
+        "views": 688,
+        "publishedAt": "2026-11-29T06:25:18.000Z"
+      },
+      {
+        "id": 6778,
+        "views": 773,
+        "publishedAt": "2026-11-28T18:33:01.000Z"
+      },
+      {
+        "id": 6777,
+        "views": 772,
+        "publishedAt": "2026-11-28T16:49:41.000Z"
+      },
+      {
+        "id": 6774,
+        "views": 778,
+        "publishedAt": "2026-11-28T12:32:01.000Z"
+      },
+      {
+        "id": 6773,
+        "views": 779,
+        "publishedAt": "2026-11-28T10:32:50.000Z"
+      },
+      {
+        "id": 6772,
+        "views": 768,
+        "publishedAt": "2026-11-28T08:33:01.000Z"
+      },
+      {
+        "id": 6771,
+        "views": 761,
+        "publishedAt": "2026-11-28T07:04:01.000Z"
+      },
+      {
+        "id": 6764,
+        "views": 741,
+        "publishedAt": "2026-11-28T06:31:46.000Z"
+      }
+    ]
+  },
+  "stim_skidki_igry": {
+    "source": "telegram-public",
+    "publicHandle": "SteamByFree",
+    "fetchedAt": "2026-11-30T07:37:30.747Z",
+    "count": 8,
+    "average": 6415,
+    "median": 6965,
+    "min": 2500,
+    "max": 7220,
+    "posts": [
+      {
+        "id": 21561,
+        "views": 2500,
+        "publishedAt": "2026-11-30T06:04:55.000Z"
+      },
+      {
+        "id": 21560,
+        "views": 6630,
+        "publishedAt": "2026-11-29T19:02:13.000Z"
+      },
+      {
+        "id": 21556,
+        "views": 6920,
+        "publishedAt": "2026-11-29T18:33:28.000Z"
+      },
+      {
+        "id": 21555,
+        "views": 6740,
+        "publishedAt": "2026-11-29T17:52:45.000Z"
+      },
+      {
+        "id": 21554,
+        "views": 7200,
+        "publishedAt": "2026-11-29T16:00:47.000Z"
+      },
+      {
+        "id": 21553,
+        "views": 7100,
+        "publishedAt": "2026-11-29T15:00:55.000Z"
+      },
+      {
+        "id": 21549,
+        "views": 7010,
+        "publishedAt": "2026-11-29T14:05:26.000Z"
+      },
+      {
+        "id": 21545,
+        "views": 7220,
+        "publishedAt": "2026-11-29T11:05:19.000Z"
+      }
+    ]
+  },
+  "stoporydi": {
+    "source": "telegram-public",
+    "publicHandle": "StoPorydi",
+    "fetchedAt": "2026-11-30T07:37:30.181Z",
+    "count": 20,
+    "average": 6855,
+    "median": 6210,
+    "min": 2330,
+    "max": 9770,
+    "posts": [
+      {
+        "id": 874,
+        "views": 2330,
+        "publishedAt": "2026-11-30T05:26:38.000Z"
+      },
+      {
+        "id": 873,
+        "views": 4550,
+        "publishedAt": "2026-11-29T05:03:32.000Z"
+      },
+      {
+        "id": 872,
+        "views": 5210,
+        "publishedAt": "2026-11-28T11:19:52.000Z"
+      },
+      {
+        "id": 871,
+        "views": 5780,
+        "publishedAt": "2026-11-27T08:24:01.000Z"
+      },
+      {
+        "id": 869,
+        "views": 6160,
+        "publishedAt": "2026-11-27T04:21:02.000Z"
+      },
+      {
+        "id": 867,
+        "views": 5660,
+        "publishedAt": "2026-11-26T16:28:14.000Z"
+      },
+      {
+        "id": 866,
+        "views": 4840,
+        "publishedAt": "2026-11-26T16:08:01.000Z"
+      },
+      {
+        "id": 864,
+        "views": 4770,
+        "publishedAt": "2026-11-26T14:36:57.000Z"
+      },
+      {
+        "id": 862,
+        "views": 4910,
+        "publishedAt": "2026-11-26T12:46:45.000Z"
+      },
+      {
+        "id": 861,
+        "views": 5910,
+        "publishedAt": "2026-11-26T05:29:58.000Z"
+      },
+      {
+        "id": 860,
+        "views": 6260,
+        "publishedAt": "2026-11-25T16:53:45.000Z"
+      },
+      {
+        "id": 858,
+        "views": 7070,
+        "publishedAt": "2026-11-25T04:03:48.000Z"
+      },
+      {
+        "id": 857,
+        "views": 8120,
+        "publishedAt": "2026-11-24T20:05:02.000Z"
+      },
+      {
+        "id": 856,
+        "views": 8960,
+        "publishedAt": "2026-11-23T19:11:27.000Z"
+      },
+      {
+        "id": 854,
+        "views": 8760,
+        "publishedAt": "2026-11-23T06:12:29.000Z"
+      },
+      {
+        "id": 853,
+        "views": 9400,
+        "publishedAt": "2026-11-22T17:41:16.000Z"
+      },
+      {
+        "id": 852,
+        "views": 9530,
+        "publishedAt": "2026-11-21T20:05:43.000Z"
+      },
+      {
+        "id": 851,
+        "views": 9430,
+        "publishedAt": "2026-11-21T14:54:34.000Z"
+      },
+      {
+        "id": 846,
+        "views": 9770,
+        "publishedAt": "2026-11-20T19:57:58.000Z"
+      },
+      {
+        "id": 845,
+        "views": 9670,
+        "publishedAt": "2026-11-20T11:36:01.000Z"
+      }
+    ]
+  },
+  "tapgabe": {
+    "source": "telegram-public",
+    "publicHandle": "TapGabe",
+    "fetchedAt": "2026-11-30T07:37:29.681Z",
+    "count": 12,
+    "average": 98117,
+    "median": 79300,
+    "min": 49000,
+    "max": 319000,
+    "posts": [
+      {
+        "id": 24,
+        "views": 99800,
+        "publishedAt": "2026-03-10T16:31:56.000Z"
+      },
+      {
+        "id": 22,
+        "views": 319000,
+        "publishedAt": "2025-01-27T18:03:12.000Z"
+      },
+      {
+        "id": 19,
+        "views": 158000,
+        "publishedAt": "2024-12-13T12:56:01.000Z"
+      },
+      {
+        "id": 18,
+        "views": 84200,
+        "publishedAt": "2024-12-11T07:05:15.000Z"
+      },
+      {
+        "id": 17,
+        "views": 81500,
+        "publishedAt": "2024-12-02T15:42:22.000Z"
+      },
+      {
+        "id": 15,
+        "views": 82900,
+        "publishedAt": "2024-10-28T19:50:38.000Z"
+      },
+      {
+        "id": 14,
+        "views": 77100,
+        "publishedAt": "2024-10-22T08:51:44.000Z"
+      },
+      {
+        "id": 13,
+        "views": 52600,
+        "publishedAt": "2024-10-16T16:03:24.000Z"
+      },
+      {
+        "id": 12,
+        "views": 49000,
+        "publishedAt": "2024-10-12T17:06:53.000Z"
+      },
+      {
+        "id": 10,
+        "views": 52500,
+        "publishedAt": "2024-10-07T17:36:08.000Z"
+      },
+      {
+        "id": 9,
+        "views": 51100,
+        "publishedAt": "2024-10-07T08:38:24.000Z"
+      },
+      {
+        "id": 7,
+        "views": 69700,
+        "publishedAt": "2024-10-05T22:41:23.000Z"
+      }
+    ]
+  },
+  "teamspiritl": {
+    "source": "telegram-public",
+    "publicHandle": "TeamSpiritl",
+    "fetchedAt": "2026-11-30T07:37:29.555Z",
+    "count": 20,
+    "average": 1788,
+    "median": 1775,
+    "min": 1430,
+    "max": 2180,
+    "posts": [
+      {
+        "id": 2498,
+        "views": 1430,
+        "publishedAt": "2026-11-27T17:55:36.000Z"
+      },
+      {
+        "id": 2497,
+        "views": 1540,
+        "publishedAt": "2026-11-26T20:40:22.000Z"
+      },
+      {
+        "id": 2496,
+        "views": 1550,
+        "publishedAt": "2026-11-26T18:59:01.000Z"
+      },
+      {
+        "id": 2495,
+        "views": 1570,
+        "publishedAt": "2026-11-26T13:31:01.000Z"
+      },
+      {
+        "id": 2493,
+        "views": 1640,
+        "publishedAt": "2026-11-25T16:51:01.000Z"
+      },
+      {
+        "id": 2492,
+        "views": 1660,
+        "publishedAt": "2026-11-24T14:34:01.000Z"
+      },
+      {
+        "id": 2491,
+        "views": 1840,
+        "publishedAt": "2026-11-21T23:08:11.000Z"
+      },
+      {
+        "id": 2490,
+        "views": 1840,
+        "publishedAt": "2026-11-21T10:59:01.000Z"
+      },
+      {
+        "id": 2488,
+        "views": 1780,
+        "publishedAt": "2026-11-20T18:05:21.000Z"
+      },
+      {
+        "id": 2487,
+        "views": 1720,
+        "publishedAt": "2026-11-20T12:17:37.000Z"
+      },
+      {
+        "id": 2482,
+        "views": 1760,
+        "publishedAt": "2026-11-18T08:52:46.000Z"
+      },
+      {
+        "id": 2480,
+        "views": 1770,
+        "publishedAt": "2026-11-17T13:59:43.000Z"
+      },
+      {
+        "id": 2479,
+        "views": 1860,
+        "publishedAt": "2026-11-16T12:37:34.000Z"
+      },
+      {
+        "id": 2478,
+        "views": 2030,
+        "publishedAt": "2026-11-12T17:12:54.000Z"
+      },
+      {
+        "id": 2476,
+        "views": 2020,
+        "publishedAt": "2026-11-11T10:52:42.000Z"
+      },
+      {
+        "id": 2474,
+        "views": 2180,
+        "publishedAt": "2026-11-07T09:37:53.000Z"
+      },
+      {
+        "id": 2473,
+        "views": 2050,
+        "publishedAt": "2026-11-06T12:09:53.000Z"
+      },
+      {
+        "id": 2472,
+        "views": 1930,
+        "publishedAt": "2026-11-04T16:33:13.000Z"
+      },
+      {
+        "id": 2471,
+        "views": 1760,
+        "publishedAt": "2026-11-02T14:35:54.000Z"
+      },
+      {
+        "id": 2470,
+        "views": 1820,
+        "publishedAt": "2026-11-01T17:07:18.000Z"
+      }
+    ]
+  },
+  "todaycs2": {
+    "source": "telegram-public",
+    "publicHandle": "todaycs2",
+    "fetchedAt": "2026-11-30T07:37:29.741Z",
+    "count": 20,
+    "average": 2622,
+    "median": 2665,
+    "min": 681,
+    "max": 4300,
+    "posts": [
+      {
+        "id": 604,
+        "views": 681,
+        "publishedAt": "2026-11-29T18:51:59.000Z"
+      },
+      {
+        "id": 603,
+        "views": 741,
+        "publishedAt": "2026-11-29T18:25:07.000Z"
+      },
+      {
+        "id": 602,
+        "views": 1150,
+        "publishedAt": "2026-11-29T13:11:32.000Z"
+      },
+      {
+        "id": 600,
+        "views": 2730,
+        "publishedAt": "2026-11-28T19:06:49.000Z"
+      },
+      {
+        "id": 599,
+        "views": 2620,
+        "publishedAt": "2026-11-28T17:33:57.000Z"
+      },
+      {
+        "id": 598,
+        "views": 2300,
+        "publishedAt": "2026-11-28T14:19:05.000Z"
+      },
+      {
+        "id": 596,
+        "views": 3110,
+        "publishedAt": "2026-11-27T19:46:19.000Z"
+      },
+      {
+        "id": 595,
+        "views": 2710,
+        "publishedAt": "2026-11-27T19:19:29.000Z"
+      },
+      {
+        "id": 593,
+        "views": 2290,
+        "publishedAt": "2026-11-27T15:02:52.000Z"
+      },
+      {
+        "id": 592,
+        "views": 3230,
+        "publishedAt": "2026-11-27T13:52:09.000Z"
+      },
+      {
+        "id": 590,
+        "views": 4300,
+        "publishedAt": "2026-11-26T20:00:19.000Z"
+      },
+      {
+        "id": 589,
+        "views": 4140,
+        "publishedAt": "2026-11-26T17:15:59.000Z"
+      },
+      {
+        "id": 587,
+        "views": 3330,
+        "publishedAt": "2026-11-26T14:11:41.000Z"
+      },
+      {
+        "id": 586,
+        "views": 4080,
+        "publishedAt": "2026-11-25T20:48:02.000Z"
+      },
+      {
+        "id": 585,
+        "views": 3390,
+        "publishedAt": "2026-11-25T18:01:47.000Z"
+      },
+      {
+        "id": 584,
+        "views": 2280,
+        "publishedAt": "2026-11-25T17:49:08.000Z"
+      },
+      {
+        "id": 583,
+        "views": 2530,
+        "publishedAt": "2026-11-25T13:45:17.000Z"
+      },
+      {
+        "id": 582,
+        "views": 2710,
+        "publishedAt": "2026-11-24T19:10:02.000Z"
+      },
+      {
+        "id": 581,
+        "views": 2110,
+        "publishedAt": "2026-11-24T12:57:59.000Z"
+      },
+      {
+        "id": 580,
+        "views": 2000,
+        "publishedAt": "2026-11-23T17:08:46.000Z"
+      }
+    ]
+  },
+  "torrunity": {
+    "source": "telegram-public",
+    "publicHandle": "torrunity",
+    "fetchedAt": "2026-11-30T07:37:31.063Z",
+    "count": 12,
+    "average": 2538,
+    "median": 2685,
+    "min": 710,
+    "max": 2950,
+    "posts": [
+      {
+        "id": 4494,
+        "views": 710,
+        "publishedAt": "2026-11-30T06:35:02.000Z"
+      },
+      {
+        "id": 4493,
+        "views": 2670,
+        "publishedAt": "2026-11-29T18:57:20.000Z"
+      },
+      {
+        "id": 4492,
+        "views": 2560,
+        "publishedAt": "2026-11-29T17:03:02.000Z"
+      },
+      {
+        "id": 4491,
+        "views": 2420,
+        "publishedAt": "2026-11-29T16:00:13.000Z"
+      },
+      {
+        "id": 4490,
+        "views": 2520,
+        "publishedAt": "2026-11-29T14:02:00.000Z"
+      },
+      {
+        "id": 4488,
+        "views": 2600,
+        "publishedAt": "2026-11-29T12:05:19.000Z"
+      },
+      {
+        "id": 4487,
+        "views": 2700,
+        "publishedAt": "2026-11-29T09:28:43.000Z"
+      },
+      {
+        "id": 4484,
+        "views": 2840,
+        "publishedAt": "2026-11-29T06:31:16.000Z"
+      },
+      {
+        "id": 4483,
+        "views": 2950,
+        "publishedAt": "2026-11-28T18:55:00.000Z"
+      },
+      {
+        "id": 4482,
+        "views": 2890,
+        "publishedAt": "2026-11-28T17:05:02.000Z"
+      },
+      {
+        "id": 4481,
+        "views": 2750,
+        "publishedAt": "2026-11-28T15:25:00.000Z"
+      },
+      {
+        "id": 4471,
+        "views": 2850,
+        "publishedAt": "2026-11-28T14:22:12.000Z"
+      }
+    ]
+  },
+  "twitchgo": {
+    "source": "telegram-public",
+    "publicHandle": "twitchgo",
+    "fetchedAt": "2026-11-30T07:37:31.155Z",
+    "count": 10,
+    "average": 10816,
+    "median": 11200,
+    "min": 4530,
+    "max": 13100,
+    "posts": [
+      {
+        "id": 7432,
+        "views": 4530,
+        "publishedAt": "2026-11-30T06:18:52.000Z"
+      },
+      {
+        "id": 7431,
+        "views": 9660,
+        "publishedAt": "2026-11-29T17:00:14.000Z"
+      },
+      {
+        "id": 7430,
+        "views": 9970,
+        "publishedAt": "2026-11-29T16:00:12.000Z"
+      },
+      {
+        "id": 7429,
+        "views": 10700,
+        "publishedAt": "2026-11-29T14:43:44.000Z"
+      },
+      {
+        "id": 7428,
+        "views": 11100,
+        "publishedAt": "2026-11-29T12:01:21.000Z"
+      },
+      {
+        "id": 7427,
+        "views": 11300,
+        "publishedAt": "2026-11-29T09:10:03.000Z"
+      },
+      {
+        "id": 7426,
+        "views": 12100,
+        "publishedAt": "2026-11-29T06:38:50.000Z"
+      },
+      {
+        "id": 7425,
+        "views": 12700,
+        "publishedAt": "2026-11-28T18:22:22.000Z"
+      },
+      {
+        "id": 7421,
+        "views": 13000,
+        "publishedAt": "2026-11-28T17:16:14.000Z"
+      },
+      {
+        "id": 7411,
+        "views": 13100,
+        "publishedAt": "2026-11-28T16:15:07.000Z"
+      }
+    ]
+  },
+  "twtfa": {
+    "source": "telegram-public",
+    "publicHandle": "twtfa",
+    "fetchedAt": "2026-11-30T07:37:31.286Z",
+    "count": 17,
+    "average": 21906,
+    "median": 23800,
+    "min": 4310,
+    "max": 27400,
+    "posts": [
+      {
+        "id": 16025,
+        "views": 4310,
+        "publishedAt": "2026-11-30T07:18:01.000Z"
+      },
+      {
+        "id": 16023,
+        "views": 9500,
+        "publishedAt": "2026-11-30T05:43:01.000Z"
+      },
+      {
+        "id": 16021,
+        "views": 19900,
+        "publishedAt": "2026-11-29T18:44:45.000Z"
+      },
+      {
+        "id": 16020,
+        "views": 21800,
+        "publishedAt": "2026-11-29T15:57:02.000Z"
+      },
+      {
+        "id": 16019,
+        "views": 21500,
+        "publishedAt": "2026-11-29T13:56:23.000Z"
+      },
+      {
+        "id": 16018,
+        "views": 21900,
+        "publishedAt": "2026-11-29T10:11:22.000Z"
+      },
+      {
+        "id": 16017,
+        "views": 22200,
+        "publishedAt": "2026-11-29T07:16:58.000Z"
+      },
+      {
+        "id": 16016,
+        "views": 23200,
+        "publishedAt": "2026-11-29T05:42:58.000Z"
+      },
+      {
+        "id": 16014,
+        "views": 23800,
+        "publishedAt": "2026-11-28T18:06:54.000Z"
+      },
+      {
+        "id": 16013,
+        "views": 24300,
+        "publishedAt": "2026-11-28T14:34:35.000Z"
+      },
+      {
+        "id": 16012,
+        "views": 24000,
+        "publishedAt": "2026-11-28T13:32:42.000Z"
+      },
+      {
+        "id": 16011,
+        "views": 24300,
+        "publishedAt": "2026-11-28T09:20:09.000Z"
+      },
+      {
+        "id": 16010,
+        "views": 25200,
+        "publishedAt": "2026-11-28T05:46:58.000Z"
+      },
+      {
+        "id": 16009,
+        "views": 26100,
+        "publishedAt": "2026-11-27T16:03:06.000Z"
+      },
+      {
+        "id": 16005,
+        "views": 26600,
+        "publishedAt": "2026-11-27T13:27:15.000Z"
+      },
+      {
+        "id": 16004,
+        "views": 27400,
+        "publishedAt": "2026-11-27T07:10:51.000Z"
+      },
+      {
+        "id": 16003,
+        "views": 26400,
+        "publishedAt": "2026-11-27T05:45:51.000Z"
+      }
+    ]
+  },
+  "valorant_kh": {
+    "source": "telegram-public",
+    "publicHandle": "Valorant_KH",
+    "fetchedAt": "2026-11-30T07:37:30.650Z",
+    "count": 20,
+    "average": 2536,
+    "median": 2540,
+    "min": 1510,
+    "max": 3450,
+    "posts": [
+      {
+        "id": 3753,
+        "views": 1510,
+        "publishedAt": "2026-11-29T14:09:37.000Z"
+      },
+      {
+        "id": 3752,
+        "views": 1710,
+        "publishedAt": "2026-11-29T09:02:01.000Z"
+      },
+      {
+        "id": 3751,
+        "views": 1560,
+        "publishedAt": "2026-11-29T08:00:17.000Z"
+      },
+      {
+        "id": 3750,
+        "views": 1890,
+        "publishedAt": "2026-11-28T09:25:12.000Z"
+      },
+      {
+        "id": 3749,
+        "views": 2010,
+        "publishedAt": "2026-11-27T10:05:01.000Z"
+      },
+      {
+        "id": 3747,
+        "views": 2100,
+        "publishedAt": "2026-11-26T14:01:49.000Z"
+      },
+      {
+        "id": 3745,
+        "views": 2210,
+        "publishedAt": "2026-11-26T10:22:38.000Z"
+      },
+      {
+        "id": 3744,
+        "views": 2160,
+        "publishedAt": "2026-11-26T08:00:11.000Z"
+      },
+      {
+        "id": 3743,
+        "views": 2270,
+        "publishedAt": "2026-11-25T09:30:01.000Z"
+      },
+      {
+        "id": 3741,
+        "views": 2590,
+        "publishedAt": "2026-11-24T09:16:02.000Z"
+      },
+      {
+        "id": 3740,
+        "views": 2490,
+        "publishedAt": "2026-11-24T08:00:23.000Z"
+      },
+      {
+        "id": 3738,
+        "views": 2640,
+        "publishedAt": "2026-11-23T09:12:29.000Z"
+      },
+      {
+        "id": 3736,
+        "views": 3040,
+        "publishedAt": "2026-11-22T09:05:42.000Z"
+      },
+      {
+        "id": 3734,
+        "views": 2810,
+        "publishedAt": "2026-11-21T09:02:01.000Z"
+      },
+      {
+        "id": 3732,
+        "views": 3130,
+        "publishedAt": "2026-11-20T16:42:01.000Z"
+      },
+      {
+        "id": 3730,
+        "views": 3050,
+        "publishedAt": "2026-11-20T12:45:01.000Z"
+      },
+      {
+        "id": 3729,
+        "views": 3450,
+        "publishedAt": "2026-11-19T09:19:25.000Z"
+      },
+      {
+        "id": 3727,
+        "views": 3390,
+        "publishedAt": "2026-11-18T15:59:06.000Z"
+      },
+      {
+        "id": 3724,
+        "views": 3370,
+        "publishedAt": "2026-11-18T09:05:41.000Z"
+      },
+      {
+        "id": 3722,
+        "views": 3340,
+        "publishedAt": "2026-11-17T09:01:31.000Z"
+      }
+    ]
+  },
+  "vgtimes": {
+    "source": "telegram-public",
+    "publicHandle": "vgtimes",
+    "fetchedAt": "2026-11-30T07:37:30.720Z",
+    "count": 9,
+    "average": 14903,
+    "median": 16900,
+    "min": 7490,
+    "max": 20600,
+    "posts": [
+      {
+        "id": 95073,
+        "views": 7490,
+        "publishedAt": "2026-11-30T04:32:01.000Z"
+      },
+      {
+        "id": 95069,
+        "views": 9040,
+        "publishedAt": "2026-11-30T03:31:51.000Z"
+      },
+      {
+        "id": 95066,
+        "views": 11900,
+        "publishedAt": "2026-11-29T20:06:50.000Z"
+      },
+      {
+        "id": 95064,
+        "views": 14700,
+        "publishedAt": "2026-11-29T16:50:20.000Z"
+      },
+      {
+        "id": 95063,
+        "views": 17100,
+        "publishedAt": "2026-11-29T13:24:42.000Z"
+      },
+      {
+        "id": 95062,
+        "views": 16900,
+        "publishedAt": "2026-11-29T11:37:40.000Z"
+      },
+      {
+        "id": 95056,
+        "views": 17500,
+        "publishedAt": "2026-11-29T07:57:55.000Z"
+      },
+      {
+        "id": 95055,
+        "views": 18900,
+        "publishedAt": "2026-11-28T21:05:14.000Z"
+      },
+      {
+        "id": 95052,
+        "views": 20600,
+        "publishedAt": "2026-11-28T15:42:22.000Z"
+      }
+    ]
+  },
+  "vgtimes_discounts": {
+    "source": "telegram-public",
+    "publicHandle": "vgtimes_discounts",
+    "fetchedAt": "2026-11-30T07:37:30.925Z",
+    "count": 8,
+    "average": 7436,
+    "median": 7780,
+    "min": 3380,
+    "max": 9110,
+    "posts": [
+      {
+        "id": 34401,
+        "views": 3380,
+        "publishedAt": "2026-11-30T05:02:01.000Z"
+      },
+      {
+        "id": 34400,
+        "views": 6970,
+        "publishedAt": "2026-11-29T11:37:29.000Z"
+      },
+      {
+        "id": 34396,
+        "views": 7270,
+        "publishedAt": "2026-11-29T08:10:55.000Z"
+      },
+      {
+        "id": 34393,
+        "views": 7510,
+        "publishedAt": "2026-11-29T01:44:36.000Z"
+      },
+      {
+        "id": 34392,
+        "views": 8050,
+        "publishedAt": "2026-11-28T16:54:17.000Z"
+      },
+      {
+        "id": 34388,
+        "views": 8230,
+        "publishedAt": "2026-11-28T08:32:26.000Z"
+      },
+      {
+        "id": 34386,
+        "views": 9110,
+        "publishedAt": "2026-11-27T21:42:39.000Z"
+      },
+      {
+        "id": 34379,
+        "views": 8970,
+        "publishedAt": "2026-11-27T12:57:01.000Z"
+      }
+    ]
+  },
+  "whytessu": {
+    "source": "telegram-public",
+    "publicHandle": "whytessu",
+    "fetchedAt": "2026-11-30T07:37:31.056Z",
+    "count": 16,
+    "average": 9791,
+    "median": 8810,
+    "min": 3980,
+    "max": 15500,
+    "posts": [
+      {
+        "id": 3303,
+        "views": 3980,
+        "publishedAt": "2026-11-28T06:40:54.000Z"
+      },
+      {
+        "id": 3300,
+        "views": 5390,
+        "publishedAt": "2026-11-26T14:41:35.000Z"
+      },
+      {
+        "id": 3299,
+        "views": 5100,
+        "publishedAt": "2026-11-26T14:31:27.000Z"
+      },
+      {
+        "id": 3295,
+        "views": 8050,
+        "publishedAt": "2026-11-22T12:44:55.000Z"
+      },
+      {
+        "id": 3292,
+        "views": 9070,
+        "publishedAt": "2026-11-19T14:11:48.000Z"
+      },
+      {
+        "id": 3291,
+        "views": 8590,
+        "publishedAt": "2026-11-19T13:58:43.000Z"
+      },
+      {
+        "id": 3290,
+        "views": 7960,
+        "publishedAt": "2026-11-19T13:04:38.000Z"
+      },
+      {
+        "id": 3288,
+        "views": 8160,
+        "publishedAt": "2026-11-18T13:21:10.000Z"
+      },
+      {
+        "id": 3283,
+        "views": 8220,
+        "publishedAt": "2026-11-16T17:25:12.000Z"
+      },
+      {
+        "id": 3281,
+        "views": 9030,
+        "publishedAt": "2026-11-16T10:34:29.000Z"
+      },
+      {
+        "id": 3277,
+        "views": 12100,
+        "publishedAt": "2026-11-12T12:06:39.000Z"
+      },
+      {
+        "id": 3275,
+        "views": 15500,
+        "publishedAt": "2026-11-06T13:04:04.000Z"
+      },
+      {
+        "id": 3273,
+        "views": 13100,
+        "publishedAt": "2026-11-05T10:00:35.000Z"
+      },
+      {
+        "id": 3272,
+        "views": 12900,
+        "publishedAt": "2026-11-05T09:50:10.000Z"
+      },
+      {
+        "id": 3270,
+        "views": 14300,
+        "publishedAt": "2026-10-31T14:46:54.000Z"
+      },
+      {
+        "id": 3268,
+        "views": 15200,
+        "publishedAt": "2026-10-25T10:16:31.000Z"
+      }
+    ]
+  },
+  "workshopdota2": {
+    "source": "telegram-public",
+    "publicHandle": "workshopdota2",
+    "fetchedAt": "2026-11-30T07:37:30.257Z",
+    "count": 18,
+    "average": 5268,
+    "median": 4850,
+    "min": 2710,
+    "max": 7670,
+    "posts": [
+      {
+        "id": 1518,
+        "views": 2710,
+        "publishedAt": "2026-11-29T21:33:54.000Z"
+      },
+      {
+        "id": 1515,
+        "views": 3600,
+        "publishedAt": "2026-11-29T17:00:33.000Z"
+      },
+      {
+        "id": 1514,
+        "views": 4130,
+        "publishedAt": "2026-11-28T23:14:30.000Z"
+      },
+      {
+        "id": 1513,
+        "views": 4060,
+        "publishedAt": "2026-11-28T16:42:14.000Z"
+      },
+      {
+        "id": 1511,
+        "views": 4360,
+        "publishedAt": "2026-11-27T23:15:08.000Z"
+      },
+      {
+        "id": 1510,
+        "views": 4310,
+        "publishedAt": "2026-11-27T18:12:39.000Z"
+      },
+      {
+        "id": 1509,
+        "views": 4280,
+        "publishedAt": "2026-11-27T17:26:03.000Z"
+      },
+      {
+        "id": 1508,
+        "views": 4740,
+        "publishedAt": "2026-11-26T15:12:26.000Z"
+      },
+      {
+        "id": 1507,
+        "views": 4960,
+        "publishedAt": "2026-11-26T13:55:58.000Z"
+      },
+      {
+        "id": 1506,
+        "views": 4720,
+        "publishedAt": "2026-11-26T13:15:28.000Z"
+      },
+      {
+        "id": 1505,
+        "views": 5720,
+        "publishedAt": "2026-11-26T00:12:09.000Z"
+      },
+      {
+        "id": 1504,
+        "views": 5540,
+        "publishedAt": "2026-11-25T12:49:41.000Z"
+      },
+      {
+        "id": 1503,
+        "views": 6140,
+        "publishedAt": "2026-11-24T21:48:53.000Z"
+      },
+      {
+        "id": 1502,
+        "views": 6730,
+        "publishedAt": "2026-11-24T14:00:12.000Z"
+      },
+      {
+        "id": 1500,
+        "views": 6780,
+        "publishedAt": "2026-11-23T19:49:28.000Z"
+      },
+      {
+        "id": 1499,
+        "views": 6960,
+        "publishedAt": "2026-11-23T15:51:34.000Z"
+      },
+      {
+        "id": 1498,
+        "views": 7670,
+        "publishedAt": "2026-11-22T23:37:12.000Z"
+      },
+      {
+        "id": 1497,
+        "views": 7410,
+        "publishedAt": "2026-11-22T19:20:01.000Z"
+      }
+    ]
+  },
+  "yourdeadlock": {
+    "source": "telegram-public",
+    "publicHandle": "YourDeadlock",
+    "fetchedAt": "2026-11-30T07:37:30.756Z",
+    "count": 10,
+    "average": 3021,
+    "median": 3190,
+    "min": 1450,
+    "max": 3740,
+    "posts": [
+      {
+        "id": 9994,
+        "views": 1450,
+        "publishedAt": "2026-11-30T06:00:20.000Z"
+      },
+      {
+        "id": 9990,
+        "views": 2720,
+        "publishedAt": "2026-11-29T17:00:19.000Z"
+      },
+      {
+        "id": 9989,
+        "views": 2720,
+        "publishedAt": "2026-11-29T16:00:14.000Z"
+      },
+      {
+        "id": 9988,
+        "views": 2870,
+        "publishedAt": "2026-11-29T15:00:43.000Z"
+      },
+      {
+        "id": 9987,
+        "views": 3170,
+        "publishedAt": "2026-11-29T12:17:23.000Z"
+      },
+      {
+        "id": 9984,
+        "views": 3210,
+        "publishedAt": "2026-11-29T09:05:02.000Z"
+      },
+      {
+        "id": 9983,
+        "views": 3230,
+        "publishedAt": "2026-11-29T06:14:37.000Z"
+      },
+      {
+        "id": 9982,
+        "views": 3470,
+        "publishedAt": "2026-11-28T18:30:13.000Z"
+      },
+      {
+        "id": 9978,
+        "views": 3740,
+        "publishedAt": "2026-11-28T15:42:01.000Z"
+      },
+      {
+        "id": 9968,
+        "views": 3630,
+        "publishedAt": "2026-11-28T14:43:01.000Z"
+      }
+    ]
+  },
+  "yourplaystation": {
+    "source": "telegram-public",
+    "publicHandle": "YourPlaystation",
+    "fetchedAt": "2026-11-30T07:37:31.041Z",
+    "count": 15,
+    "average": 5031,
+    "median": 5230,
+    "min": 1980,
+    "max": 6590,
+    "posts": [
+      {
+        "id": 28897,
+        "views": 1980,
+        "publishedAt": "2026-11-30T06:01:01.000Z"
+      },
+      {
+        "id": 28896,
+        "views": 4780,
+        "publishedAt": "2026-11-29T17:14:04.000Z"
+      },
+      {
+        "id": 28895,
+        "views": 4580,
+        "publishedAt": "2026-11-29T16:00:11.000Z"
+      },
+      {
+        "id": 28894,
+        "views": 4500,
+        "publishedAt": "2026-11-29T15:18:32.000Z"
+      },
+      {
+        "id": 28893,
+        "views": 4770,
+        "publishedAt": "2026-11-29T14:39:30.000Z"
+      },
+      {
+        "id": 28892,
+        "views": 4410,
+        "publishedAt": "2026-11-29T13:38:43.000Z"
+      },
+      {
+        "id": 28891,
+        "views": 4990,
+        "publishedAt": "2026-11-29T12:39:56.000Z"
+      },
+      {
+        "id": 28889,
+        "views": 5230,
+        "publishedAt": "2026-11-29T10:01:29.000Z"
+      },
+      {
+        "id": 28888,
+        "views": 5500,
+        "publishedAt": "2026-11-29T08:23:38.000Z"
+      },
+      {
+        "id": 28887,
+        "views": 5470,
+        "publishedAt": "2026-11-29T06:05:16.000Z"
+      },
+      {
+        "id": 28886,
+        "views": 6590,
+        "publishedAt": "2026-11-28T19:22:29.000Z"
+      },
+      {
+        "id": 28885,
+        "views": 6090,
+        "publishedAt": "2026-11-28T18:23:16.000Z"
+      },
+      {
+        "id": 28884,
+        "views": 5550,
+        "publishedAt": "2026-11-28T17:21:34.000Z"
+      },
+      {
+        "id": 28883,
+        "views": 5510,
+        "publishedAt": "2026-11-28T16:10:23.000Z"
+      },
+      {
+        "id": 28873,
+        "views": 5520,
+        "publishedAt": "2026-11-28T14:55:01.000Z"
+      }
+    ]
+  },
+  "zaferchik": {
+    "source": "telegram-public",
+    "publicHandle": "zaferchik",
+    "fetchedAt": "2026-11-30T07:37:30.044Z",
+    "count": 20,
+    "average": 35820,
+    "median": 35700,
+    "min": 18500,
+    "max": 44300,
+    "posts": [
+      {
+        "id": 3101,
+        "views": 18500,
+        "publishedAt": "2026-11-30T00:07:30.000Z"
+      },
+      {
+        "id": 3100,
+        "views": 31100,
+        "publishedAt": "2026-11-28T13:14:23.000Z"
+      },
+      {
+        "id": 3098,
+        "views": 31200,
+        "publishedAt": "2026-11-27T10:16:44.000Z"
+      },
+      {
+        "id": 3096,
+        "views": 32700,
+        "publishedAt": "2026-11-26T15:43:22.000Z"
+      },
+      {
+        "id": 3093,
+        "views": 32600,
+        "publishedAt": "2026-11-26T10:33:19.000Z"
+      },
+      {
+        "id": 3092,
+        "views": 37300,
+        "publishedAt": "2026-11-24T23:38:27.000Z"
+      },
+      {
+        "id": 3091,
+        "views": 38200,
+        "publishedAt": "2026-11-24T14:54:10.000Z"
+      },
+      {
+        "id": 3090,
+        "views": 42500,
+        "publishedAt": "2026-11-22T16:44:47.000Z"
+      },
+      {
+        "id": 3089,
+        "views": 44300,
+        "publishedAt": "2026-11-20T16:44:36.000Z"
+      },
+      {
+        "id": 3087,
+        "views": 41400,
+        "publishedAt": "2026-11-19T19:00:23.000Z"
+      },
+      {
+        "id": 3085,
+        "views": 38900,
+        "publishedAt": "2026-11-19T13:20:57.000Z"
+      },
+      {
+        "id": 3083,
+        "views": 44100,
+        "publishedAt": "2026-11-18T21:59:06.000Z"
+      },
+      {
+        "id": 3082,
+        "views": 35600,
+        "publishedAt": "2026-11-18T21:11:54.000Z"
+      },
+      {
+        "id": 3081,
+        "views": 38100,
+        "publishedAt": "2026-11-18T21:03:11.000Z"
+      },
+      {
+        "id": 3079,
+        "views": 34100,
+        "publishedAt": "2026-11-18T20:33:10.000Z"
+      },
+      {
+        "id": 3078,
+        "views": 34700,
+        "publishedAt": "2026-11-18T20:03:05.000Z"
+      },
+      {
+        "id": 3077,
+        "views": 39800,
+        "publishedAt": "2026-11-18T19:55:35.000Z"
+      },
+      {
+        "id": 3076,
+        "views": 35800,
+        "publishedAt": "2026-11-18T19:51:38.000Z"
+      },
+      {
+        "id": 3075,
+        "views": 35500,
+        "publishedAt": "2026-11-18T18:30:40.000Z"
+      },
+      {
+        "id": 3072,
+        "views": 30000,
+        "publishedAt": "2026-11-18T14:46:15.000Z"
+      }
+    ]
+  }
+}

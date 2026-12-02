@@ -1,0 +1,1856 @@
+{
+  "sellers": [
+    {
+      "id": "rima",
+      "name": "Rima Shevskii",
+      "telegram": "nice_duck",
+      "channels": [
+        {
+          "id": "daibash",
+          "name": "DaiBash",
+          "telegram": "DaiBash",
+          "tariffs": [
+            {
+              "id": "24h",
+              "name": "24 часа",
+              "prices": {
+                "RUB": "4000"
+              }
+            },
+            {
+              "id": "48h",
+              "name": "48 часов",
+              "prices": {
+                "RUB": "4500"
+              }
+            },
+            {
+              "id": "72h",
+              "name": "72 часа",
+              "prices": {
+                "RUB": "5000"
+              }
+            },
+            {
+              "id": "week",
+              "name": "Неделя",
+              "prices": {
+                "RUB": "6000"
+              }
+            },
+            {
+              "id": "permanent",
+              "name": "Без удаления",
+              "prices": {
+                "RUB": "7000"
+              }
+            }
+          ],
+          "avatar": "daibash"
+        },
+        {
+          "id": "lesdoto",
+          "name": "lesdoto",
+          "telegram": "lesdoto",
+          "tariffs": [
+            {
+              "id": "24h",
+              "name": "24 часа",
+              "prices": {
+                "RUB": "2500"
+              }
+            },
+            {
+              "id": "48h",
+              "name": "48 часов",
+              "prices": {
+                "RUB": "3000"
+              }
+            },
+            {
+              "id": "72h",
+              "name": "72 часа",
+              "prices": {
+                "RUB": "3500"
+              }
+            },
+            {
+              "id": "week",
+              "name": "Неделя",
+              "prices": {
+                "RUB": "4500"
+              }
+            },
+            {
+              "id": "permanent",
+              "name": "Без удаления",
+              "prices": {
+                "RUB": "5500"
+              }
+            }
+          ],
+          "avatar": "lesdoto"
+        },
+        {
+          "id": "teamspiritl",
+          "name": "TeamSpiritl",
+          "telegram": "TeamSpiritl",
+          "tariffs": [
+            {
+              "id": "24h",
+              "name": "24 часа",
+              "prices": {
+                "RUB": "1000"
+              }
+            },
+            {
+              "id": "48h",
+              "name": "48 часов",
+              "prices": {
+                "RUB": "1300"
+              }
+            },
+            {
+              "id": "72h",
+              "name": "72 часа",
+              "prices": {
+                "RUB": "1800"
+              }
+            },
+            {
+              "id": "week",
+              "name": "Неделя",
+              "prices": {
+                "RUB": "2300"
+              }
+            },
+            {
+              "id": "permanent",
+              "name": "Без удаления",
+              "prices": {
+                "RUB": "3000"
+              }
+            }
+          ],
+          "avatar": "teamspiritl"
+        }
+      ]
+    },
+    {
+      "id": "lixeeny",
+      "name": "Максим",
+      "telegram": "Lixeeny",
+      "note": "Постоянного закрепления нет.",
+      "references": {
+        "USD": {
+          "amounts": {
+            "24h": "7",
+            "48h": "9",
+            "week": "15",
+            "permanent": "23",
+            "extra": "2"
+          },
+          "note": "Справочный прайс в USD до подтверждения цен в USDT."
+        }
+      },
+      "channels": [
+        {
+          "id": "larley-dota",
+          "name": "larley_dota",
+          "telegram": "larley_dota",
+          "tariffs": [
+            {
+              "id": "24h",
+              "name": "24 часа",
+              "prices": {
+                "RUB": "500"
+              }
+            },
+            {
+              "id": "48h",
+              "name": "48 часов",
+              "prices": {
+                "RUB": "800"
+              }
+            },
+            {
+              "id": "week",
+              "name": "Неделя",
+              "prices": {
+                "RUB": "1300"
+              }
+            },
+            {
+              "id": "permanent",
+              "name": "Без удаления",
+              "prices": {
+                "RUB": "2000"
+              }
+            }
+          ],
+          "addons": [
+            {
+              "id": "extra",
+              "name": "Закрепление или напоминание",
+              "legacy": true,
+              "prices": {
+                "RUB": "150"
+              }
+            },
+            {
+              "id": "pin",
+              "name": "Закрепление",
+              "prices": {
+                "RUB": "150"
+              }
+            },
+            {
+              "id": "reminder",
+              "name": "Напоминание",
+              "prices": {
+                "RUB": "150"
+              }
+            }
+          ]
+        }
+      ],
+      "aliases": [
+        "larley-dota"
+      ]
+    },
+    {
+      "id": "lead-direction",
+      "name": "Lead Direction",
+      "telegram": "LeadDirection_adm",
+      "channels": [
+        {
+          "id": "lakmyscs2",
+          "name": "LAKMYS | НОВОСТИ CS2",
+          "telegram": "lakmysCS2",
+          "category": "Counter-Strike (CS)",
+          "bulk": "От 5 постов 10% (для БК 25%)",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "10000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "headshottcs",
+          "name": "Headshot",
+          "telegram": "HEADSHOTTcs",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "8000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mechanogun",
+          "name": "zoner and CO",
+          "telegram": "mechanogun",
+          "category": "Counter-Strike (CS)",
+          "bulk": "5% / 10% / 10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "25000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mrtwisternews",
+          "name": "ТВИСТЕР ИНВЕСТИЦИИ CS2 / STEAM",
+          "telegram": "mrtwisternews",
+          "category": "Counter-Strike (CS)",
+          "bulk": "15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "45000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "give-cs2",
+          "name": "Розыгрыши | CS2",
+          "telegram": "give_cs2",
+          "category": "Counter-Strike (CS)",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "8000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "csgoafk",
+          "name": "CS2 AFK | Новости CS2",
+          "telegram": "CSGOAFK",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / —",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "4500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tapgabe",
+          "name": "Tap Gabe | Скины CS2 & DOTA2",
+          "telegram": "TapGabe",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / 15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "15000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gamer-give",
+          "name": "геймер в CS2",
+          "telegram": "gamer_give",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-8",
+          "name": "CS Community",
+          "invite": "+example_invite_8",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "6000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rush-priz",
+          "name": "РОЗЫГРЫШИ CS2",
+          "telegram": "rush_priz",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2700"
+              }
+            }
+          ]
+        },
+        {
+          "id": "de-lowtab",
+          "name": "ЛОУТАБ",
+          "telegram": "de_lowtab",
+          "category": "Counter-Strike (CS)",
+          "bulk": "5% / 10% / 15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "6000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rcifercs",
+          "name": "RciferCS2 | GIVEAWAY",
+          "telegram": "RciferCS",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 20% / 25%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "todaycs2",
+          "name": "CS 2 TODAY",
+          "telegram": "todaycs2",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "6000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "csgo-russ",
+          "name": "Новости КС 2 | Counter Strike 2",
+          "telegram": "csgo_russ",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 20% / 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "10000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "monesy-cs-two",
+          "name": "M0NESY LIFE",
+          "telegram": "monesy_cs_two",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 20% / 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spaceware",
+          "name": "найт",
+          "telegram": "SpaceWare",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "18000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "poseidonskiy",
+          "name": "poseidonskiy",
+          "telegram": "poseidonskiy",
+          "category": "Counter-Strike (CS)",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "6500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "csgoppa",
+          "name": "csgoppa",
+          "telegram": "csgoppa",
+          "category": "Counter-Strike (CS)",
+          "bulk": "— / 10% / 10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "12000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rushbeecsgo",
+          "name": "JhinX x RUSH BEE / CS2",
+          "telegram": "rushbeecsgo",
+          "category": "Counter-Strike (CS)",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dyy0u",
+          "name": "dyyou",
+          "telegram": "dyy0u",
+          "category": "Counter-Strike (CS)",
+          "bulk": "— / 10% / 15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "4000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rush-plent",
+          "name": "RUSH PLENT|CS2",
+          "telegram": "rush_plent",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dekuk1dd",
+          "name": "deku0",
+          "telegram": "dekuk1dd",
+          "category": "Counter-Strike (CS)",
+          "bulk": "15% / 20% / 25%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "falconsesportsgg",
+          "name": "Team Falcons CS2",
+          "telegram": "falconsesportsgg",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "1900"
+              }
+            }
+          ]
+        },
+        {
+          "id": "solution00page",
+          "name": "solutioN00",
+          "telegram": "solutioN00page",
+          "category": "Counter-Strike (CS)",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "1600"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gabenews",
+          "name": "Gabe News | Dota 2",
+          "telegram": "gabenews",
+          "category": "Dota 2",
+          "bulk": "От 8 постов 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "50000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dota2crownfall",
+          "name": "Crownfall Dota 2 / Новости",
+          "telegram": "Dota2Crownfall",
+          "category": "Dota 2",
+          "bulk": "5% / 8% / 14%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "22000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dontepan",
+          "name": "DONTE | DOTA 2",
+          "telegram": "DONTEPAN",
+          "category": "Dota 2",
+          "bulk": "— / — / 10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "20000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "zaferchik",
+          "name": "заферчик | Dota 2",
+          "telegram": "zaferchik",
+          "category": "Dota 2",
+          "bulk": "— / 5% / 10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "30000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dotairy",
+          "name": "Dota 2 Новости | Dotairy",
+          "telegram": "dotairy",
+          "category": "Dota 2",
+          "bulk": "— / — / 15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "42000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-29",
+          "name": "Dota Community",
+          "invite": "+example_invite_29",
+          "category": "Dota 2",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "20400"
+              }
+            }
+          ]
+        },
+        {
+          "id": "blyadotatwo",
+          "name": "BLYADOTATWO | DOTA COMMUNITY",
+          "telegram": "BlyaDotaTwo",
+          "category": "Dota 2",
+          "bulk": "Около 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lemchanskiy",
+          "name": "Lemchanskiy",
+          "telegram": "Lemchanskiy",
+          "category": "Dota 2",
+          "bulk": "— / 10% / 10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "10000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "stoporydi",
+          "name": "Сто Поряды | Dota 2",
+          "telegram": "StoPorydi",
+          "category": "Dota 2",
+          "bulk": "15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "6000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reportdota2",
+          "name": "Репортаж из леса | Дота 2",
+          "telegram": "reportdota2",
+          "category": "Dota 2",
+          "bulk": "1 000 ₽ / 1 500 ₽ / 2 000 ₽",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "7000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf-k-30",
+          "name": "Battle Fury к 30 | Dota 2",
+          "telegram": "bf_k_30",
+          "category": "Dota 2",
+          "bulk": "22%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "7000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "workshopdota2",
+          "name": "Tukowka | Dota 2",
+          "telegram": "workshopdota2",
+          "category": "Dota 2",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cyberdoto",
+          "name": "DOTA",
+          "telegram": "CyberDOTO",
+          "category": "Dota 2",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "7200"
+              }
+            }
+          ]
+        },
+        {
+          "id": "maelstormone",
+          "name": "Телега Маелшторма",
+          "telegram": "maelstormone",
+          "category": "Dota 2",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "15000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "daibash",
+          "name": "Дай Баш | Dota 2",
+          "telegram": "DaiBash",
+          "category": "Dota 2",
+          "avatar": "daibash",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lesdoto",
+          "name": "В лес до 6 слотов | Dota 2",
+          "telegram": "lesdoto",
+          "category": "Dota 2",
+          "avatar": "lesdoto",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "4000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "samondota2",
+          "name": "SamON",
+          "telegram": "samondota2",
+          "category": "Dota 2",
+          "bulk": "15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "10000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "nedlowpeek",
+          "name": "NEDLOWPEEK",
+          "telegram": "nedlowpeek",
+          "category": "Dota 2",
+          "bulk": "25%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "4000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dota-dm-spam",
+          "name": "DОТА_DM_SPAM",
+          "telegram": "DOTA_DM_SPAM",
+          "category": "Dota 2",
+          "bulk": "3% / 5% / 10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "10000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dotamishka",
+          "name": "Mishka",
+          "telegram": "dotamishka",
+          "category": "Dota 2",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "kezhol",
+          "name": "Kezhol",
+          "telegram": "kezhol",
+          "category": "Dota 2",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lssqqqq",
+          "name": "lssqqqq",
+          "telegram": "lssqqqq",
+          "category": "Dota 2",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "1000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "kynil0ver",
+          "name": "kyni lover",
+          "telegram": "kynil0ver",
+          "category": "Dota 2",
+          "bulk": "10% / 15% / 15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "soshiteru",
+          "name": "soshiteru",
+          "telegram": "soshiteru",
+          "category": "Dota 2",
+          "note": "Оба канала soshiteru — 4 000 ₽ по запросу продавцу.",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2800"
+              }
+            }
+          ]
+        },
+        {
+          "id": "soshiteru-dota",
+          "name": "soshiteru pro Dota",
+          "telegram": "soshiteru_dota",
+          "category": "Dota 2",
+          "note": "Оба канала soshiteru — 4 000 ₽ по запросу продавцу.",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2200"
+              }
+            }
+          ]
+        },
+        {
+          "id": "teamspiritl",
+          "name": "Логово Team Spirit",
+          "telegram": "TeamSpiritl",
+          "category": "Dota 2",
+          "avatar": "teamspiritl",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "1000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fortnite-kh",
+          "name": "Fortnite News • Фортнайт Новости",
+          "telegram": "Fortnite_KH",
+          "category": "Конкретные игры",
+          "bulk": "— / 15% / 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "22000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sadbagg",
+          "name": "Лысеющее любби Грустного Пакета",
+          "telegram": "sadbagg",
+          "category": "Конкретные игры",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "12000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "keymanvlr",
+          "name": "Кейман l Валорант",
+          "telegram": "keymanvlr",
+          "category": "Конкретные игры",
+          "bulk": "5% / 10% / 15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "valorant-kh",
+          "name": "Valorant News • Валорант Новости",
+          "telegram": "Valorant_KH",
+          "category": "Конкретные игры",
+          "bulk": "— / 15% / 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "4500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "relaxcis",
+          "name": "Relaxcis",
+          "telegram": "relaxcis",
+          "category": "Конкретные игры",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "35000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "kh-apex",
+          "name": "Apex Legends News",
+          "telegram": "kh_apex",
+          "category": "Конкретные игры",
+          "bulk": "— / 15% / 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "arcraiders",
+          "name": "ARC Raiders",
+          "telegram": "arcraiders",
+          "category": "Конкретные игры",
+          "bulk": "— / 15% / 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "12000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "marvelrivalskh",
+          "name": "Marvel Rivals",
+          "telegram": "MarvelRivalsKH",
+          "category": "Конкретные игры",
+          "bulk": "— / 15% / 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "4500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "defox-nl",
+          "name": "Defox",
+          "telegram": "defox_nl",
+          "category": "Конкретные игры",
+          "bulk": "5% / 7% / 10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "4000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gta6-6",
+          "name": "GTA 6 • ГТА 6",
+          "telegram": "GTA6_6",
+          "category": "Конкретные игры",
+          "bulk": "— / 15% / 30%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "7500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yourdeadlock",
+          "name": "Deadlock Community",
+          "telegram": "YourDeadlock",
+          "category": "Конкретные игры",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5400"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mlbbfanarts",
+          "name": "Новости и арты по MLBB",
+          "telegram": "MlbbFanArts",
+          "category": "Конкретные игры",
+          "bulk": "— / 10% / 10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "1800"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-62",
+          "name": "Мир GTA | GTA VI",
+          "invite": "+example_invite_62",
+          "category": "Конкретные игры",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5800"
+              }
+            }
+          ]
+        },
+        {
+          "id": "steamnetwork",
+          "name": "Steam Community",
+          "telegram": "SteamNetwork",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "81600"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ru2chvg",
+          "name": "VG/Двач",
+          "telegram": "ru2chvg",
+          "category": "Общие игровые новости",
+          "bulk": "— / — / 3%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "from": {
+                "RUB": "18000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vgtimes",
+          "name": "VGTimes",
+          "telegram": "vgtimes",
+          "category": "Общие игровые новости",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "18000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-66",
+          "name": "Fucking Steam",
+          "invite": "+example_invite_66",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "24000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "stim-skidki-igry",
+          "name": "Халявный Steam",
+          "telegram": "stim_skidki_igry",
+          "category": "Общие игровые новости",
+          "bulk": "— / 10% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "8000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-68",
+          "name": "Игры Стим|Steam",
+          "invite": "+example_invite_68",
+          "category": "Общие игровые новости",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "6000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "epicgamesjournal",
+          "name": "Epic Games Store",
+          "telegram": "EpicGamesJournal",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "10000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "igr0v0y",
+          "name": "Игровой",
+          "telegram": "IGR0V0Y",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "7800"
+              }
+            }
+          ]
+        },
+        {
+          "id": "newgameproject",
+          "name": "ИГРОВЫЕ НОВОСТИ",
+          "telegram": "NewGameProject",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "9000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vgtimes-discounts",
+          "name": "VGTimes - скидки и халява",
+          "telegram": "vgtimes_discounts",
+          "category": "Общие игровые новости",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "7200"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-73",
+          "name": "LibertyCity",
+          "invite": "+example_invite_73",
+          "category": "Общие игровые новости",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "7200"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-74",
+          "name": "VGTimes Plus",
+          "invite": "+example_invite_74",
+          "category": "Общие игровые новости",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3600"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-75",
+          "name": "ИГРОВЫЕ РАЗДАЧИ",
+          "invite": "+example_invite_75",
+          "category": "Общие игровые новости",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "7600"
+              }
+            }
+          ]
+        },
+        {
+          "id": "skesti",
+          "name": "СКИСТИ | СКИДКИ STEAM",
+          "telegram": "skesti",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "esportsindustry",
+          "name": "КиберМетаГейминг | Индустрия",
+          "telegram": "esportsindustry",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "11000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "igromanit",
+          "name": "Игроманы",
+          "telegram": "Igromanit",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "6000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yourplaystation",
+          "name": "PlayStation",
+          "telegram": "YourPlaystation",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "5400"
+              }
+            }
+          ]
+        },
+        {
+          "id": "seijomaru",
+          "name": "seijom4ru steam profiles",
+          "telegram": "seijomaru",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "whytessu",
+          "name": "tessuxluv ⤿ steam profiles",
+          "telegram": "whytessu",
+          "category": "Общие игровые новости",
+          "bulk": "20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "steamwinner",
+          "name": "IGRODEL | ИГРОДЕЛ",
+          "telegram": "SteamWinner",
+          "category": "Общие игровые новости",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "igramanit",
+          "name": "Игромания",
+          "telegram": "igramanit",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3600"
+              }
+            }
+          ]
+        },
+        {
+          "id": "torrunity",
+          "name": "Торрунити",
+          "telegram": "torrunity",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3800"
+              }
+            }
+          ]
+        },
+        {
+          "id": "keygabe",
+          "name": "Жадный Гейб",
+          "telegram": "KeyGabe",
+          "category": "Общие игровые новости",
+          "bulk": "10% / 15% / 15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "6000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "free-gamer",
+          "name": "FreeGamer",
+          "telegram": "free_gamer",
+          "category": "Общие игровые новости",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "3000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "steamsalee",
+          "name": "Скидки Steam",
+          "telegram": "Steamsalee",
+          "category": "Общие игровые новости",
+          "bulk": "10% / 15% / 20%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "igrovaya-palata",
+          "name": "Игровая палата",
+          "telegram": "igrovaya_palata",
+          "category": "Общие игровые новости",
+          "bulk": "15%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "2500"
+              }
+            }
+          ]
+        },
+        {
+          "id": "invite-89",
+          "name": "FUCKING TWITCH",
+          "invite": "+example_invite_89",
+          "category": "Twitch",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "40000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "twitchgo",
+          "name": "Твич",
+          "telegram": "twitchgo",
+          "category": "Twitch",
+          "bulk": "10%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "20000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "twtfa",
+          "name": "TWITCH FAMILY — новости стриминга",
+          "telegram": "twtfa",
+          "category": "Twitch",
+          "bulk": "По ситуации",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "prices": {
+                "RUB": "13000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dvachannel",
+          "name": "Двач",
+          "telegram": "dvachannel",
+          "category": "Новостные каналы",
+          "bulk": "— / — / 3%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "from": {
+                "RUB": "84000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ru2ch",
+          "name": "Ньюсач/Двач",
+          "telegram": "ru2ch",
+          "category": "Новостные каналы",
+          "bulk": "— / — / 3%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "from": {
+                "RUB": "54000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "abuwtf",
+          "name": "Абу",
+          "telegram": "abuwtf",
+          "category": "Новостные каналы",
+          "bulk": "— / — / 3%",
+          "tariffs": [
+            {
+              "id": "1-24",
+              "name": "1/24",
+              "from": {
+                "RUB": "60000"
+              }
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Counter-Strike (CS)",
+        "Dota 2",
+        "Конкретные игры",
+        "Общие игровые новости",
+        "Twitch",
+        "Новостные каналы"
+      ]
+    },
+    {
+      "id": "wildsen",
+      "name": "WILDSEN",
+      "telegram": "fildsen",
+      "channels": [
+        {
+          "id": "wildsen-news",
+          "name": "Wildsen News",
+          "telegram": "WildsenNews",
+          "tariffs": [
+            {
+              "id": "24h",
+              "name": "24 часа",
+              "prices": {
+                "RUB": "1"
+              }
+            },
+            {
+              "id": "permanent",
+              "name": "Без удаления",
+              "prices": {
+                "RUB": "1"
+              }
+            }
+          ],
+          "addons": [
+            {
+              "id": "reminder",
+              "name": "Напоминание",
+              "prices": {
+                "RUB": "1"
+              }
+            },
+            {
+              "id": "pin",
+              "name": "Закрепление на 24 часа",
+              "prices": {
+                "RUB": "1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "djab-memes",
+          "name": "Djab",
+          "telegram": "Djab_memes",
+          "tariffs": [
+            {
+              "id": "permanent",
+              "name": "Без удаления",
+              "prices": {
+                "RUB": "1"
+              }
+            }
+          ],
+          "addons": [
+            {
+              "id": "reminder",
+              "name": "Напоминание",
+              "prices": {
+                "RUB": "1"
+              }
+            },
+            {
+              "id": "pin",
+              "name": "Закрепление",
+              "prices": {
+                "RUB": "1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fix-in-dota-3",
+          "name": "Fix in Dota 3?",
+          "telegram": "F_I_D3",
+          "tariffs": [
+            {
+              "id": "permanent",
+              "name": "Без удаления",
+              "prices": {
+                "RUB": "1"
+              }
+            }
+          ],
+          "addons": [
+            {
+              "id": "reminder",
+              "name": "Напоминание",
+              "prices": {
+                "RUB": "1"
+              }
+            },
+            {
+              "id": "pin",
+              "name": "Закрепление",
+              "prices": {
+                "RUB": "1"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -33,7 +33,7 @@ export const pageMetadata = {
   },
   '/wildsen-ads': {
     title: 'WILDSEN Ads — Telegram Ad Placements',
-    description: 'Book Telegram channel ads in the WILDSEN Ads Mini App or apply to become a seller in the beta.',
+    description: 'Book Telegram channel ads, pay in USDT with Wilds Pay, or apply to join the seller beta.',
   },
 };
 

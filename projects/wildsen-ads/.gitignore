@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.session*
+__pycache__/
+node_modules/
+dist/

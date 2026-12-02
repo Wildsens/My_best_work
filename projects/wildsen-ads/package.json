@@ -1,0 +1,23 @@
+{
+  "name": "wildsen-ads",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server.mjs --dev",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test wildsen.test.mjs",
+    "test:ivan-payment": "node --test --test-name-pattern=ivan-payment wildsen.test.mjs",
+    "stats:refresh": "node --env-file-if-exists=.env refresh-channel-stats.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.0",
+    "vite": "8.4.0"
+  }
+}
