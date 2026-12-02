@@ -31,7 +31,8 @@ GAME_COMMANDS = {
 }
 HELP = (
     "🐾 /grow — вырастить хвост, /tail — длина, /top — рейтинг.\n"
-    "🍺 /beer — выпить пиво, 📏 /dick — вырастить хуй. Каждая команда раз в сутки.\n"
+    "🍺 /beer — выпить от 0,1 до 2 л пива раз в час.\n"
+    "📏 /dick — изменить длину на −5…+10 см раз в 24 часа.\n"
     "📌 /rules — правила.\n🚩 /report причина — ответом на сообщение.\n"
     "Админам: /setrules текст в группе, /reports в личке."
 )
@@ -45,7 +46,8 @@ CREATE TABLE IF NOT EXISTS tails (
 );
 CREATE TABLE IF NOT EXISTS game_scores (
     chat INTEGER NOT NULL, user INTEGER NOT NULL, game TEXT NOT NULL,
-    score INTEGER NOT NULL, day TEXT NOT NULL, PRIMARY KEY (chat, user, game)
+    score INTEGER NOT NULL, day TEXT NOT NULL, last_played_at INTEGER,
+    beer_tenths INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (chat, user, game)
 );
 CREATE TABLE IF NOT EXISTS reports (
     id INTEGER PRIMARY KEY, chat INTEGER NOT NULL, title TEXT NOT NULL,
@@ -102,6 +104,11 @@ def name_of(user):
     return " ".join(user[key] for key in ("first_name", "last_name") if user.get(key))[:100]
 
 
+def format_liters(tenths):
+    liters, remainder = divmod(tenths, 10)
+    return f"{liters},{remainder} л" if remainder else f"{liters} л"
+
+
 def save_chat(db, chat):
     with db:
         db.execute(
@@ -123,6 +130,13 @@ class TailBot:
         self.timezone = ZoneInfo("Europe/Kyiv")
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            columns = {row["name"] for row in self.db.execute("PRAGMA table_info(game_scores)")}
+            if "last_played_at" not in columns:
+                self.db.execute("ALTER TABLE game_scores ADD COLUMN last_played_at INTEGER")
+            if "beer_tenths" not in columns:
+                self.db.execute("ALTER TABLE game_scores ADD COLUMN beer_tenths INTEGER NOT NULL DEFAULT 0")
 
     def handles_chat(self, chat_id):
         if self.owner_id is not None:
@@ -219,26 +233,53 @@ class TailBot:
             )
 
     def play_game(self, command, chat_id, user_id, reply):
-        day = datetime.now(self.timezone).date().isoformat()
-        amount = 1 if command == "beer" else random.randint(1, 10)
+        now = datetime.now(self.timezone)
+        day = now.date().isoformat()
+        played_at = int(now.timestamp())
+        is_beer = command == "beer"
+        if is_beer:
+            beer_tenths = random.randint(1, 20)
+            change = 0
+            cooldown = 60 * 60
+        else:
+            beer_tenths = 0
+            change = random.randint(-5, 10)
+            cooldown = 24 * 60 * 60
+
         with self.db:
             result = self.db.execute(
                 """
-                INSERT INTO game_scores (chat, user, game, score, day) VALUES (?, ?, ?, ?, ?)
+                INSERT INTO game_scores (chat, user, game, score, day, last_played_at, beer_tenths)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(chat, user, game) DO UPDATE SET
-                    score = game_scores.score + excluded.score, day = excluded.day
-                WHERE game_scores.day != excluded.day
-                RETURNING score
+                    score = game_scores.score + excluded.score,
+                    day = excluded.day,
+                    last_played_at = excluded.last_played_at,
+                    beer_tenths = game_scores.beer_tenths + excluded.beer_tenths
+                WHERE game_scores.last_played_at <= excluded.last_played_at - ?
+                    OR (game_scores.last_played_at IS NULL
+                        AND (excluded.game = 'beer' OR game_scores.day != excluded.day))
+                RETURNING score, beer_tenths
                 """,
-                (chat_id, user_id, command, amount, day),
+                (chat_id, user_id, command, change, day, played_at, beer_tenths, cooldown),
             ).fetchone()
 
-        if command == "beer":
-            reply(f"🍺 Ты выпил кружку пива! Всего кружек: {result['score']}." if result
-                  else "🍺 Сегодня ты уже пил пиво. Следующая кружка завтра!")
+        if not result:
+            reply("🍺 Пиво можно пить раз в час." if is_beer else "📏 Длину можно менять раз в 24 часа.")
+            return
+        if is_beer:
+            # Старый счётчик кружек остаётся в score. Одна кружка считается за 0,5 л.
+            total = result["score"] * 5 + result["beer_tenths"]
+            reply(f"🍺 Ты выпил {format_liters(beer_tenths)} пива! Всего выпито {format_liters(total)}.")
+            return
+
+        if change > 0:
+            outcome = f"Хуй вырос на {change} см!"
+        elif change < 0:
+            outcome = f"Хуй уменьшился на {-change} см."
         else:
-            reply(f"📏 Хуй вырос на {amount} см! Теперь {result['score']} см." if result
-                  else "📏 Сегодня хуй уже вырос. Возвращайся завтра!")
+            outcome = "Длина не изменилась."
+        reply(f"📏 {outcome} Теперь {result['score']} см.")
 
     def handle(self, update):
         if update.get("callback_query"):
