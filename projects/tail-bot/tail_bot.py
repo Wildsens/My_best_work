@@ -25,8 +25,13 @@ DEFAULT_RULES = (
     "Правила чата:\n1. Уважайте участников.\n"
     "2. Без спама и оскорблений.\n3. Не публикуйте чужие личные данные."
 )
+GAME_COMMANDS = {
+    "beer": "Выпить пиво",
+    "dick": "Вырастить хуй",
+}
 HELP = (
     "🐾 /grow — вырастить хвост, /tail — длина, /top — рейтинг.\n"
+    "🍺 /beer — выпить пиво, 📏 /dick — вырастить хуй. Каждая команда раз в сутки.\n"
     "📌 /rules — правила.\n🚩 /report причина — ответом на сообщение.\n"
     "Админам: /setrules текст в группе, /reports в личке."
 )
@@ -37,6 +42,10 @@ CREATE TABLE IF NOT EXISTS rules (chat INTEGER PRIMARY KEY, text TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS tails (
     chat INTEGER, user INTEGER, name TEXT NOT NULL, length INTEGER NOT NULL,
     day TEXT NOT NULL, PRIMARY KEY (chat, user)
+);
+CREATE TABLE IF NOT EXISTS game_scores (
+    chat INTEGER NOT NULL, user INTEGER NOT NULL, game TEXT NOT NULL,
+    score INTEGER NOT NULL, day TEXT NOT NULL, PRIMARY KEY (chat, user, game)
 );
 CREATE TABLE IF NOT EXISTS reports (
     id INTEGER PRIMARY KEY, chat INTEGER NOT NULL, title TEXT NOT NULL,
@@ -209,6 +218,28 @@ class TailBot:
                 f"Причина: {item['reason']}\n{reference}"
             )
 
+    def play_game(self, command, chat_id, user_id, reply):
+        day = datetime.now(self.timezone).date().isoformat()
+        amount = 1 if command == "beer" else random.randint(1, 10)
+        with self.db:
+            result = self.db.execute(
+                """
+                INSERT INTO game_scores (chat, user, game, score, day) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(chat, user, game) DO UPDATE SET
+                    score = game_scores.score + excluded.score, day = excluded.day
+                WHERE game_scores.day != excluded.day
+                RETURNING score
+                """,
+                (chat_id, user_id, command, amount, day),
+            ).fetchone()
+
+        if command == "beer":
+            reply(f"🍺 Ты выпил кружку пива! Всего кружек: {result['score']}." if result
+                  else "🍺 Сегодня ты уже пил пиво. Следующая кружка завтра!")
+        else:
+            reply(f"📏 Хуй вырос на {amount} см! Теперь {result['score']} см." if result
+                  else "📏 Сегодня хуй уже вырос. Возвращайся завтра!")
+
     def handle(self, update):
         if update.get("callback_query"):
             self.handle_menu_button(update["callback_query"])
@@ -260,6 +291,12 @@ class TailBot:
             return
         if command in {"start", "help"}:
             reply(HELP)
+            return
+        if command in GAME_COMMANDS and (group or chat["type"] == "private"):
+            if msg.get("sender_chat"):
+                reply("Играть можно от своего имени.")
+            else:
+                self.play_game(command, chat_id, user_id, reply)
             return
         if not group:
             if command == "reports" and chat["type"] == "private":
@@ -382,6 +419,7 @@ def run():
     commands = {
         "help": "Команды бота", "rules": "Правила чата", "grow": "Вырастить хвост",
         "tail": "Мой хвост", "top": "Рейтинг хвостов", "report": "Жалоба ответом на сообщение",
+        **GAME_COMMANDS,
     }
     api("setMyCommands", commands=[{"command": key, "description": value} for key, value in commands.items()])
     db_path = Path(__file__).resolve().with_name("tail-bot.sqlite")
@@ -392,10 +430,12 @@ def run():
                 save_chat(db, target)
             button_type = "default" if os.environ.get("MINI_APP_PORT") else "commands"
             api("setChatMenuButton", chat_id=owner_id, menu_button={"type": button_type})
+            owner_commands = {
+                "menu": "Мои чаты", "help": "Команды бота", "myid": "Мой Telegram ID",
+                **GAME_COMMANDS,
+            }
             api("setMyCommands", scope={"type": "chat", "chat_id": owner_id},
-                commands=[{"command": "menu", "description": "Мои чаты"},
-                          {"command": "help", "description": "Команды бота"},
-                          {"command": "myid", "description": "Мой Telegram ID"}])
+                commands=[{"command": key, "description": value} for key, value in owner_commands.items()])
         if os.environ.get("MINI_APP_PORT"):
             from mini_app import make_server
 
