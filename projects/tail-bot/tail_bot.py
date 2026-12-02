@@ -28,11 +28,18 @@ DEFAULT_RULES = (
 GAME_COMMANDS = {
     "beer": "Выпить пиво",
     "dick": "Вырастить хуй",
+    "nuts": "Съесть орешки",
 }
+RANKING_COMMANDS = {
+    "top_dick": ("dick", "Рейтинг хуёв"),
+    "top_beer": ("beer", "Рейтинг пивозавров"),
+}
+BEER_MUG_TENTHS = 5
 HELP = (
     "🐾 /grow — вырастить хвост, /tail — длина, /top — рейтинг.\n"
-    "🍺 /beer — выпить от 0,1 до 2 л пива раз в час.\n"
-    "📏 /dick — изменить длину на −5…+10 см раз в 24 часа.\n"
+    "🍺 /beer — выпить от 0,1 до 2 л пива раз в 4 часа. /top_beer — рейтинг пивозавров.\n"
+    "📏 /dick — изменить длину на −5…+10 см раз в 24 часа. /top_dick — рейтинг хуёв.\n"
+    "🥜 /nuts — съесть порцию орешков раз в 4 часа.\n"
     "📌 /rules — правила.\n🚩 /report причина — ответом на сообщение.\n"
     "Админам: /setrules текст в группе, /reports в личке."
 )
@@ -47,7 +54,7 @@ CREATE TABLE IF NOT EXISTS tails (
 CREATE TABLE IF NOT EXISTS game_scores (
     chat INTEGER NOT NULL, user INTEGER NOT NULL, game TEXT NOT NULL,
     score INTEGER NOT NULL, day TEXT NOT NULL, last_played_at INTEGER,
-    beer_tenths INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (chat, user, game)
+    beer_tenths INTEGER NOT NULL DEFAULT 0, name TEXT, PRIMARY KEY (chat, user, game)
 );
 CREATE TABLE IF NOT EXISTS reports (
     id INTEGER PRIMARY KEY, chat INTEGER NOT NULL, title TEXT NOT NULL,
@@ -137,6 +144,8 @@ class TailBot:
                 self.db.execute("ALTER TABLE game_scores ADD COLUMN last_played_at INTEGER")
             if "beer_tenths" not in columns:
                 self.db.execute("ALTER TABLE game_scores ADD COLUMN beer_tenths INTEGER NOT NULL DEFAULT 0")
+            if "name" not in columns:
+                self.db.execute("ALTER TABLE game_scores ADD COLUMN name TEXT")
 
     def handles_chat(self, chat_id):
         if self.owner_id is not None:
@@ -232,45 +241,49 @@ class TailBot:
                 f"Причина: {item['reason']}\n{reference}"
             )
 
-    def play_game(self, command, chat_id, user_id, reply):
+    def play_game(self, command, chat_id, sender, reply):
         now = datetime.now(self.timezone)
         day = now.date().isoformat()
         played_at = int(now.timestamp())
-        is_beer = command == "beer"
-        if is_beer:
-            beer_tenths = random.randint(1, 20)
-            change = 0
-            cooldown = 60 * 60
-        else:
-            beer_tenths = 0
+        cooldown_hours = 24 if command == "dick" else 4
+        beer_tenths = random.randint(1, 20) if command == "beer" else 0
+        if command == "dick":
             change = random.randint(-5, 10)
-            cooldown = 24 * 60 * 60
+        else:
+            change = 1 if command == "nuts" else 0
 
         with self.db:
             result = self.db.execute(
                 """
-                INSERT INTO game_scores (chat, user, game, score, day, last_played_at, beer_tenths)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO game_scores (chat, user, game, score, day, last_played_at, beer_tenths, name)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(chat, user, game) DO UPDATE SET
                     score = game_scores.score + excluded.score,
                     day = excluded.day,
                     last_played_at = excluded.last_played_at,
-                    beer_tenths = game_scores.beer_tenths + excluded.beer_tenths
+                    beer_tenths = game_scores.beer_tenths + excluded.beer_tenths,
+                    name = excluded.name
                 WHERE game_scores.last_played_at <= excluded.last_played_at - ?
                     OR (game_scores.last_played_at IS NULL
                         AND (excluded.game = 'beer' OR game_scores.day != excluded.day))
                 RETURNING score, beer_tenths
                 """,
-                (chat_id, user_id, command, change, day, played_at, beer_tenths, cooldown),
+                (chat_id, sender["id"], command, change, day, played_at, beer_tenths,
+                 name_of(sender), cooldown_hours * 3600),
             ).fetchone()
 
         if not result:
-            reply("🍺 Пиво можно пить раз в час." if is_beer else "📏 Длину можно менять раз в 24 часа.")
+            actions = {"beer": "🍺 Пиво можно пить", "nuts": "🥜 Орешки можно есть",
+                       "dick": "📏 Длину можно менять"}
+            reply(f"{actions[command]} раз в {cooldown_hours} часа.")
             return
-        if is_beer:
+        if command == "beer":
             # Старый счётчик кружек остаётся в score. Одна кружка считается за 0,5 л.
-            total = result["score"] * 5 + result["beer_tenths"]
+            total = result["score"] * BEER_MUG_TENTHS + result["beer_tenths"]
             reply(f"🍺 Ты выпил {format_liters(beer_tenths)} пива! Всего выпито {format_liters(total)}.")
+            return
+        if command == "nuts":
+            reply(f"🥜 Ты съел порцию орешков! Всего порций: {result['score']}.")
             return
 
         if change > 0:
@@ -280,6 +293,36 @@ class TailBot:
         else:
             outcome = "Длина не изменилась."
         reply(f"📏 {outcome} Теперь {result['score']} см.")
+
+    def show_game_ranking(self, game, title, chat_id, reply):
+        leaders = self.db.execute(
+            """
+            SELECT scores.user, COALESCE(NULLIF(scores.name, ''), NULLIF(tails.name, '')) AS name,
+                   CASE WHEN scores.game = 'beer' THEN scores.score * ? + scores.beer_tenths
+                        ELSE scores.score END AS total
+            FROM game_scores AS scores
+            LEFT JOIN tails ON scores.chat = tails.chat AND scores.user = tails.user
+            WHERE scores.chat = ? AND scores.game = ?
+            ORDER BY total DESC, scores.user LIMIT 10
+            """,
+            (BEER_MUG_TENTHS, chat_id, game),
+        ).fetchall()
+        if not leaders:
+            reply(f"🏆 {title}\nПока пусто. Начни с /{game}.")
+            return
+
+        lines = [f"🏆 {title}"]
+        for index, row in enumerate(leaders, 1):
+            name = row["name"]
+            if not name:
+                try:
+                    member = self.api("getChatMember", chat_id=chat_id, user_id=row["user"])
+                    name = name_of(member["user"])
+                except TelegramError:
+                    name = "Игрок"
+            total = format_liters(row["total"]) if game == "beer" else f"{row['total']} см"
+            lines.append(f"{index}. {name or 'Игрок'} — {total}")
+        reply("\n".join(lines))
 
     def handle(self, update):
         if update.get("callback_query"):
@@ -333,12 +376,17 @@ class TailBot:
         if command in {"start", "help"}:
             reply(HELP)
             return
-        if command in GAME_COMMANDS and (group or chat["type"] == "private"):
-            if msg.get("sender_chat"):
-                reply("Играть можно от своего имени.")
-            else:
-                self.play_game(command, chat_id, user_id, reply)
-            return
+        if group or chat["type"] == "private":
+            if command in GAME_COMMANDS:
+                if msg.get("sender_chat"):
+                    reply("Играть можно от своего имени.")
+                else:
+                    self.play_game(command, chat_id, sender, reply)
+                return
+            if command in RANKING_COMMANDS:
+                game, title = RANKING_COMMANDS[command]
+                self.show_game_ranking(game, title, chat_id, reply)
+                return
         if not group:
             if command == "reports" and chat["type"] == "private":
                 self.show_reports(user_id, reply)
@@ -457,10 +505,11 @@ def run():
     if not 0 <= owner_id < 2**52:
         raise ValueError("Укажи в OWNER_ID свой числовой Telegram ID из команды /myid.")
 
+    game_commands = GAME_COMMANDS | {command: title for command, (_, title) in RANKING_COMMANDS.items()}
     commands = {
         "help": "Команды бота", "rules": "Правила чата", "grow": "Вырастить хвост",
         "tail": "Мой хвост", "top": "Рейтинг хвостов", "report": "Жалоба ответом на сообщение",
-        **GAME_COMMANDS,
+        **game_commands,
     }
     api("setMyCommands", commands=[{"command": key, "description": value} for key, value in commands.items()])
     db_path = Path(__file__).resolve().with_name("tail-bot.sqlite")
@@ -473,7 +522,7 @@ def run():
             api("setChatMenuButton", chat_id=owner_id, menu_button={"type": button_type})
             owner_commands = {
                 "menu": "Мои чаты", "help": "Команды бота", "myid": "Мой Telegram ID",
-                **GAME_COMMANDS,
+                **game_commands,
             }
             api("setMyCommands", scope={"type": "chat", "chat_id": owner_id},
                 commands=[{"command": key, "description": value} for key, value in owner_commands.items()])
