@@ -86,6 +86,8 @@ export function ordersService({ db, sellers, sellerIdFor, provider, personalWall
     if (!columns.has("wallet_amount")) db.exec("ALTER TABLE wildsen_orders ADD COLUMN wallet_amount TEXT");
     if (!columns.has("wallet_invoice_id")) db.exec("ALTER TABLE wildsen_orders ADD COLUMN wallet_invoice_id TEXT");
     if (!columns.has("wallet_refund_url")) db.exec("ALTER TABLE wildsen_orders ADD COLUMN wallet_refund_url TEXT");
+    if (!columns.has("payout_check_received_at")) db.exec("ALTER TABLE wildsen_orders ADD COLUMN payout_check_received_at INTEGER");
+    if (!columns.has("payout_check_probe_at")) db.exec("ALTER TABLE wildsen_orders ADD COLUMN payout_check_probe_at INTEGER");
     db.exec("CREATE UNIQUE INDEX IF NOT EXISTS wildsen_orders_wallet_invoice ON wildsen_orders(wallet_invoice_id)");
   });
   const get = db.prepare("SELECT * FROM wildsen_orders WHERE id=?");
@@ -144,8 +146,11 @@ export function ordersService({ db, sellers, sellerIdFor, provider, personalWall
       result.invoiceUrl = row.wallet_amount ? row.invoice_url : mini ? row.mini_invoice_url : row.invoice_url ?? row.mini_invoice_url;
       result.invoiceExpiresAt = row.invoice_expires_at;
     }
-    if ((seller && row.status === "completed" && row.check_url) ||
-        (!seller && row.status === "refunded" && row.wallet_refund_url)) result.hasCheck = true;
+    if (seller && row.status === "completed" && row.check_url) {
+      if (row.payout_check_received_at !== null) result.checkReceived = true;
+      else result.hasCheck = true;
+    }
+    if (!seller && row.status === "refunded" && row.wallet_refund_url) result.hasCheck = true;
     if (mini) return result;
     return {
       invoiceUrl: null, invoiceExpiresAt: null, ...result, ...materialView(row, photo),
@@ -165,10 +170,50 @@ export function ordersService({ db, sellers, sellerIdFor, provider, personalWall
   function claimCheck(id, userId) {
     const buyer = get.get(id)?.buyer_id === userId;
     const row = requireOrder(id, userId, buyer ? "buyer" : "seller");
-    const link = buyer ? row.status === "refunded" && row.wallet_refund_url : row.status === "completed" && row.check_url;
+    const link = buyer ? row.status === "refunded" && row.wallet_refund_url
+      : row.status === "completed" && row.payout_check_received_at === null && row.check_url;
     const url = link && providerUrl(link, mode, "check");
     if (!url) throw error(404, "Чек недоступен.");
     return { url };
+  }
+  const duePayoutChecks = db.prepare(`SELECT id, wallet_amount, check_id, paid_amount FROM wildsen_orders
+    WHERE status='completed' AND archived_at IS NULL AND check_url IS NOT NULL
+    AND payout_check_received_at IS NULL AND (payout_check_probe_at IS NULL OR payout_check_probe_at<=?)
+    AND ((? AND wallet_amount IS NOT NULL) OR (wallet_amount IS NULL AND check_id IS NOT NULL))
+    ORDER BY payout_check_probe_at, rowid LIMIT 4`);
+  const claimPayoutCheckProbe = db.prepare(`UPDATE wildsen_orders SET payout_check_probe_at=? WHERE id=?
+    AND status='completed' AND archived_at IS NULL AND payout_check_received_at IS NULL
+    AND (payout_check_probe_at IS NULL OR payout_check_probe_at<=?)`);
+  const markPayoutCheckReceived = db.prepare(`UPDATE wildsen_orders SET payout_check_received_at=? WHERE id=?
+    AND status='completed' AND archived_at IS NULL AND payout_check_received_at IS NULL`);
+  let pollingPayoutChecks = false;
+  async function pollPayoutChecks() {
+    if (mode === "local" || pollingPayoutChecks) return;
+    pollingPayoutChecks = true;
+    try {
+      const now = Date.now();
+      const cutoff = now - 60000;
+      for (const row of duePayoutChecks.all(cutoff, Number(Boolean(personalWallet)))) {
+        if (!claimPayoutCheckProbe.run(now, row.id, cutoff).changes) continue;
+        try {
+          let received;
+          if (row.wallet_amount) {
+            const check = await personalWallet("payout_status", row.id, row.wallet_amount);
+            received = check?.received === true;
+          } else {
+            const result = await provider("getChecks", { check_ids: String(row.check_id) });
+            const checks = Array.isArray(result) ? result : result?.items;
+            received = checks?.some(check => check.check_id === row.check_id && check.asset === "USDT"
+              && check.status === "activated" && sameAmount(check.amount, row.paid_amount));
+          }
+          if (received) markPayoutCheckReceived.run(Date.now(), row.id);
+        } catch {
+          // Keep the check available while the provider cannot confirm activation.
+        }
+      }
+    } finally {
+      pollingPayoutChecks = false;
+    }
   }
   function materialView(row, photo = Boolean(hasPhoto.get(row.id))) {
     return { material: row.material, materialUrl: row.material_url,
@@ -510,5 +555,5 @@ export function ordersService({ db, sellers, sellerIdFor, provider, personalWall
   function all(userId, scope, mini) {
     return visibleOrders.all(userId, userId, scope, scope).map(row => project(row, userId, mini));
   }
-  return { get, save, project, quote, material, materialPhoto, saveMaterial, invoice, refresh, claimCheck, recordPaid, act, all, retryRefunds };
+  return { get, save, project, quote, material, materialPhoto, saveMaterial, invoice, refresh, claimCheck, recordPaid, act, all, retryRefunds, pollPayoutChecks };
 }

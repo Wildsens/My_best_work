@@ -21,7 +21,7 @@ const orderLaunch = mini ? [webApp?.initDataUnsafe?.start_param, params.get("tgW
 const mockPath = mode.startsWith("mock-") ? location.pathname.slice(4) : null;
 const roles = { buyer: "Покупатель", seller: "Продавец", guest: "Другой пользователь", owner: "Владелец" };
 const subtitles = {
-  mini: "Выберите продавца, добавьте рекламный пост и оплатите размещение через Crypto Pay.",
+  mini: "Выберите продавца, добавьте рекламный пост и оплатите размещение в CryptoBot.",
   web: "Выберите продавца, оформите размещение и отслеживайте заказ.",
   "mock-pay": "Локальная имитация счёта Crypto Pay",
   "mock-check": "Локальная имитация именного чека Crypto Bot",
@@ -352,7 +352,7 @@ export default function App() {
         </header>
         <div className="intro">
           <h1 id="title">{focusedOrderId ? "Заказ" : view?.scope ? view.sellers[0].name : "Реклама в Telegram"}</h1>
-          {!focusedOrderId && <p id="subtitle">{mini && view?.personalWallet ? "Выберите продавца, добавьте рекламный пост и оплатите счёт Wilds Pay в USDT." : view?.scope ? "Выберите канал, срок размещения и дополнения." : subtitles[mode]}</p>}
+          {!focusedOrderId && <p id="subtitle">{mini && view?.personalWallet ? "Выберите продавца, добавьте рекламный пост и оплатите счёт в CryptoBot в USDT." : view?.scope ? "Выберите канал, срок размещения и дополнения." : subtitles[mode]}</p>}
           {view?.signedIn && !notificationsAllowed && webApp?.isVersionAtLeast?.("6.9") && webApp.requestWriteAccess &&
             <Action onAction={() => webApp.requestWriteAccess(allowed => setNotificationsAllowed(Boolean(allowed)))}>
               Включить уведомления о заказах

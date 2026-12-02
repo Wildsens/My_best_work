@@ -70,7 +70,7 @@ async function launch(t, options) {
   const eventCount = (id, kind) => service.db.prepare("SELECT COUNT(*) AS total FROM wildsen_events WHERE order_id=? AND kind=?").get(id, kind).total;
   const mockPay = (path, cookie, status = 200) => json("/api" + path, { cookie, data: {}, status });
   return { close, db: service.db, call, json, login, select, op, counts, findInvoice, eventCount, mockPay,
-    flushOrderNotifications: service.flushOrderNotifications };
+    flushOrderNotifications: service.flushOrderNotifications, pollPayoutChecks: service.pollPayoutChecks };
 }
 
 test("у каждого продавца отдельная витрина в Mini App и веб-версии", async t => {
@@ -418,15 +418,26 @@ test("Любой покупатель оформляет заказ в Mini App,
   assert.equal(claim.headers["cache-control"], "no-store");
   assert.equal(claim.headers["referrer-policy"], "no-referrer");
   assert.equal(app.eventCount(order.id, "payout_check_created"), 1);
+  const queued = app.db.prepare("SELECT body, keyboard FROM wildsen_order_notifications WHERE order_id=? AND kind='invoice_paid'").get(order.id);
+  const legacyKeyboard = JSON.parse(queued.keyboard);
+  legacyKeyboard[0][0].text = "Відкрити замовлення";
+  app.db.prepare("UPDATE wildsen_order_notifications SET body=?, keyboard=? WHERE order_id=? AND kind='invoice_paid'")
+    .run(queued.body.replace(/^.+/, "Нове оплачене замовлення"), JSON.stringify(legacyKeyboard), order.id);
   await app.flushOrderNotifications();
   await app.flushOrderNotifications();
   assert.deepEqual(messages.map(message => message.chat_id), [333, 222, 333, 333, 222]);
-  assert.match(messages[1].text, /оплачене замовлення/);
-  assert.match(messages[2].text, /прийняв/);
-  assert.match(messages[3].text, /опубліковано/);
+  assert.deepEqual(messages.map(message => message.text.split("\n")[0]), [
+    "Счёт готов. Оплатите заказ в USDT.",
+    "Новый оплаченный заказ",
+    "Продавец принял заказ",
+    "Реклама опубликована. Проверьте публикацию и подтвердите выполнение в заказе.",
+    "Покупатель подтвердил выполнение. Выплата готова.",
+  ]);
   for (const message of messages) {
+    assert.equal(message.reply_markup.inline_keyboard[0][0].text, "Открыть заказ");
     assert.equal(message.reply_markup.inline_keyboard[0][0].url, "https://t.me/WildsenAdsBot?startapp=order_" + order.id);
   }
+  assert.equal(messages[0].reply_markup.inline_keyboard[1][0].text, "Оплатить в CryptoBot");
   assert.equal(messages[4].reply_markup.inline_keyboard.length, 1);
   assert.equal((await app.json("/api/mini/view", miniUser(444, "order_" + order.id))).orders.length, 0);
 });
@@ -790,6 +801,7 @@ test("Wilds Pay creates authenticated Mini App invoices and releases only one pa
   config.sellers[0].channels[0].tariffs[0].prices = { RUB: "2" };
   const operations = [];
   let paid = false;
+  let payoutReceived = false;
   const invoiceNumbers = new Map();
   const personalWallet = async (action, order, amount, currency) => {
     operations.push(action);
@@ -805,6 +817,7 @@ test("Wilds Pay creates authenticated Mini App invoices and releases only one pa
     }
     if (action === "status") return { invoice_id: paid ? invoiceNumbers.get(order) : "IV900", paid: true, amount, paid_at: "2026-12-02T00:00:00Z" };
     if (action === "payout") return { url: "https://t.me/send?start=CQtest-wallet", amount };
+    if (action === "payout_status") return { received: payoutReceived };
     if (action === "refund") return { url: "https://t.me/send?start=CQtest-refund", amount };
     throw new Error("Unexpected wallet operation");
   };
@@ -839,6 +852,22 @@ test("Wilds Pay creates authenticated Mini App invoices and releases only one pa
   assert.equal(operations.filter(action => action === "payout").length, 1);
   await app.json(miniOrder + "/claim-check", { ...buyer, data: {}, status: 404 });
   assert.deepEqual(await app.json(miniOrder + "/claim-check", { ...seller, data: {} }), { url: "https://t.me/send?start=CQtest-wallet" });
+  async function listedOrder(account) {
+    return (await app.json("/api/mini/view", account)).orders.find(order => order.id === draft.id);
+  }
+  await app.pollPayoutChecks();
+  assert.equal((await listedOrder(seller)).hasCheck, true);
+  assert.equal((await listedOrder(seller)).checkReceived, undefined);
+  payoutReceived = true;
+  app.db.prepare("UPDATE wildsen_orders SET payout_check_probe_at=0 WHERE id=?").run(draft.id);
+  await app.pollPayoutChecks();
+  assert.equal((await listedOrder(seller)).checkReceived, true);
+  assert.equal((await listedOrder(seller)).hasCheck, undefined);
+  const buyerOrder = await listedOrder(buyer);
+  assert.equal(buyerOrder.status, "completed");
+  assert.equal(buyerOrder.checkReceived, undefined);
+  assert.equal(buyerOrder.hasCheck, undefined);
+  await app.json(miniOrder + "/claim-check", { ...seller, data: {}, status: 404 });
   const refunded = await app.json("/api/mini/selection", { ...buyer, data: selection });
   const refundOrder = "/api/mini/orders/" + refunded.id;
   await app.json(refundOrder + "/invoice", { ...buyer, data: post });

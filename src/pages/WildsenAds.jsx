@@ -45,12 +45,12 @@ function TelegramAds() {
   if (!backend || failed) return <main className="hero-band">
     <div className="shell work-inner">
       <h1>WILDSEN Ads</h1>
-      <p>{backend ? 'The Mini App server is temporarily unavailable.' : 'The Mini App server is not configured yet.'}</p>
+      <p>{backend ? 'Сервер мини-приложения временно недоступен.' : 'Сервер мини-приложения ещё не подключён.'}</p>
     </div>
   </main>;
 
   return <div data-wildsen-ads-embed data-api-origin={backend}>
-    <div className="hero-band"><p className="shell work-inner" role="status">Loading storefronts…</p></div>
+    <div className="hero-band"><p className="shell work-inner" role="status">Загружаем витрины…</p></div>
   </div>;
 }
 
@@ -63,11 +63,11 @@ function BetaApplication() {
     const payment = fields.get('payment').trim();
     const comment = fields.get('comment').trim();
     const message = [
-      'WILDSEN Ads seller beta application', '',
-      'Telegram username: ' + contact,
-      'Channels and rates:', channels,
-      'Preferred payment method:', payment,
-      ...(comment ? ['Comment:', comment] : []),
+      'Заявка продавца на участие в закрытом тестировании WILDSEN Ads', '',
+      'Имя пользователя в Telegram: ' + contact,
+      'Каналы и цены:', channels,
+      'Желаемый способ оплаты:', payment,
+      ...(comment ? ['Комментарий:', comment] : []),
     ].join('\n');
     const href = 'https://t.me/fildsen?text=' + encodeURIComponent(message);
     if (window.Telegram?.WebApp?.initData && window.Telegram.WebApp.openTelegramLink) {
@@ -79,14 +79,14 @@ function BetaApplication() {
 
   return (
     <section className="beta-application" aria-labelledby="beta-title">
-      <h2 id="beta-title">Seller beta application</h2>
-      <p>To set up your storefront, fill out this form and send your application in Telegram.</p>
+      <h2 id="beta-title">Заявка продавца</h2>
+      <p>Чтобы открыть свою витрину, заполните форму и отправьте заявку в Telegram.</p>
       <form onSubmit={sendApplication}>
-        <label>Telegram username<input name="contact" autoComplete="off" placeholder="@username" maxLength={120} required /></label>
-        <label>Channels and rates<textarea name="channels" rows={4} maxLength={1800} required /></label>
-        <label>Preferred payment method<input name="payment" maxLength={400} required /></label>
-        <label>Comment (optional)<textarea name="comment" rows={3} maxLength={700} /></label>
-        <button className="card-action" type="submit">Open application in Telegram</button>
+        <label>Имя пользователя в Telegram<input name="contact" autoComplete="off" placeholder="@username" maxLength={120} required /></label>
+        <label>Каналы и цены<textarea name="channels" rows={4} maxLength={1800} required /></label>
+        <label>Желаемый способ оплаты<input name="payment" maxLength={400} required /></label>
+        <label>Комментарий (необязательно)<textarea name="comment" rows={3} maxLength={700} /></label>
+        <button className="card-action" type="submit">Открыть заявку в Telegram</button>
       </form>
     </section>
   );
@@ -97,30 +97,30 @@ export default function WildsenAds() {
 
   return (
     <>
-      <div className="hero-band"><SiteHeader /></div>
+      <div className="hero-band"><SiteHeader language="ru" /></div>
       <main className="work-page" id="main-content">
         <div className="hero-band">
           <header className="shell page-intro">
-            <Link className="back-link" to="/work/programs">← Programs &amp; Scripts</Link>
+            <Link className="back-link" to="/work/programs">← Программы и скрипты</Link>
             <h1>WILDSEN Ads</h1>
-            <p>Compare placements and order ads from Telegram channels. Buyers can order without a beta application.</p>
+            <p>Сравнивайте условия размещения и заказывайте рекламу в Telegram-каналах. Покупателям подавать заявку не нужно.</p>
             <a className="button button-pink ads-buy" href={adsMiniAppUrl} target="_blank" rel="noreferrer" onClick={openTelegram}>
-              Buy an ad in Telegram <span aria-hidden="true">↗</span>
+              Купить рекламу в Telegram <span aria-hidden="true">↗</span>
             </a>
           </header>
         </div>
         <div className="work-body">
           <div className="shell work-inner ads-project">
             <ul>
-              <li>Compare channel views, rates, and placement options.</li>
-              <li>Write a post with a photo and description, or attach a specific Telegram post by link.</li>
-              <li>Save the draft, add a note to the seller, and open the Crypto Pay invoice from the Mini App.</li>
+              <li>Сравнивайте просмотры, цены и форматы размещения.</li>
+              <li>Создайте пост с фото и описанием или добавьте ссылку на готовую публикацию в Telegram.</li>
+              <li>Сохраните черновик, оставьте комментарий продавцу и откройте счёт в CryptoBot из мини-приложения.</li>
             </ul>
             <BetaApplication />
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter language="ru" />
     </>
   );
 }

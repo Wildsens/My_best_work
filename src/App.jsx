@@ -11,7 +11,8 @@ export default function App() {
   const { pathname, search, hash } = useLocation();
 
   useEffect(() => {
-    const { title, description } = getPageMetadata(pathname);
+    const { title, description, language = 'en' } = getPageMetadata(pathname);
+    document.documentElement.lang = language;
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);

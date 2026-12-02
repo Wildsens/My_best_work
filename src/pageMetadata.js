@@ -32,8 +32,9 @@ export const pageMetadata = {
     description: 'A Telegram bot for group rules, moderation reports, and a tail-ranking game.',
   },
   '/wildsen-ads': {
-    title: 'WILDSEN Ads — Telegram Ad Placements',
-    description: 'Book Telegram channel ads, pay in USDT with Wilds Pay, or apply to join the seller beta.',
+    language: 'ru',
+    title: 'WILDSEN Ads — реклама в Telegram',
+    description: 'Закажите рекламу в Telegram-каналах с оплатой в USDT через CryptoBot или подайте заявку на участие в закрытом тестировании для продавцов.',
   },
 };
 

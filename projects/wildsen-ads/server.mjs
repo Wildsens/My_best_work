@@ -456,12 +456,16 @@ export function createService({
     });
   });
   const interval = setInterval(() => orders.retryRefunds().catch(cause => console.error(cause.message)), 15000).unref();
+  const payoutCheckInterval = !local && setInterval(() => {
+    orders.pollPayoutChecks().catch(cause => console.error(cause.message));
+  }, 30000).unref();
   const applicationInterval = setInterval(() => applications.retry().catch(cause => console.error(cause.message)), 60000).unref();
   const notificationInterval = notifications && setInterval(() => {
     notifications.flush().catch(cause => console.error(cause.message));
   }, 3000).unref();
   server.once("close", () => {
     clearInterval(notificationInterval);
+    clearInterval(payoutCheckInterval);
     clearInterval(interval);
     clearInterval(applicationInterval);
     // An already-running retry may still be awaiting the provider. The CLI exits
@@ -476,7 +480,7 @@ export function createService({
     });
     server.once("close", () => void vite.close());
   }
-  return { server, db, enableDevFrontend, flushOrderNotifications: notifications?.flush };
+  return { server, db, enableDevFrontend, flushOrderNotifications: notifications?.flush, pollPayoutChecks: orders.pollPayoutChecks };
 }
 
 function origin(value, insecure) {

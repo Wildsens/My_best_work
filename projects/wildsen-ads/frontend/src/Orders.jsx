@@ -17,7 +17,7 @@ const statuses = {
   published: "Публикация готова · ожидает подтверждения покупателя",
   payout_review: "Выполнение подтверждено · выплата проверяется",
   payout_retry: "Выполнение подтверждено · выплату можно повторить",
-  completed: "Выполнение подтверждено · чек продавца готов",
+  completed: "Выполнение подтверждено",
 };
 
 function Annotation({ order, className }) {
@@ -26,7 +26,13 @@ function Annotation({ order, className }) {
 }
 
 function Status({ order }) {
-  return <p className="status">{order.status === "completed" && order.amount === "0" ? "Выполнение подтверждено" : statuses[order.status] ?? order.status}</p>;
+  let label = statuses[order.status] ?? order.status;
+  if (order.role === "buyer" && ["payout_review", "payout_retry"].includes(order.status)) label = statuses.completed;
+  if (order.role === "seller" && order.status === "completed") {
+    if (order.checkReceived) label += " · чек получен";
+    else if (order.hasCheck) label += " · чек готов";
+  }
+  return <p className="status">{label}</p>;
 }
 
 function BuyerActions({ order, onCheckout, onOrderAction, mini, local }) {
@@ -40,10 +46,10 @@ function BuyerActions({ order, onCheckout, onOrderAction, mini, local }) {
         {order.materialAttached ? (mini ? "Оформить заказ" : "К оформлению") : "Добавить пост"}
       </Action>}
       {invoiceUrl && <a className="button primary" href={local && mini ? runtimeUrl(invoiceUrl + "?return=mini") : invoiceUrl}
-        onClick={mini && !local ? openCryptoPay : undefined}>
-        {order.personalWallet ? "Открыть счёт Wilds Pay" : mini ? "Открыть счёт в Crypto Pay" : "Открыть счёт"}
+        onClick={mini && !local ? openCryptoBot : undefined}>
+        {local ? "Открыть тестовый счёт" : "Оплатить в CryptoBot"}
       </a>}
-      {order.hasCheck && <Action className="primary" onAction={() => onOrderAction(order, "claim-check")}>Получить возврат в Telegram</Action>}
+      {order.hasCheck && <Action className="primary" onAction={() => onOrderAction(order, "claim-check")}>Получить возврат в CryptoBot</Action>}
       {needsRefresh && <Action onAction={() => onOrderAction(order, "refresh")}>Проверить оплату</Action>}
       {canConfirm && (
         <Action className="primary" onAction={() => onOrderAction(order, "confirm")}>
@@ -54,7 +60,7 @@ function BuyerActions({ order, onCheckout, onOrderAction, mini, local }) {
   );
 }
 
-function openCryptoPay(event) {
+function openCryptoBot(event) {
   const app = window.Telegram?.WebApp;
   if (!app?.initData || !app.openTelegramLink || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -94,7 +100,7 @@ function SellerActions({ order, mini, onOrderAction }) {
   if (!order.hasCheck) return null;
   return (
     <div className="actions">
-      <Action className="primary" onAction={() => onOrderAction(order, "claim-check")}>Получить USDT в Telegram</Action>
+      <Action className="primary" onAction={() => onOrderAction(order, "claim-check")}>Получить USDT в CryptoBot</Action>
     </div>
   );
 }
@@ -156,8 +162,8 @@ export function Checkout({ order, material, quote, mini, reload, loadPhoto, onSu
         <Annotation order={order} />
         {order.amount === "0" && <p className="muted">Бесплатное размещение</p>}
         {quote && order.amount !== "0" && <><QuoteLine quote={quote} /><p className="muted">{quote.estimated
-          ? (quote.personalWallet ? "Сумма в USDT уточняется при создании счёта." : "Crypto Pay покажет точную сумму в USDT перед подтверждением. Она зависит от курса на момент оплаты.")
-          : (quote.personalWallet ? "Оплата в USDT через Wilds Pay." : "Оплата через Crypto Pay.")}</p></>}
+          ? (quote.personalWallet ? "Сумма в USDT уточняется при создании счёта." : "CryptoBot покажет точную сумму в USDT перед подтверждением. Она зависит от курса на момент оплаты.")
+          : "Оплата в USDT через CryptoBot."}</p></>}
       </MaterialForm>
     </Section>
   );
@@ -182,7 +188,7 @@ export function OrderPayment({ order, local, reload, onOrderAction }) {
         <Status order={order} />
         {order.status === "awaiting_payment" && <p className="muted">
           {local ? "Тестовый счёт для проверки сценария оплаты." : order.invoiceUrl
-            ? (order.personalWallet ? "Откройте счёт Wilds Pay в Telegram и вернитесь к заказу после оплаты." : "Откройте счёт в Crypto Pay и вернитесь к заказу после оплаты.")
+            ? "Откройте счёт в CryptoBot и вернитесь к заказу после оплаты."
             : "Ссылка на счёт пока недоступна. Попробуйте проверить оплату."}
         </p>}
         <BuyerActions {...{ order, local, onOrderAction }} mini />

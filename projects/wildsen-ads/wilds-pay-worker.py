@@ -106,6 +106,29 @@ async def finish_link(client, bot, account, record, path, invoice):
     save(path, record)
 
 
+async def payout_check_received(client, bot, account, record):
+    if (record.get("release_kind") != "payout" or record.get("check_stage") != "issued"
+            or not record.get("check_message_id")):
+        return False
+    message = await client.get_messages("me", ids=record["check_message_id"])
+    if (not message or message.via_bot_id != bot.id
+            or getattr(message.peer_id, "user_id", None) != account.id
+            or not message.edit_date):
+        return False
+    amount = record["amount"]
+    if not re.search(r"(?<![\d.])" + re.escape(amount) + r" USDT\b", message.raw_text):
+        return False
+    for row in message.buttons or []:
+        for button in row:
+            if button.text.strip() != "✅ Received: " + amount + " USDT":
+                continue
+            url = urlsplit(button.url or "")
+            if (url.scheme == "https" and url.netloc == "t.me"
+                    and url.path.casefold() in {"/send", "/cryptobot"}):
+                return True
+    return False
+
+
 async def resolve_invoice(client, bot, record, path):
     if record.get("invoice_id"):
         return
@@ -158,7 +181,7 @@ async def process(request):
     action = request.get("action")
     order = request.get("order", "")
     amount = request.get("amount", "")
-    if action not in {"quote", "invoice", "status", "payout", "refund"} or not ORDER_ID.fullmatch(order):
+    if action not in {"quote", "invoice", "status", "payout", "refund", "payout_status"} or not ORDER_ID.fullmatch(order):
         raise RuntimeError("INVALID_REQUEST")
     if action != "quote" and (not AMOUNT.fullmatch(amount) or Decimal(amount) <= Decimal("0.02")):
         raise RuntimeError("AMOUNT_BELOW_CHECK_MINIMUM")
@@ -185,6 +208,8 @@ async def process(request):
             raise RuntimeError("UNEXPECTED_PROVIDER_ACCOUNT")
         if action == "quote":
             return await quote_wallet(client, bot, request.get("currency"), amount)
+        if action == "payout_status":
+            return {"received": await payout_check_received(client, bot, account, record)}
         if action == "invoice":
             if record.get("invoice_stage") == "sending":
                 await finish_link(client, bot, account, record, path, True)

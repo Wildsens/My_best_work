@@ -1,14 +1,17 @@
 const messages = {
-  invoice_created: ["buyer_id", "Рахунок готовий. Сплатіть замовлення в USDT."],
-  invoice_paid: ["seller_telegram_id", "Нове оплачене замовлення"],
-  free_order_submitted: ["seller_telegram_id", "Нове безкоштовне замовлення"],
-  seller_accepted: ["buyer_id", "Продавець прийняв замовлення"],
-  seller_rejected: ["buyer_id", "Продавець відхилив замовлення"],
-  refund_check_created: ["buyer_id", "Повернення готове. Відкрийте замовлення, щоб отримати USDT."],
-  seller_published: ["buyer_id", "Рекламу опубліковано. Перевірте її та підтвердьте виконання в замовленні."],
-  payout_check_created: ["seller_telegram_id", "Покупець підтвердив виконання. Виплата готова."],
-  free_order_confirmed: ["seller_telegram_id", "Покупець підтвердив виконання безкоштовного замовлення."],
+  invoice_created: ["buyer_id", "Счёт готов. Оплатите заказ в USDT."],
+  invoice_paid: ["seller_telegram_id", "Новый оплаченный заказ"],
+  free_order_submitted: ["seller_telegram_id", "Новый бесплатный заказ"],
+  seller_accepted: ["buyer_id", "Продавец принял заказ"],
+  seller_rejected: ["buyer_id", "Продавец отклонил заказ"],
+  refund_check_created: ["buyer_id", "Возврат готов. Откройте заказ, чтобы получить USDT."],
+  seller_published: ["buyer_id", "Реклама опубликована. Проверьте публикацию и подтвердите выполнение в заказе."],
+  payout_check_created: ["seller_telegram_id", "Покупатель подтвердил выполнение. Выплата готова."],
+  free_order_confirmed: ["seller_telegram_id", "Покупатель подтвердил выполнение бесплатного заказа."],
 };
+
+const openOrderLabel = "Открыть заказ";
+const payLabel = "Оплатить в CryptoBot";
 
 export function orderNotifications({ db, token, botUsername, appName, fetcher = fetch }) {
   db.exec(`
@@ -34,11 +37,11 @@ export function orderNotifications({ db, token, botUsername, appName, fetcher = 
     const message = messages[kind];
     if (!message) return;
     const [recipient, title] = message;
-    const keyboard = [[{ text: "Відкрити замовлення", url: appUrl + order.id }]];
+    const keyboard = [[{ text: openOrderLabel, url: appUrl + order.id }]];
     if (kind === "invoice_created") {
       const invoiceUrl = fields.mini_invoice_url ?? fields.invoice_url;
       if (!invoiceUrl) return;
-      if (!order.wallet_amount) keyboard.push([{ text: "Сплатити в USDT", url: invoiceUrl }]);
+      if (!order.wallet_amount) keyboard.push([{ text: payLabel, url: invoiceUrl }]);
     }
     const body = [title, order.channel_name + " · " + order.tariff_name, order.amount + " " + order.currency].join("\n");
     add.run(order.id, kind, fields[recipient] ?? order[recipient], body, JSON.stringify(keyboard));
@@ -62,11 +65,20 @@ export function orderNotifications({ db, token, botUsername, appName, fetcher = 
       }
       try {
         const keyboard = JSON.parse(row.keyboard);
+        const message = messages[row.kind];
+        let body = row.body;
+        if (message) {
+          // Localize notifications that were queued before the translation.
+          const [, ...details] = body.split("\n");
+          body = [message[1], ...details].join("\n");
+          keyboard[0][0].text = openOrderLabel;
+          if (row.kind === "invoice_created" && keyboard[1]?.[0]) keyboard[1][0].text = payLabel;
+        }
         if (row.kind === "payout_check_created" || row.kind === "refund_check_created") keyboard.splice(1);
         const response = await fetcher(endpoint, {
           method: "POST", redirect: "error", signal: AbortSignal.timeout(10000),
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: row.chat_id, text: row.body,
+          body: JSON.stringify({ chat_id: row.chat_id, text: body,
             reply_markup: { inline_keyboard: keyboard },
             link_preview_options: { is_disabled: true } }),
         });

@@ -21,30 +21,42 @@ export function openTelegram(event) {
   }
 }
 
-export function SiteHeader({ isHome = false }) {
+const siteLabels = {
+  en: {
+    skip: 'Skip to content', navigation: 'Main navigation', work: 'Work', about: 'About me',
+    designs: 'Designs', posts: 'Posts', telegram: 'Wildsen News on Telegram', top: 'Back to top',
+  },
+  ru: {
+    skip: 'Перейти к содержимому', navigation: 'Основная навигация', work: 'Работы', about: 'Обо мне',
+    designs: 'Дизайн', posts: 'Публикации', telegram: 'Wildsen News в Telegram', top: 'Наверх',
+  },
+};
+
+export function SiteHeader({ isHome = false, language = 'en' }) {
+  const labels = siteLabels[language];
   return (
     <header className="shell site-header" id="top" tabIndex={-1}>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">{labels.skip}</a>
       <Link className="site-brand" to="/">WILDSEN</Link>
-      <nav className="top-nav" aria-label="Main navigation">
-        {isHome ? <a href="#work">Work</a> : <Link to="/#work">Work</Link>}
-        {isHome ? <a href="#about">About me</a> : <Link to="/#about">About me</Link>}
-        <Link to="/work/designs">Designs</Link>
-        <Link to="/work/posts">Posts</Link>
+      <nav className="top-nav" aria-label={labels.navigation}>
+        {isHome ? <a href="#work">{labels.work}</a> : <Link to="/#work">{labels.work}</Link>}
+        {isHome ? <a href="#about">{labels.about}</a> : <Link to="/#about">{labels.about}</Link>}
+        <Link to="/work/designs">{labels.designs}</Link>
+        <Link to="/work/posts">{labels.posts}</Link>
       </nav>
       <a className="button site-cta" href={channels[0].url} target="_blank" rel="noreferrer"
-        onClick={openTelegram} aria-label="Wildsen News on Telegram">
+        onClick={openTelegram} aria-label={labels.telegram}>
         Telegram <span aria-hidden="true">↗</span>
       </a>
     </header>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ language = 'en' }) {
   return (
     <footer className="site-footer">
       <div className="shell footer-inner">
-        <a className="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <a className="back-to-top" href="#top">{siteLabels[language].top} <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
   );

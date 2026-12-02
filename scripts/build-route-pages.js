@@ -6,8 +6,9 @@ const template = await readFile(new URL('index.html', dist), 'utf8');
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapeHtml = (value) => value.replace(/[&<>"]/g, (character) => entities[character]);
 
-function render(path, { title, description }) {
+function render(path, { title, description, language = 'en' }) {
   return template
+    .replace(/(<html lang=")[^"]*/, (_, tag) => tag + language)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
     .replace(/(name="description" content=")[^"]*/, (_, tag) => tag + escapeHtml(description))
     .replace(/(rel="canonical" href=")[^"]*/, (_, tag) => tag + escapeHtml(getCanonicalUrl(path)))
