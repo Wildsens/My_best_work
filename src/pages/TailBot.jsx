@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ProjectLayout, openTelegram } from '../SiteChrome';
+import dashboardScreenshot from '../IMAGES/tail-bot-dashboard.png';
 
 const endpoint = import.meta.env.VITE_TAIL_BOT_API_URL;
 const botUrl = 'https://t.me/wildsen_henchman_bot';
@@ -126,6 +127,16 @@ export default function TailBot() {
             <p>Tail Bot helps moderate Telegram groups and adds a tail-ranking game.
               Members can grow their tails and check their ranking. Admins can review reports.</p>
             <a className="primary-link" href={botUrl} target="_blank" rel="noreferrer" onClick={openTelegram}>Open in Telegram</a>
+          </section>
+        )}
+        {!initData && (
+          <section className="tail-demo" aria-labelledby="tail-demo-title">
+            <h2 id="tail-demo-title">Tail Bot in action</h2>
+            <a href={dashboardScreenshot} target="_blank" rel="noreferrer"
+              aria-label="Open full-size Tail Bot dashboard screenshot">
+              <img src={dashboardScreenshot} width={1919} height={988} loading="lazy"
+                alt="Tail Bot dashboard showing connected chats, tail length, and archived moderation reports" />
+            </a>
           </section>
         )}
         {initData && !endpoint && <p>The Mini App is not connected to the bot server yet.</p>}

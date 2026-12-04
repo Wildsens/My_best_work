@@ -287,6 +287,7 @@ img { display: block; max-width: 100%; }
 .tail-panel section > :is(h2, h3, p, ul) { margin-block: 0; }
 .tail-panel section > h2 { margin-bottom: .75rem; }
 .tail-panel .issue-card > h2 { margin-bottom: 0; }
+.tail-demo img { height: auto; border: 1px solid var(--line); border-radius: 4px; }
 .tail-panel form .primary-link { margin-top: .8rem; }
 .tail-panel form .primary-link:disabled { opacity: .6; }
 .tail-report-reason { white-space: pre-wrap; }
