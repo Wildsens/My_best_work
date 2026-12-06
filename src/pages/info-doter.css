@@ -33,21 +33,21 @@
 }
 .info-doter-theme {
   color-scheme: dark;
-  --ink: #fff5f4;
-  --paper: #b12232;
-  --muted: #ffe0e2;
-  --line: #cb5d69;
-  --pink: #ffd2d1;
-  --wine: #fff0ef;
-  --info-doter-surface: #8a1827;
-  --info-doter-control: #77131f;
+  --ink: #f8eeeb;
+  --paper: #873e3c;
+  --muted: #e9d0ca;
+  --line: #a86c66;
+  --pink: #d7b4ad;
+  --wine: #f2d9d2;
+  --info-doter-surface: #703633;
+  --info-doter-control: #5c2c2a;
   background: var(--paper);
   color: var(--ink);
 }
 
 .hero-band:has(+ .info-doter-theme),
 .info-doter-theme + .site-footer {
-  background: #811322;
+  background: #69312e;
 }
 
 .info-doter-theme .issues-title {
@@ -68,11 +68,25 @@
 }
 
 .info-doter-theme :is(.card-action, .issue-original-btn, .issues-load-more) {
-  color: #290910;
+  color: #321d1b;
+}
+
+.info-doter-theme :is(.card-action, .issue-original-btn, .issues-load-more):hover {
+  background: #e1c3bc;
+}
+
+.info-doter-theme .issue-status.open {
+  background: #414e43;
+  color: #d3dfd4;
+}
+
+.info-doter-theme .issue-status.closed {
+  background: #824a4b;
+  color: #f1d9d5;
 }
 
 .info-doter-theme .issue-info-btn:hover {
-  background: #a32b39;
+  background: #824744;
 }
 
 .dota-updates {
