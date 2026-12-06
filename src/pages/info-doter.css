@@ -31,3 +31,69 @@
 .issues-message a {
   color: var(--wine);
 }
+.info-doter-theme {
+  color-scheme: dark;
+  --ink: #fff1f1;
+  --paper: #350b13;
+  --muted: #efbcc1;
+  --line: #82414b;
+  --pink: #ff8992;
+  --wine: #ffd1d6;
+  --info-doter-surface: #49131e;
+  --info-doter-control: #2d0910;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.info-doter-theme .issues-title {
+  max-width: 16ch;
+  color: #ffd1d6;
+}
+
+.info-doter-theme :is(.issue-card, .dota-updates) {
+  background: var(--info-doter-surface);
+}
+
+.info-doter-theme :is(.search-label input, .issue-info-btn, .issue-labels span, .issue-image-preview) {
+  background: var(--info-doter-control);
+  border-color: var(--line);
+}
+
+.info-doter-theme .search-label input::placeholder {
+  color: var(--muted);
+}
+
+.info-doter-theme :is(.card-action, .issue-original-btn, .issues-load-more) {
+  color: #290910;
+}
+
+.info-doter-theme .issue-info-btn:hover {
+  background: #641c2b;
+}
+
+.dota-updates {
+  margin-bottom: clamp(1.25rem, 3vw, 2.75rem);
+  padding: clamp(1rem, 2.1vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.dota-updates h2 { margin: 0 0 .5rem; }
+.dota-updates p { margin: .2rem 0; color: var(--muted); }
+.dota-update-list { margin: 0; padding: 0; list-style: none; }
+
+.dota-update-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding-block: .6rem;
+  border-top: 1px solid var(--line);
+}
+
+.dota-update-row p { font-size: .875rem; }
+.dota-update-unread { margin-inline-start: .6rem; color: var(--wine); font-size: .875rem; }
+.dota-update-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.dota-update-actions:empty { display: none; }
+.dota-update-actions button:disabled { opacity: .7; }

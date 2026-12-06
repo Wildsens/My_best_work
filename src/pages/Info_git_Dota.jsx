@@ -4,10 +4,18 @@ import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { ProjectLayout } from "../SiteChrome";
 import { fetchIssuePage, getIssueRequest } from "./dotaIssues";
+import DotaUpdateHistory from "./DotaUpdateHistory";
 import "./info-doter.css";
 
 const telegram = globalThis.window?.Telegram?.WebApp;
 const isTelegram = Boolean(telegram?.initData || (telegram?.platform && telegram.platform !== "unknown"));
+
+function openGitHubLink(event, url) {
+    if (isTelegram && telegram.openLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        telegram.openLink(url);
+    }
+}
 
 function getImages(body = "") {
     const markdown = [
@@ -30,13 +38,6 @@ function IssueCard({ issue }) {
         .replace(/<img\b[^>]*>|!\[[^\]]*\]\([^)]+\)/gi, "")
         .replace(/^#{1,6}\s+.*$/gm, "")
         .replace(/\s+/g, " ").trim();
-    function openOriginal(event) {
-        if (isTelegram && telegram.openLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-            event.preventDefault();
-            telegram.openLink(issue.html_url);
-        }
-    }
-
     return (
         <article className={expanded ? "issue-card issue-card--expanded" : "issue-card"}>
 
@@ -99,7 +100,7 @@ function IssueCard({ issue }) {
 
                 <a href={issue.html_url} target="_blank" rel="noopener noreferrer"
                     className="issue-original-btn"
-                    onClick={openOriginal}
+                    onClick={event => openGitHubLink(event, issue.html_url)}
                 >
                     View on GitHub
                 </a>
@@ -246,6 +247,8 @@ export default function Issues() {
         if (isTelegram) {
             telegram.ready();
             telegram.expand();
+            if (telegram.isVersionAtLeast?.("6.1")) telegram.setBackgroundColor("#350b13");
+            if (telegram.isVersionAtLeast?.("6.9")) telegram.setHeaderColor("#350b13");
         }
     }, []);
 
@@ -260,7 +263,7 @@ export default function Issues() {
     }
 
     return (
-        <ProjectLayout embedded={isTelegram}>
+        <ProjectLayout embedded={isTelegram} className="info-doter-theme">
             <main className="shell issues-page" id="main-content">
                 <header className="tracker-head">
                     {!isTelegram && (
@@ -274,7 +277,7 @@ export default function Issues() {
                         </Link>
                     )}
                     <p className="eyebrow">Info Doter</p>
-                    <h1 className="issues-title">Dota 2 bug tracker</h1>
+                    <h1 className="issues-title">Dota 2 updates and bug reports</h1>
                     <form className="issue-search" role="search" aria-label="Bug reports" onSubmit={submitSearch}>
                         <label className="search-label" htmlFor="issue-search">Search all reports</label>
                         <div className="issue-search-controls">
@@ -290,6 +293,7 @@ export default function Issues() {
                         </div>
                     </form>
                 </header>
+                <DotaUpdateHistory openLink={openGitHubLink} />
                 <IssueFeed hidden={Boolean(query)} />
                 {query && <IssueFeed query={query} key={query} />}
             </main>

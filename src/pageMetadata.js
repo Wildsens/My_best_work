@@ -24,8 +24,8 @@ export const pageMetadata = {
     description: 'The emoji section of Wildsen’s portfolio.',
   },
   '/info': {
-    title: 'Info Doter — Dota 2 Bug Tracker | WILDSEN',
-    description: 'Search Dota 2 bug reports and read details from Valve’s public tracker.',
+    title: 'Info Doter — Dota 2 Updates and Bug Reports | WILDSEN',
+    description: 'Browse Dota 2 update history and commit diffs, and search Valve’s public bug tracker.',
   },
   '/tail-bot': {
     title: 'Tail Bot — Telegram Bot | WILDSEN',

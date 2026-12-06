@@ -6,8 +6,8 @@ import djabImg from './IMAGES/DJAB_channel_image.jpg';
 import fixImg from './IMAGES/FID3_channel_image.jpg';
 
 export const tools = [
-  { name: 'Info Doter', img: infoImg, to: '/info', label: 'Bug reports',
-    description: 'Browse and search Dota 2 bug reports from Valve’s tracker.' },
+  { name: 'Info Doter', img: infoImg, to: '/info', label: 'Updates and reports',
+    description: 'Browse Dota 2 update history, open commit diffs, and search bug reports from Valve’s tracker.' },
   { name: 'Tail Bot', img: tailImg, to: '/tail-bot', label: 'Project details',
     description: 'A Telegram bot for group rules, reports and a tail-ranking game.' },
   { name: 'WILDSEN Ads', wordmark: 'W', to: '/wildsen-ads', label: 'Project details',

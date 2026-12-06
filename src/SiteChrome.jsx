@@ -62,11 +62,11 @@ export function SiteFooter({ language = 'en' }) {
   );
 }
 
-export function ProjectLayout({ children, embedded = false }) {
+export function ProjectLayout({ children, embedded = false, className }) {
   return (
     <>
       {!embedded && <div className="hero-band"><SiteHeader /></div>}
-      <div className="project-band">{children}</div>
+      <div className={className ? `project-band ${className}` : 'project-band'}>{children}</div>
       {!embedded && <SiteFooter />}
     </>
   );
