@@ -33,21 +33,25 @@
 }
 .info-doter-theme {
   color-scheme: dark;
-  --ink: #fff1f1;
-  --paper: #350b13;
-  --muted: #efbcc1;
-  --line: #82414b;
-  --pink: #ff8992;
-  --wine: #ffd1d6;
-  --info-doter-surface: #49131e;
-  --info-doter-control: #2d0910;
+  --ink: #fff5f4;
+  --paper: #b12232;
+  --muted: #ffe0e2;
+  --line: #cb5d69;
+  --pink: #ffd2d1;
+  --wine: #fff0ef;
+  --info-doter-surface: #8a1827;
+  --info-doter-control: #77131f;
   background: var(--paper);
   color: var(--ink);
 }
 
+.hero-band:has(+ .info-doter-theme),
+.info-doter-theme + .site-footer {
+  background: #811322;
+}
+
 .info-doter-theme .issues-title {
   max-width: 16ch;
-  color: #ffd1d6;
 }
 
 .info-doter-theme :is(.issue-card, .dota-updates) {
@@ -68,7 +72,7 @@
 }
 
 .info-doter-theme .issue-info-btn:hover {
-  background: #641c2b;
+  background: #a32b39;
 }
 
 .dota-updates {
