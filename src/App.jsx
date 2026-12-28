@@ -30,7 +30,7 @@ export default function App() {
     }
   }, [pathname, hash]);
 
-  if (/^\/work\/posts(?:\/index)?(?:\.html)?\/?$/.test(pathname) || (pathname === '/' && hash === '#channels')) {
+  if (/^\/work\/(?:posts|emoji)(?:\/index)?(?:\.html)?\/?$/.test(pathname) || (pathname === '/' && hash === '#channels')) {
     return <Navigate replace to="/#work" />;
   }
 

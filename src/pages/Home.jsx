@@ -16,7 +16,6 @@ const hints = {
   programs: 'Info Doter, Tail Bot, WILDSEN Ads & Convertor',
   designs: 'Logos, avatars & promotional graphics',
   dnd: 'Dungeons & Dragons sessions',
-  emoji: 'No projects yet',
 };
 
 export default function Home() {

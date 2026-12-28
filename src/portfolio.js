@@ -20,5 +20,4 @@ export const directions = [
     description: 'Dota 2 bug reports, Telegram tools and software projects.' },
   { slug: 'designs', title: 'Designs', description: 'Selected promotional graphics and templates.' },
   { slug: 'dnd', title: 'D&D', description: 'I run Dungeons & Dragons sessions as a Dungeon Master.' },
-  { slug: 'emoji', title: 'Emoji', description: 'There are no emoji projects in this portfolio yet.' },
 ];
