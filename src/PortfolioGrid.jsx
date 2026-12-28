@@ -6,7 +6,7 @@ function CardAction({ item }) {
 
   if (item.to) {
     return (
-      <Link to={item.to} className="card-action">
+      <Link to={item.to} className="card-action" aria-label={item.label + ' — ' + item.name}>
         {item.label}
       </Link>
     );

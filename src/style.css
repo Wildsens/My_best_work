@@ -5,6 +5,15 @@
   font-display: swap;
 }
 
+/* Serve Latin text quickly while retaining the full font for all other scripts. */
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/Inter/InterLatin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2190-2199;
+}
+
 :root {
   color-scheme: light;
   font-family: Inter, Arial, sans-serif;
@@ -39,17 +48,13 @@ img { display: block; max-width: 100%; }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 .site-header {
   display: grid;
-  grid-template-columns: 1fr auto minmax(11rem, .65fr);
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1rem;
   min-height: clamp(4.25rem, 7.08vw, 8.5rem);
   border-bottom: 1px solid var(--dark-line);
 }
 .site-brand { font-size: clamp(1.125rem, 1.6vw, 1.875rem); font-weight: 650; letter-spacing: -.035em; text-decoration: none; }
-.top-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.5rem, 1.25vw, 1.5rem); }
-.top-nav a { font-size: clamp(.75rem, .95vw, 1rem); text-transform: uppercase; text-decoration: none; }
-.top-nav a + a::before { content: '/' / ''; display: inline-block; margin-right: clamp(.5rem, 1.25vw, 1.5rem); color: var(--soft); }
-.top-nav a:hover, .back-to-top:hover { color: var(--pink); }
 
 .button {
   display: inline-flex;
@@ -334,8 +339,6 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 48rem) {
   .site-header { grid-template-columns: 1fr auto; gap: .35rem 1rem; padding-block: .55rem; }
-  .top-nav { grid-column: 1 / -1; grid-row: 2; gap: .65rem; }
-  .top-nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .site-cta { grid-row: 1; grid-column: 2; }
   .hero { grid-template-columns: 1fr; gap: 1.6rem; }
   #logo { font-size: clamp(3rem, 13.6vw, 7rem); }

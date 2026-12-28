@@ -11,10 +11,6 @@ export const pageMetadata = {
     title: 'Designs | WILDSEN',
     description: 'Visual identity and artwork from Wildsen’s projects.',
   },
-  '/work/posts': {
-    title: 'Posts | WILDSEN',
-    description: 'Discover Wildsen’s Telegram channels for Dota 2 news, discussions, and memes.',
-  },
   '/work/dnd': {
     title: 'D&D | WILDSEN',
     description: 'Dungeons & Dragons sessions run by Wildsen as Dungeon Master.',

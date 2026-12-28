@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { channels } from './portfolio';
+import avatar from './assets/wildsen.webp';
+import { telegramUrl } from './portfolio';
 
 export function DirectionTitle({ slug, title }) {
   if (slug !== 'dnd') return title;
@@ -23,28 +24,20 @@ export function openTelegram(event) {
 
 const siteLabels = {
   en: {
-    skip: 'Skip to content', navigation: 'Main navigation', work: 'Work', about: 'About me',
-    designs: 'Designs', posts: 'Posts', telegram: 'Wildsen News on Telegram', top: 'Back to top',
+    skip: 'Skip to content', telegram: 'Wildsen News on Telegram', top: 'Back to top',
   },
   ru: {
-    skip: 'Перейти к содержимому', navigation: 'Основная навигация', work: 'Работы', about: 'Обо мне',
-    designs: 'Дизайн', posts: 'Публикации', telegram: 'Wildsen News в Telegram', top: 'Наверх',
+    skip: 'Перейти к содержимому', telegram: 'Wildsen News в Telegram', top: 'Наверх',
   },
 };
 
-export function SiteHeader({ isHome = false, language = 'en' }) {
+export function SiteHeader({ language = 'en' }) {
   const labels = siteLabels[language];
   return (
     <header className="shell site-header" id="top" tabIndex={-1}>
       <a className="skip-link" href="#main-content">{labels.skip}</a>
-      <Link className="site-brand" to="/">WILDSEN</Link>
-      <nav className="top-nav" aria-label={labels.navigation}>
-        {isHome ? <a href="#work">{labels.work}</a> : <Link to="/#work">{labels.work}</Link>}
-        {isHome ? <a href="#about">{labels.about}</a> : <Link to="/#about">{labels.about}</Link>}
-        <Link to="/work/designs">{labels.designs}</Link>
-        <Link to="/work/posts">{labels.posts}</Link>
-      </nav>
-      <a className="button site-cta" href={channels[0].url} target="_blank" rel="noreferrer"
+      <Link className="site-brand" to="/"><img src={avatar} alt="" width="38" height="38" />WILDSEN</Link>
+      <a className="button site-cta" href={telegramUrl} target="_blank" rel="noreferrer"
         onClick={openTelegram} aria-label={labels.telegram}>
         Telegram <span aria-hidden="true">↗</span>
       </a>

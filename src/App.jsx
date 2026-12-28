@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
-import Issues from './pages/Info_git_Dota';
 import TailBot from './pages/TailBot';
 import WildsenAds from './pages/WildsenAds';
 import Work from './pages/Work';
 import { findPagePath, getCanonicalUrl, getPageMetadata } from './pageMetadata';
+
+const Issues = lazy(() => import('./pages/Info_git_Dota'));
 
 export default function App() {
   const { pathname, search, hash } = useLocation();
@@ -29,6 +30,10 @@ export default function App() {
     }
   }, [pathname, hash]);
 
+  if (/^\/work\/posts(?:\/index)?(?:\.html)?\/?$/.test(pathname) || (pathname === '/' && hash === '#channels')) {
+    return <Navigate replace to="/#work" />;
+  }
+
   const aliasPath = pathname.endsWith('.html') && findPagePath(pathname);
   if (aliasPath) {
     return <Navigate replace to={{ pathname: aliasPath === '/' ? '/' : `${aliasPath}/`, search, hash }} />;
@@ -37,7 +42,11 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/info" element={<Issues />} />
+      <Route path="/info" element={
+        <Suspense fallback={<main className="shell hero-band" role="status">Loading Info Doter…</main>}>
+          <Issues />
+        </Suspense>
+      } />
       <Route path="/tail-bot" element={<TailBot />} />
       <Route path="/wildsen-ads" element={<WildsenAds />} />
       <Route path="/work/:direction" element={<Work />} />
