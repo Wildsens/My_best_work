@@ -13,7 +13,7 @@
 }
 .site-header { grid-template-columns: 1fr auto; min-height: clamp(4.6rem,6.25vw,6rem); position: relative; z-index: 1; }
 .site-brand { display:inline-flex; align-items:center; gap: .72rem; width: fit-content; font-weight:900; font-style:italic; }
-.site-brand img { border-radius: 50%; box-shadow: 0 0 0 1px #edc8ff85; }
+.site-brand img { display: block; color-scheme: dark; }
 .site-cta,.hero-copy .button { border-radius: .45rem; font-weight:700; font-size:.925rem; text-transform:none; }
 .site-cta { background: transparent; border-color: #606887; color: var(--paper); }
 .site-cta:hover { border-color: var(--ice); color:var(--ice); background:#19213b; }

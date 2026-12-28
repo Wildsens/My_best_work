@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import avatar from './assets/wildsen.webp';
+import mark from './assets/wildsen-mark.svg';
 import { telegramUrl } from './portfolio';
 
 export function DirectionTitle({ slug, title }) {
@@ -36,7 +36,7 @@ export function SiteHeader({ language = 'en' }) {
   return (
     <header className="shell site-header" id="top" tabIndex={-1}>
       <a className="skip-link" href="#main-content">{labels.skip}</a>
-      <Link className="site-brand" to="/"><img src={avatar} alt="" width="38" height="38" />WILDSEN</Link>
+      <Link className="site-brand" to="/"><img src={mark} alt="" width="38" height="38" />WILDSEN</Link>
       <a className="button site-cta" href={telegramUrl} target="_blank" rel="noreferrer"
         onClick={openTelegram} aria-label={labels.telegram}>
         Telegram <span aria-hidden="true">↗</span>
