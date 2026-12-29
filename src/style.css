@@ -46,104 +46,9 @@ img { display: block; max-width: 100%; }
 
 .skip-link { position: absolute; top: .5rem; left: .5rem; padding: .75rem; background: var(--pink); color: var(--ink); z-index: 2; }
 .skip-link:not(:focus) { clip-path: inset(50%); }
-.site-header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 1rem;
-  min-height: clamp(4.25rem, 7.08vw, 8.5rem);
-  border-bottom: 1px solid var(--dark-line);
-}
-.site-brand { font-size: clamp(1.125rem, 1.6vw, 1.875rem); font-weight: 650; letter-spacing: -.035em; text-decoration: none; }
+.primary-link { color: var(--ink); background: var(--pink); }
+.primary-link:hover { background: #f7b5bd; }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(1rem, 1.8vw, 2rem);
-  min-height: 44px;
-  padding: .7rem clamp(.875rem, 1.45vw, 1.75rem);
-  border: 1px solid transparent;
-  border-radius: 3px;
-  font-size: clamp(.75rem, .95vw, 1rem);
-  font-weight: 650;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-.button span { font-size: 1.25em; }
-.button-pink, .primary-link { color: var(--ink); background: var(--pink); }
-.button-pink:hover, .primary-link:hover { background: #f7b5bd; }
-.site-cta { justify-self: end; color: var(--ink); background: var(--paper); }
-.site-cta:hover { background: var(--pink); }
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 41.15%;
-  column-gap: clamp(2rem, 6vw, 7.2rem);
-  row-gap: clamp(1.25rem, 2.05vw, 2.5rem);
-  align-items: start;
-  padding-block: clamp(2rem, 4.25vw, 5.1rem) clamp(2rem, 3.35vw, 4rem);
-}
-.hero-copy { padding-top: clamp(.3rem, 1.5vw, 1.8rem); }
-.hero-copy .eyebrow { color: var(--soft); }
-#logo {
-  margin: clamp(1.5rem, 2.8vw, 3.4rem) 0 0 -.045em;
-  font-size: clamp(4.5rem, 8.125vw, 9.75rem);
-  font-weight: 900;
-  line-height: 1.03;
-  letter-spacing: -.06em;
-}
-.hero-intro {
-  margin: clamp(1.25rem, 2.6vw, 3.15rem) 0 clamp(2rem, 5.4vw, 6.45rem);
-  color: var(--soft);
-  font-size: clamp(1.55rem, 2.65vw, 3.2rem);
-  line-height: 1.16;
-  letter-spacing: -.025em;
-}
-.hero-copy .button { min-height: clamp(44px, 3.95vw, 4.75rem); }
-.hero-art {
-  align-self: center;
-  width: 100%;
-  height: auto;
-  border-radius: clamp(4px, .4vw, 8px);
-  background: #241d20;
-}
-.hero-index { grid-column: 1 / -1; color: var(--soft); font-size: clamp(.75rem, .86vw, .95rem); }
-
-.overview { color: var(--ink); background: var(--paper); }
-.overview-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 31.5fr) minmax(0, 68.5fr);
-  gap: clamp(1.5rem, 3.1vw, 3.75rem);
-  padding-block: clamp(3rem, 5.6vw, 6.75rem) clamp(2rem, 2.15vw, 2.6rem);
-}
-.about-copy h2 {
-  margin: clamp(.85rem, 2vw, 2.4rem) 0 clamp(.6rem, 2vw, 2.4rem);
-  font-size: clamp(2rem, 3.53vw, 4.25rem);
-  line-height: 1;
-  font-weight: 560;
-  letter-spacing: -.055em;
-  text-transform: uppercase;
-}
-.about-copy p:not(.eyebrow) { max-width: 34ch; font-size: clamp(1rem, 1.3vw, 1.375rem); line-height: 1.5; margin: 0; color: var(--muted); }
-.about-copy p:not(.eyebrow) + p { margin-top: .8rem; }
-.direction-heading { display: flex; justify-content: space-between; align-items: center; padding-right: clamp(.75rem, 1.8vw, 2rem); margin-bottom: clamp(1rem, 3.65vw, 4.4rem); }
-.direction-heading > span { font-size: clamp(1rem, 1.45vw, 1.75rem); }
-.direction-list { list-style: none; margin: 0; padding: 0; }
-.direction-list li { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
-.direction-list a {
-  display: grid;
-  grid-template-columns: clamp(1.8rem, 5.1vw, 6.1rem) 1fr auto;
-  align-items: start;
-  min-height: clamp(5rem, 11.05vw, 13.25rem);
-  padding: clamp(1.15rem, 3.08vw, 3.7rem) clamp(.75rem, 1.45vw, 1.75rem) 1rem 0;
-  text-decoration: none;
-  transition: background-color .18s ease;
-}
-.direction-list a:hover { background: #f7efed; }
-.direction-number { font-size: clamp(.75rem, .96vw, 1.1rem); margin-top: .3em; color: var(--muted); }
-.direction-name { font-size: clamp(1.6rem, 2.42vw, 2.9rem); font-weight: 520; line-height: 1.08; letter-spacing: -.03em; text-transform: uppercase; }
-.direction-name em { margin-left: .35em; font-style: normal; color: var(--wine); }
 .dnd-monogram {
   display: inline-block;
   width: 1.83em;
@@ -152,7 +57,6 @@ img { display: block; max-width: 100%; }
   background-color: currentColor;
   mask: url('./assets/dnd-monogram.png') center / contain no-repeat;
 }
-.direction-arrow { font-size: clamp(1.1rem, 1.65vw, 2rem); color: var(--wine); }
 
 .site-footer { margin-top: auto; }
 .footer-inner { display: flex; justify-content: flex-end; align-items: center; min-height: clamp(5rem, 6.4vw, 7.5rem); padding-block: 1rem; }
@@ -282,7 +186,7 @@ img { display: block; max-width: 100%; }
 .issue-description .attachment { width: 100%; height: auto; margin-top: 1rem; }
 .issue-image-preview { position: relative; overflow: hidden; width: 100%; border: 0; padding: 0; background: #eee7e5; border-radius: 3px; }
 .issue-image-preview img { width: 100%; max-height: 13rem; aspect-ratio: 16 / 9; object-fit: cover; }
-.issue-image-count { position: absolute; bottom: .5rem; right: .5rem; padding: .3rem .5rem; background: var(--night); color: var(--paper); border-radius: 3px; }
+.issue-image-count { position: absolute; bottom: .5rem; right: .5rem; padding: .3rem .5rem; background: #141011; color: var(--paper); border-radius: 3px; }
 .issue-info-btn { background: #fff; color: var(--ink); }
 .issue-original-btn, .issues-load-more { background: var(--pink); color: var(--ink); }
 .issue-actions :is(a, button):hover, .issues-load-more:hover { background: #f7b5bd; }
@@ -338,14 +242,6 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 48rem) {
-  .site-header { grid-template-columns: 1fr auto; gap: .35rem 1rem; padding-block: .55rem; }
-  .site-cta { grid-row: 1; grid-column: 2; }
-  .hero { grid-template-columns: 1fr; gap: 1.6rem; }
-  #logo { font-size: clamp(3rem, 13.6vw, 7rem); }
-  .hero-intro { margin-bottom: 1.45rem; }
-  .hero-art { width: min(100%, 32rem); }
-  .overview-grid { grid-template-columns: 1fr; gap: 2.2rem; }
-  .direction-list a { min-height: 4.5rem; }
   .project-grid, .design-gallery { grid-template-columns: 1fr; max-width: 32rem; }
   .issues-grid { --issue-columns: 1; }
 }

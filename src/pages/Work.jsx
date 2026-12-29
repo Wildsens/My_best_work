@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { Link, NavLink, Navigate, useParams } from 'react-router-dom';
+import { useLayoutEffect, useRef } from 'react';
+import { Link, NavLink, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import PortfolioGrid from '../PortfolioGrid';
 import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
 import { directions, tools } from '../portfolio';
@@ -11,9 +11,11 @@ import infoPreview from '../assets/info-doter-logo-medium.webp';
 import botPreview from '../assets/tail-avatar-medium.webp';
 import adPreview from '../assets/wildsen-ad-creative-medium.webp';
 import minecraftPreview from '../assets/minecraft-server-template-medium.webp';
+import valley from '../assets/valley.webp';
 
 const selectedDesigns = [
   {
+    slug: 'info-doter',
     title: 'Info Doter logo',
     image: infoDoterLogo,
     thumb: infoPreview,
@@ -21,6 +23,7 @@ const selectedDesigns = [
     description: 'Profile artwork for the Info Doter bug tracker.',
   },
   {
+    slug: 'henchman',
     title: 'Henchman avatar',
     image: henchmanAvatar,
     thumb: botPreview,
@@ -28,6 +31,7 @@ const selectedDesigns = [
     description: 'Profile artwork for Wildsen’s Henchman, also known as Tail Bot.',
   },
   {
+    slug: 'wildsen-news',
     title: 'Wildsen News ad creative',
     image: adCreative,
     thumb: adPreview,
@@ -35,6 +39,7 @@ const selectedDesigns = [
     description: 'Promotional post layout for the Wildsen News Telegram channel.',
   },
   {
+    slug: 'minecraft',
     title: 'Minecraft server template',
     image: minecraftTemplate,
     thumb: minecraftPreview,
@@ -45,13 +50,21 @@ const selectedDesigns = [
 
 function DesignGallery() {
   const dialog = useRef(null);
-  const [index, setIndex] = useState(null);
+  const [params, setParams] = useSearchParams();
+  const index = selectedDesigns.findIndex(item => item.slug === params.get('preview'));
   const current = selectedDesigns[index];
+  function setIndex(nextIndex) {
+    const updated = new URLSearchParams(params);
+    if (nextIndex === null) updated.delete('preview');
+    else updated.set('preview', selectedDesigns[nextIndex].slug);
+    setParams(updated, { replace: true });
+  }
   useLayoutEffect(() => {
-    if (current && !dialog.current.open) dialog.current.showModal();
+    if (current && !dialog.current.open) dialog.current.showModal?.();
+    if (!current && dialog.current.open) dialog.current.close();
   }, [current]);
   function step(by) {
-    setIndex(i => (i + by + selectedDesigns.length) % selectedDesigns.length);
+    setIndex((index + by + selectedDesigns.length) % selectedDesigns.length);
   }
   function preview(event, i) {
     if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || !dialog.current?.showModal) return;
@@ -97,7 +110,6 @@ export default function Work() {
   const { direction } = useParams();
   const category = directions.find(item => item.slug === direction);
   if (!category) return <Navigate to="/#work" replace />;
-  const hasGallery = ['programs', 'designs'].includes(direction);
 
   return (
     <>
@@ -105,7 +117,7 @@ export default function Work() {
       <main className="work-page" id="main-content">
         <div className="hero-band">
           <header className="shell page-intro">
-            <Link className="back-link" to="/#work">← All directions</Link>
+            <Link className="back-link" to="/#work">← All work</Link>
             <h1><DirectionTitle slug={category.slug} title={category.title} /></h1>
             <p>{category.description}</p>
             <nav className="direction-tabs" aria-label="Portfolio directions">
@@ -115,14 +127,16 @@ export default function Work() {
             </nav>
           </header>
         </div>
-        {hasGallery && (
-          <div className="work-body">
-            <div className="shell work-inner">
-              {direction === 'programs' && <PortfolioGrid items={tools} label="Projects" />}
-              {direction === 'designs' && <DesignGallery />}
-            </div>
+        <div className="work-body">
+          <div className="shell work-inner">
+            {direction === 'programs' && <PortfolioGrid items={tools} label="Projects" />}
+            {direction === 'designs' && <DesignGallery />}
+            {direction === 'dnd' && (
+              <img className="campaign-art" src={valley} width="1983" height="793"
+                alt="A traveler holding a lantern looks across a moonlit valley toward a castle." />
+            )}
           </div>
-        )}
+        </div>
       </main>
       <SiteFooter />
     </>

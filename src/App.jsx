@@ -26,7 +26,7 @@ export default function App() {
     if (anchor) {
       anchor.scrollIntoView();
     } else if (!hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [pathname, hash]);
 

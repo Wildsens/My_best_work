@@ -1,83 +1,129 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowUpRight, LayoutGrid, List, Moon, Sun } from 'lucide-react';
 import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
-import { directions } from '../portfolio';
-import skyline from '../assets/night-city.webp';
-import smallSkyline from '../assets/night-mobile.webp';
-import info from '../assets/info-doter-logo.webp';
-import tail from '../assets/tail-avatar.webp';
-import knight from '../assets/wildsen-ad-creative.webp';
-import minecraft from '../assets/minecraft-server-template.webp';
+import { directions, tools } from '../portfolio';
+import ribbon from '../assets/ribbon.webp';
+import mark from '../assets/wildsen-mark.svg';
+import knight from '../assets/wildsen-ad-creative-medium.webp';
 
-const previews = {
-  programs: [info, tail],
-  designs: [knight, minecraft],
-};
-const hints = {
-  programs: 'Info Doter, Tail Bot, WILDSEN Ads & Convertor',
-  designs: 'Logos, avatars & promotional graphics',
-  dnd: 'Dungeons & Dragons sessions',
-};
+const featured = [
+  { ...tools.find(tool => tool.to === '/info'), type: 'Dota 2 update tracker', cover: 'doter' },
+  { ...tools.find(tool => tool.to === '/tail-bot'), type: 'Telegram bot', cover: 'tail' },
+  { ...tools.find(tool => tool.to === '/wildsen-ads'), type: 'Telegram Mini App', cover: 'ads', img: mark },
+  { name: 'Wildsen News', type: 'Promotional graphics', to: '/work/designs?preview=wildsen-news', cover: 'news', img: knight },
+];
+
+function ThemeSwitch() {
+  const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
+  const Icon = light ? Moon : Sun;
+  function toggle() {
+    const theme = light ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    setLight(!light);
+    try {
+      localStorage.setItem('wildsen-theme', theme);
+    } catch { /* Storage may be blocked in an embedded browser. */ }
+  }
+  return (
+    <button className="edge-action theme-toggle" type="button" onClick={toggle}>
+      {light ? 'Dark' : 'Light'} mode
+      <span><Icon size={19} strokeWidth={1.6} aria-hidden="true" /></span>
+    </button>
+  );
+}
+
+function followPointer(event) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--dx', (event.clientX - left) / width - .5);
+  event.currentTarget.style.setProperty('--dy', (event.clientY - top) / height - .5);
+}
+
+function Intro() {
+  return (
+    <section className="intro" aria-label="Introduction" onPointerMove={followPointer}
+      onPointerLeave={event => {
+        event.currentTarget.style.removeProperty('--dx');
+        event.currentTarget.style.removeProperty('--dy');
+      }}>
+      <div className="signature">
+        <img className="ribbon" src={ribbon} width="1536" height="1024" fetchPriority="high" alt="" />
+        <h1>Wild<em>sen</em></h1>
+      </div>
+      <div className="shell intro-base">
+        <Link className="edge-action" to="/#work">
+          <span><ArrowDown size={19} strokeWidth={1.6} aria-hidden="true" /></span>
+          Explore work
+        </Link>
+        <p>I’m Makar, a developer and designer building Telegram apps, game tools and visual identities.</p>
+        <ThemeSwitch />
+      </div>
+    </section>
+  );
+}
+
+function SelectedWork() {
+  const [list, setList] = useState(false);
+  return (
+    <section className="shell selection" id="work" aria-labelledby="work-title">
+      <div className="selection-header">
+        <h2 id="work-title">Selected <em>work</em></h2>
+        <div className="view-options" role="group" aria-label="Project layout">
+          <button type="button" aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}>
+            <LayoutGrid size={19} aria-hidden="true" />
+          </button>
+          <button type="button" aria-label="List view" aria-pressed={list} onClick={() => setList(true)}>
+            <List size={21} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <ul className={list ? 'features is-list' : 'features'}>
+        {featured.map(({ name, img, type, to, cover }) => (
+          <li key={to}>
+            <Link to={to}>
+              <div className={'cover cover-' + cover}>
+                <img loading="lazy" src={img} width="680" height="680" alt="" />
+              </div>
+              <h3>{name}</h3>
+              <p>{type}</p>
+              <ArrowUpRight aria-hidden="true" strokeWidth={1.5} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <nav aria-label="All work" id="tools">
+        {directions.map(({ slug, title }, i) => (
+          <Link key={slug} to={'/work/' + slug}>
+            <small aria-hidden="true">0{i + 1}</small>
+            <span><DirectionTitle slug={slug} title={title} /></span>
+            <ArrowUpRight aria-hidden="true" strokeWidth={1.4} />
+          </Link>
+        ))}
+      </nav>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      <div className="hero-band" id="home">
-        <SiteHeader />
-        <main id="main-content">
-          <section className="shell hero hero-night" aria-labelledby="logo">
-            <div className="hero-copy">
-              <p className="eyebrow">Personal portfolio</p>
-              <h1 id="logo">WILDSEN</h1>
-              <p className="hero-intro">Programs. Designs.<br />Digital expression.</p>
-              <a className="button button-pink" href="#work">
-                Explore the work <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <img className="hero-art" src={skyline} width="1942" height="809"
-              srcSet={`${smallSkyline} 960w, ${skyline} 1942w`} sizes="(max-width: 36rem) 165vw, 100vw"
-              alt="Lucy overlooking a neon city under a full moon" fetchPriority="high" />
-            <p className="hero-index eyebrow" aria-hidden="true">
-              01–{String(directions.length).padStart(2, '0')} / Creative directions
-            </p>
-          </section>
-
-          <section className="overview" id="about" aria-labelledby="about-title">
-            <div className="shell overview-grid">
-              <div className="about-copy">
-                <p className="eyebrow" aria-hidden="true">01 / Overview</p>
-                <h2 id="about-title">About me</h2>
-                <p>I’m Makar. I’m 17 and I’ve been learning programming for over five years.</p>
-                <p>I build software, work on designs, run Telegram channels, and lead Dungeons &amp; Dragons sessions as a Dungeon Master.</p>
-                <a href="https://github.com/Wildsens" className="profile-link">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-              <div id="work">
-                <div className="direction-heading">
-                  <h2 className="eyebrow">Selected directions</h2>
-                  <span aria-hidden="true">{String(directions.length).padStart(2, '0')}</span>
-                </div>
-                <ol className="direction-list">
-                  {directions.map(({ slug, title, legacyAnchor }, index) => (
-                    <li key={slug} id={legacyAnchor}>
-                      <Link to={'/work/' + slug}>
-                        <span className="direction-number" aria-hidden="true">0{index + 1}</span>
-                        <span className="direction-name">
-                          <DirectionTitle slug={slug} title={title} />
-                          <small>{hints[slug]}</small>
-                        </span>
-                        <span className="preview-images" aria-hidden="true">
-                          {previews[slug]?.map(image => <img key={image} alt="" src={image} loading="lazy" width="52" height="52" />)}
-                        </span>
-                        <span className="direction-arrow" aria-hidden="true">↗</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </section>
-        </main>
-      </div>
+    <div id="home">
+      <SiteHeader />
+      <main id="main-content">
+        <Intro />
+        <SelectedWork />
+        <section className="shell bio" id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About <em>me</em></h2>
+          <div>
+            <p>I’m Makar, also known as Wildsen. I’m 17 and I’ve been learning to code for over five years.</p>
+            <p>I build tools for the communities I’m part of, from a Dota 2 bug tracker to bots for Telegram groups. I also design graphics, run Telegram channels and lead Dungeons &amp; Dragons sessions.</p>
+            <a href="https://github.com/Wildsens" target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }
