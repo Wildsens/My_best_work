@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, LayoutGrid, List, Moon, Sun } from 'lucide-react';
 import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
 import { directions, tools } from '../portfolio';
-import ribbon from '../assets/ribbon.webp';
+import { useSculpture } from '../Sculpture';
 import mark from '../assets/wildsen-mark.svg';
 import knight from '../assets/wildsen-ad-creative-medium.webp';
 
@@ -27,28 +27,18 @@ function ThemeSwitch() {
   }
   return (
     <button className="edge-action theme-toggle" type="button" onClick={toggle}>
-      {light ? 'Dark' : 'Light'} mode
+      <span className="theme-label">{light ? 'Dark' : 'Light'} mode</span>
       <span><Icon size={19} strokeWidth={1.6} aria-hidden="true" /></span>
     </button>
   );
 }
 
-function followPointer(event) {
-  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty('--dx', (event.clientX - left) / width - .5);
-  event.currentTarget.style.setProperty('--dy', (event.clientY - top) / height - .5);
-}
-
 function Intro() {
+  const { artwork, motionButton } = useSculpture();
   return (
-    <section className="intro" aria-label="Introduction" onPointerMove={followPointer}
-      onPointerLeave={event => {
-        event.currentTarget.style.removeProperty('--dx');
-        event.currentTarget.style.removeProperty('--dy');
-      }}>
+    <section className="intro" aria-label="Introduction">
       <div className="signature">
-        <img className="ribbon" src={ribbon} width="1536" height="1024" fetchPriority="high" alt="" />
+        {artwork}
         <h1>Wild<em>sen</em></h1>
       </div>
       <div className="shell intro-base">
@@ -57,7 +47,10 @@ function Intro() {
           Explore work
         </Link>
         <p>I’m Makar, a developer and designer building Telegram apps, game tools and visual identities.</p>
-        <ThemeSwitch />
+        <div className="intro-controls">
+          <ThemeSwitch />
+          {motionButton}
+        </div>
       </div>
     </section>
   );
