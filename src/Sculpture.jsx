@@ -53,6 +53,7 @@ function createRenderer(canvas) {
   const time = gl.getUniformLocation(program, 'time');
   const cursor = gl.getUniformLocation(program, 'cursor');
   const scale = gl.getUniformLocation(program, 'scale');
+  const daylight = gl.getUniformLocation(program, 'daylight');
   return {
     resize() {
       const ratio = Math.min(devicePixelRatio, 2, 1400 / canvas.clientWidth);
@@ -60,6 +61,9 @@ function createRenderer(canvas) {
       canvas.height = Math.round(canvas.clientHeight * ratio);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(scale, .224, .224);
+    },
+    setDaylight(light) {
+      gl.uniform1i(daylight, light ? 1 : 0);
     },
     draw(seconds, x, y) {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -75,7 +79,7 @@ function createRenderer(canvas) {
   };
 }
 
-export function useSculpture() {
+export function useSculpture(light) {
   const canvas = useRef(null);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -110,7 +114,12 @@ export function useSculpture() {
         frame = requestAnimationFrame(tick);
       }
     }
-    controller.current = value => { playing = value; sync(); };
+    controller.current = (value, lightMode) => {
+      playing = value;
+      renderer.setDaylight(lightMode);
+      renderer.draw(seconds, x, y);
+      sync();
+    };
     function resize() {
       renderer.resize();
       renderer.draw(seconds, x, y);
@@ -149,7 +158,7 @@ export function useSculpture() {
     };
   }, [version]);
 
-  useEffect(() => { controller.current?.(!paused && ready); }, [paused, ready, version]);
+  useEffect(() => { controller.current?.(!paused && ready, light); }, [paused, ready, version, light]);
 
   const Icon = paused ? Play : Pause;
   const label = paused ? 'Play animation' : 'Pause animation';

@@ -4,22 +4,22 @@ import { ArrowDown, ArrowUpRight, LayoutGrid, List, Moon, Sun } from 'lucide-rea
 import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
 import { directions, tools } from '../portfolio';
 import { useSculpture } from '../Sculpture';
-import mark from '../assets/wildsen-mark.svg';
+import AdsCover from '../AdsCover';
 import knight from '../assets/wildsen-ad-creative-medium.webp';
 
 const featured = [
   { ...tools.find(tool => tool.to === '/info'), type: 'Dota 2 update tracker', cover: 'doter' },
   { ...tools.find(tool => tool.to === '/tail-bot'), type: 'Telegram bot', cover: 'tail' },
-  { ...tools.find(tool => tool.to === '/wildsen-ads'), type: 'Telegram Mini App', cover: 'ads', img: mark },
+  { ...tools.find(tool => tool.to === '/wildsen-ads'), type: 'Telegram Mini App · Archived', cover: 'ads' },
   { name: 'Wildsen News', type: 'Promotional graphics', to: '/work/designs?preview=wildsen-news', cover: 'news', img: knight },
 ];
 
-function ThemeSwitch() {
-  const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
+function ThemeSwitch({ light, setLight }) {
   const Icon = light ? Moon : Sun;
   function toggle() {
     const theme = light ? 'dark' : 'light';
     document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#101010' : '#f5f6fc');
     setLight(!light);
     try {
       localStorage.setItem('wildsen-theme', theme);
@@ -34,7 +34,8 @@ function ThemeSwitch() {
 }
 
 function Intro() {
-  const { artwork, motionButton } = useSculpture();
+  const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
+  const { artwork, motionButton } = useSculpture(light);
   return (
     <section className="intro" aria-label="Introduction">
       <div className="signature">
@@ -48,7 +49,7 @@ function Intro() {
         </Link>
         <p>I’m Makar, a developer and designer building Telegram apps, game tools and visual identities.</p>
         <div className="intro-controls">
-          <ThemeSwitch />
+          <ThemeSwitch light={light} setLight={setLight} />
           {motionButton}
         </div>
       </div>
@@ -72,11 +73,11 @@ function SelectedWork() {
         </div>
       </div>
       <ul className={list ? 'features is-list' : 'features'}>
-        {featured.map(({ name, img, type, to, cover }) => (
+        {featured.map(({ name, img, type, to, cover, screens }) => (
           <li key={to}>
             <Link to={to}>
               <div className={'cover cover-' + cover}>
-                <img loading="lazy" src={img} width="680" height="680" alt="" />
+                {screens ? <AdsCover screens={screens} /> : <img loading="lazy" src={img} width="680" height="680" alt="" />}
               </div>
               <h3>{name}</h3>
               <p>{type}</p>

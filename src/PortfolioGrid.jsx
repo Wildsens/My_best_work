@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import AdsCover from './AdsCover';
 import { openTelegram } from './SiteChrome';
 
 function CardAction({ item }) {
@@ -29,9 +30,9 @@ export default function PortfolioGrid({ items, label }) {
     <ul className="project-grid" aria-label={label}>
       {items.map(item => (
         <li className="project-card" key={item.name}>
-          {item.img
-            ? <img className="project-card-image" src={item.img} alt="" loading="lazy" />
-            : <div className="project-card-image project-card-wordmark" aria-hidden="true"><span>{item.wordmark}</span></div>}
+          {item.screens
+            ? <div className="project-card-image"><AdsCover screens={item.screens} /></div>
+            : <img className="project-card-image" src={item.img} alt="" loading="lazy" />}
           <div className="project-card-content">
             <h2>{item.name}</h2>
             {item.description && <p>{item.description}</p>}

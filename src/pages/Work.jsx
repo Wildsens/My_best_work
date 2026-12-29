@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
-import { Link, NavLink, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import ImageGallery from '../ImageGallery';
+import { Link, NavLink, Navigate, useParams } from 'react-router-dom';
 import PortfolioGrid from '../PortfolioGrid';
 import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
 import { directions, tools } from '../portfolio';
@@ -48,64 +48,6 @@ const selectedDesigns = [
   },
 ];
 
-function DesignGallery() {
-  const dialog = useRef(null);
-  const [params, setParams] = useSearchParams();
-  const index = selectedDesigns.findIndex(item => item.slug === params.get('preview'));
-  const current = selectedDesigns[index];
-  function setIndex(nextIndex) {
-    const updated = new URLSearchParams(params);
-    if (nextIndex === null) updated.delete('preview');
-    else updated.set('preview', selectedDesigns[nextIndex].slug);
-    setParams(updated, { replace: true });
-  }
-  useLayoutEffect(() => {
-    if (current && !dialog.current.open) dialog.current.showModal?.();
-    if (!current && dialog.current.open) dialog.current.close();
-  }, [current]);
-  function step(by) {
-    setIndex((index + by + selectedDesigns.length) % selectedDesigns.length);
-  }
-  function preview(event, i) {
-    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || !dialog.current?.showModal) return;
-    event.preventDefault();
-    setIndex(i);
-  }
-  return (
-    <section className="design-gallery" aria-label="Selected designs">
-      {selectedDesigns.map(({ title, image, thumb, alt, description }, i) => (
-        <figure key={title}>
-          <a href={image} onClick={event => preview(event, i)} target="_blank" rel="noreferrer"
-            aria-haspopup="dialog" aria-label={`Preview ${title}`}>
-            <img src={thumb} alt={alt} loading={i === 0 ? 'eager' : 'lazy'} />
-          </a>
-          <figcaption>
-            <h2>{title}</h2>
-            <p>{description}</p>
-          </figcaption>
-        </figure>
-      ))}
-      <dialog ref={dialog} className="art-viewer" aria-labelledby="art-title" onClose={() => setIndex(null)} onKeyDown={event => {
-        if (event.key === 'ArrowRight') step(1);
-        if (event.key === 'ArrowLeft') step(-1);
-      }}>
-        {current && <>
-        <div className="viewer-bar">
-          <h2 id="art-title" aria-live="polite">{current.title} <span>· {index + 1} / {selectedDesigns.length}</span></h2>
-          <button type="button" onClick={() => dialog.current.close()}>Close</button>
-        </div>
-        <img src={current.image} alt={current.alt} />
-        <div className="viewer-bar">
-          <button type="button" onClick={() => step(-1)}>Previous</button>
-          <a href={current.image} target="_blank" rel="noreferrer">Full size ↗</a>
-          <button type="button" onClick={() => step(1)}>Next</button>
-        </div>
-        </>}
-      </dialog>
-    </section>
-  );
-}
-
 export default function Work() {
   const { direction } = useParams();
   const category = directions.find(item => item.slug === direction);
@@ -130,7 +72,7 @@ export default function Work() {
         <div className="work-body">
           <div className="shell work-inner">
             {direction === 'programs' && <PortfolioGrid items={tools} label="Projects" />}
-            {direction === 'designs' && <DesignGallery />}
+            {direction === 'designs' && <ImageGallery items={selectedDesigns} label="Selected designs" />}
             {direction === 'dnd' && (
               <img className="campaign-art" src={valley} width="1983" height="793"
                 alt="A traveler holding a lantern looks across a moonlit valley toward a castle." />

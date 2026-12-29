@@ -2,13 +2,23 @@ import convertorImg from './IMAGES/Convertor.webp';
 import tailImg from './assets/tail-avatar-medium.webp';
 import infoImg from './assets/info-doter-logo-medium.webp';
 
+import catalog from './assets/ads/catalog.webp';
+import channel from './assets/ads/channel.webp';
+import editor from './assets/ads/editor.webp';
+
+export const adsScreens = [
+  { slug: 'directory', title: 'Seller directory', image: catalog, alt: 'WILDSEN Ads directory of sellers and Telegram channels.' },
+  { slug: 'channel', title: 'Channel details', image: channel, alt: 'Channel selection and placement options for Wildsen News.' },
+  { slug: 'editor', title: 'Post editor', image: editor, alt: 'Post editor with space for an image, text and a publishing date.' },
+];
+
 export const tools = [
   { name: 'Info Doter', img: infoImg, to: '/info', label: 'Updates and reports',
     description: 'Browse Dota 2 update history, open commit diffs, and search bug reports from Valve’s tracker.' },
   { name: 'Tail Bot', img: tailImg, to: '/tail-bot', label: 'Project details',
     description: 'A Telegram bot for group rules, reports and a tail-ranking game.' },
-  { name: 'WILDSEN Ads', wordmark: 'W', to: '/wildsen-ads', label: 'Project details',
-    description: 'A Telegram Mini App for booking channel ads and preparing posts for placement.' },
+  { name: 'WILDSEN Ads', img: catalog, screens: adsScreens, to: '/wildsen-ads', label: 'View screenshots',
+    description: 'Archived Telegram Mini App.' },
   { name: 'Convertor', img: convertorImg, label: 'Inactive', disabled: true,
     description: 'A visual prototype built around a dithering shader.' },
 ];
