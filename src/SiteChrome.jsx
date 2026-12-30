@@ -1,4 +1,7 @@
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Sun, Moon, Send } from 'lucide-react';
+import { useSyncExternalStore } from 'react';
+import { transition } from './motion';
+import ProjectSearch from './ProjectSearch';
 import { Link, useLocation } from 'react-router-dom';
 import { telegramUrl } from './portfolio';
 
@@ -31,22 +34,48 @@ const siteLabels = {
   },
 };
 
+function subscribe(callback) {
+  window.addEventListener('wildsen-theme',callback);
+  return () => window.removeEventListener('wildsen-theme',callback);
+}
+export function useLightTheme() {
+  return useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme === 'light');
+}
+function ThemeButton() {
+  const light = useLightTheme();
+  const label = light ? 'Dark mode' : 'Light mode';
+  function toggle() {
+    const theme = light ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#101010' : '#f5f6fc');
+    try { localStorage.setItem('wildsen-theme',theme); } catch { /* session only */ }
+    window.dispatchEvent(new Event('wildsen-theme'));
+  }
+  return <button type="button" className="site-theme" aria-label={label} title={label}
+    onClick={e=>transition('theme', toggle, e.currentTarget)}>{light ? <Moon size={19}/> : <Sun size={19}/>}</button>;
+}
+
 export function SiteHeader({ language = 'en' }) {
   const labels = siteLabels[language];
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const section = pathname !== '/' || ['#work','#tools'].includes(hash) ? 'work' : hash==='#about' ? 'about' : 'index';
   return (
     <header className="shell site-header" id="top" tabIndex={-1}>
       <a className="skip-link" href="#main-content">{labels.skip}</a>
       <Link className="site-brand" to="/" aria-label="WILDSEN" />
       <nav aria-label={language === 'ru' ? 'Навигация' : 'Main'}>
-        <Link to="/" aria-current={pathname === '/' ? 'page' : undefined}>{labels.home}</Link>
-        <Link to="/#work" className={pathname !== '/' ? 'current' : undefined}>{labels.work}</Link>
-        <Link to="/#about">{labels.about}</Link>
+        <Link to="/" aria-current={section === 'index' ? 'page' : undefined}>{labels.home}</Link>
+        <Link to="/#work" aria-current={section === 'work' ? 'location' : undefined}>{labels.work}</Link>
+        <Link to="/#about" aria-current={section === 'about' ? 'location' : undefined}>{labels.about}</Link>
       </nav>
+      <div className="site-actions">
+      <ProjectSearch />
+      <ThemeButton />
       <a className="site-cta" href={telegramUrl} target="_blank" rel="noreferrer"
         onClick={openTelegram} aria-label={labels.telegram}>
-        Telegram <ArrowUpRight size={17} aria-hidden="true" />
+        <span>Telegram</span> <ArrowUpRight size={17} aria-hidden="true" /><Send size={17} aria-hidden="true" />
       </a>
+      </div>
     </header>
   );
 }
@@ -55,6 +84,9 @@ export function SiteFooter({ language = 'en' }) {
   return (
     <footer className="site-footer">
       <div className="shell footer-inner">
+        <Link to="/" className="footer-logo" aria-label="Wildsen home">Wild<em>sen</em></Link>
+        <Link to="/work/programs">Projects</Link>
+        <a href="https://github.com/Wildsens" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a>
         <a className="footer-channel" href={telegramUrl} target="_blank" rel="noreferrer" onClick={openTelegram}>
           Wildsen News <ArrowUpRight size={16} aria-hidden="true" />
         </a>

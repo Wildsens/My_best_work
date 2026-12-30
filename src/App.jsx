@@ -1,17 +1,18 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import { useReveals } from './motion';
-import TailBot from './pages/TailBot';
-import WildsenAds from './pages/WildsenAds';
-import Work from './pages/Work';
 import { findPagePath, getCanonicalUrl, getPageMetadata } from './pageMetadata';
 
 const Issues = lazy(() => import('./pages/Info_git_Dota'));
+const TailBot = lazy(() => import('./pages/TailBot'));
+const WildsenAds = lazy(() => import('./pages/WildsenAds'));
+const Work = lazy(() => import('./pages/Work'));
 const Convertor = lazy(() => import('./pages/Convertor'));
 
 export default function App() {
   const { pathname, search, hash } = useLocation();
+  const previous = useRef({pathname,hash});
   useReveals(pathname);
 
   useEffect(() => {
@@ -22,16 +23,18 @@ export default function App() {
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', getCanonicalUrl(pathname));
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content',getCanonicalUrl(pathname));
   }, [pathname]);
 
   useEffect(() => {
     const anchor = hash && document.getElementById(hash.slice(1));
     if (anchor) {
       anchor.scrollIntoView();
-    } else if (!hash) {
+    } else if (!hash && (previous.current.pathname !== pathname || previous.current.hash)) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [pathname, hash]);
+    previous.current = {pathname,hash};
+  }, [pathname, hash, search]);
 
   if (/^\/work\/(?:posts|emoji)(?:\/index)?(?:\.html)?\/?$/.test(pathname) || (pathname === '/' && hash === '#channels')) {
     return <Navigate replace to="/#work" />;
@@ -43,6 +46,7 @@ export default function App() {
   }
 
   return (
+    <Suspense fallback={<main className="shell hero-band route-loading" role="status">Loading project…</main>}>
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/convertor" element={
@@ -60,5 +64,6 @@ export default function App() {
       <Route path="/work/:direction" element={<Work />} />
       <Route path="*" element={<Home />} />
     </Routes>
+    </Suspense>
   );
 }

@@ -115,3 +115,37 @@
 .dota-update-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
 .dota-update-actions:empty { display: none; }
 .dota-update-actions button:disabled { opacity: .7; }
+
+/* The Telegram Mini App retains its native palette. */
+.hero-band:has(+ .tracker-public), .tracker-public + .site-footer { background:var(--night); }
+.project-band.tracker-public {
+  color-scheme:inherit;
+  --ink:var(--text);
+  --muted:var(--soft);
+  --wine:var(--accent);
+  --paper:var(--night);
+  --line:var(--dark-line);
+  --pink:var(--pill);
+  --info-doter-surface:var(--surface);
+  --info-doter-control:var(--night);
+}
+.tracker-public .tracker-head { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(18rem,1fr); gap:.85rem 4vw; align-items:end; }
+.tracker-public .back-link, .tracker-public .eyebrow { grid-column:1/-1; justify-self:start; }
+.tracker-public .eyebrow { letter-spacing:.15em; font-size:.8rem; }
+.tracker-public .issues-title { font-size:clamp(3.2rem,5.8vw,6.5rem); max-width:16ch; text-wrap:balance; }
+.tracker-public :is(.dota-updates,.issue-card) { border-radius:1.15rem; }
+.tracker-public .dota-updates { padding:clamp(1.15rem,2.5vw,2.5rem); }
+.tracker-public :is(.dota-updates h2,.reports-heading) { margin-bottom:1.15rem; overflow-wrap:anywhere; }
+.tracker-public .dota-update-row { padding-block:.9rem; }
+.tracker-public :is(.card-action,.issue-original-btn,.issues-load-more) { border-radius:2rem; color:var(--pill-text,#16131d); padding-inline:1.3rem; font-weight:550; }
+.tracker-public :is(.card-action,.issue-original-btn,.issues-load-more):hover { background:var(--pill-hover,#e0d5ff); }
+.tracker-public .issue-info-btn { border-radius:2rem; }
+.tracker-public .issue-image-count { color:#fff; }
+.tracker-public .search-label input { background:var(--surface); border-radius:.85rem; border-color:color-mix(in srgb,var(--text) 40%,var(--night)); }
+.tracker-public .issue-status { border-radius:2rem; }
+.tracker-public .issue-card:hover { border-color:var(--accent); }
+@media(max-width:48rem) {
+  .tracker-public .tracker-head { grid-template-columns:minmax(0,1fr); gap:.7rem; }
+  .tracker-public .issues-title { font-size:clamp(2.6rem,11vw,4rem); margin-bottom:.7rem; }
+  .tracker-public .dota-update-row a { padding-inline:.75rem; font-size:.8rem; }
+}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, LayoutGrid, List, Moon, Sun } from 'lucide-react';
-import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
+import { ArrowDown, ArrowUpRight, LayoutGrid, List } from 'lucide-react';
+import { DirectionTitle, SiteFooter, SiteHeader, useLightTheme } from '../SiteChrome';
 import { directions, tools } from '../portfolio';
 import { useSculpture } from '../Sculpture';
 import { transition, tilt } from '../motion';
@@ -16,26 +16,6 @@ const featured = [
   { name: 'Wildsen News', type: 'Promotional graphics', to: '/work/designs?preview=wildsen-news', cover: 'news', img: knight },
 ];
 
-function ThemeSwitch({ light, setLight }) {
-  const Icon = light ? Moon : Sun;
-  function toggle() {
-    const theme = light ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#101010' : '#f5f6fc');
-    setLight(!light);
-    try {
-      localStorage.setItem('wildsen-theme', theme);
-    } catch { /* Storage may be blocked in an embedded browser. */ }
-  }
-  return (
-    <button className="edge-action theme-toggle" type="button"
-      onClick={event => transition('theme', toggle, event.currentTarget)}>
-      <span className="theme-label">{light ? 'Dark' : 'Light'} mode</span>
-      <span><Icon size={19} strokeWidth={1.6} aria-hidden="true" /></span>
-    </button>
-  );
-}
-
 function letters(text, offset) {
   return [...text].map((letter, i) => (
     <span key={i} style={{ '--order': i + offset }}>{letter}</span>
@@ -43,8 +23,8 @@ function letters(text, offset) {
 }
 
 function Intro() {
-  const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
-  const { artwork, motionButton } = useSculpture(light);
+  const light = useLightTheme();
+  const { artwork, motionButton, shapeButton } = useSculpture(light);
   return (
     <section className="intro" aria-label="Introduction">
       <div className="signature">
@@ -63,9 +43,9 @@ function Intro() {
           <span><ArrowDown size={19} strokeWidth={1.6} aria-hidden="true" /></span>
           Explore work
         </Link>
-        <p>I’m Makar, a developer and designer building Telegram apps, game tools and visual identities.</p>
+        <p>I’m Makar. I build browser tools, design visual identities and make Telegram apps.</p>
         <div className="intro-controls">
-          <ThemeSwitch light={light} setLight={setLight} />
+          {shapeButton}
           {motionButton}
         </div>
       </div>
@@ -74,9 +54,14 @@ function Intro() {
 }
 
 function SelectedWork() {
-  const [list, setList] = useState(false);
+  const [list, setList] = useState(() => {
+    try { return sessionStorage.getItem('wildsen-layout') === 'list'; } catch { return false; }
+  });
   function layout(next) {
-    if (list !== next) transition('layout', () => setList(next));
+    if (list !== next) transition('layout', () => {
+      setList(next);
+      try { sessionStorage.setItem('wildsen-layout', next ? 'list' : 'grid'); } catch { /* optional */ }
+    });
   }
   return (
     <section className="shell selection" id="work" aria-labelledby="work-title">
@@ -90,6 +75,9 @@ function SelectedWork() {
             <List size={21} aria-hidden="true" />
           </button>
         </div>
+      </div>
+      <div className="work-shortcuts" aria-label="Browse all work" role="group">
+        {directions.map(d=><Link key={d.slug} to={'/work/'+d.slug}>{d.title} <ArrowUpRight size={15}/></Link>)}
       </div>
       <ul className={list ? 'features is-list' : 'features'}>
         {featured.map(({ name, img, type, to, cover, screens }) => (
@@ -106,15 +94,11 @@ function SelectedWork() {
           </li>
         ))}
       </ul>
-      <nav aria-label="All work" id="tools">
-        {directions.map(({ slug, title }, i) => (
-          <Link key={slug} to={'/work/' + slug}>
-            <small aria-hidden="true">0{i + 1}</small>
-            <span><DirectionTitle slug={slug} title={title} /></span>
-            <ArrowUpRight aria-hidden="true" strokeWidth={1.4} />
-          </Link>
-        ))}
-      </nav>
+      <Link to="/work/dnd" className="campaign-link" id="tools">
+        <DirectionTitle slug="dnd" title="Dungeons & Dragons" />
+        <span>Roll the dice <em>for your next session</em></span>
+        <ArrowUpRight aria-hidden="true" />
+      </Link>
     </section>
   );
 }

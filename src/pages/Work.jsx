@@ -1,4 +1,5 @@
 import ImageGallery from '../ImageGallery';
+import Dice from './Dice';
 import { Link, NavLink, Navigate, useParams } from 'react-router-dom';
 import PortfolioGrid from '../PortfolioGrid';
 import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
@@ -60,7 +61,7 @@ export default function Work() {
         <div className="hero-band">
           <header className="shell page-intro">
             <Link className="back-link" to="/#work">← All work</Link>
-            <h1><DirectionTitle slug={category.slug} title={category.title} /></h1>
+            <h1>{direction === 'programs' ? <>Programs <em>&amp; Scripts</em></> : <DirectionTitle slug={category.slug} title={category.title} />}</h1>
             <p>{category.description}</p>
             <nav className="direction-tabs" aria-label="Portfolio directions">
               {directions.map(({ slug, title }) => (
@@ -74,8 +75,11 @@ export default function Work() {
             {direction === 'programs' && <PortfolioGrid items={tools} label="Projects" />}
             {direction === 'designs' && <ImageGallery items={selectedDesigns} label="Selected designs" />}
             {direction === 'dnd' && (
-              <img className="campaign-art" src={valley} width="1983" height="793"
-                alt="A traveler holding a lantern looks across a moonlit valley toward a castle." />
+              <div className="campaign">
+                <img className="campaign-art" src={valley} width="1983" height="793" fetchPriority="high"
+                  alt="A traveler holding a lantern looks across a moonlit valley toward a castle." />
+                <Dice />
+              </div>
             )}
           </div>
         </div>

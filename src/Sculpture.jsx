@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, Shuffle } from 'lucide-react';
 import { reduced } from './motion';
 import vertex from './sculpture.vert.glsl?raw';
 import fragment from './sculpture.frag.glsl?raw';
@@ -56,9 +56,10 @@ function createRenderer(canvas) {
   const scale = gl.getUniformLocation(program, 'scale');
   const daylight = gl.getUniformLocation(program, 'daylight');
   const scroll = gl.getUniformLocation(program, 'scroll');
+  const forms = gl.getUniformLocation(program, 'forms');
   return {
     resize() {
-      const ratio = Math.min(devicePixelRatio, 2, 1400 / canvas.clientWidth);
+      const ratio = Math.min(devicePixelRatio, 2, 1400 / Math.max(1, canvas.clientWidth));
       canvas.width = Math.round(canvas.clientWidth * ratio);
       canvas.height = Math.round(canvas.clientHeight * ratio);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -67,7 +68,8 @@ function createRenderer(canvas) {
     setDaylight(light) {
       gl.uniform1i(daylight, light ? 1 : 0);
     },
-    draw(seconds, x, y, progress) {
+    draw(seconds, x, y, progress, bloom, orbit) {
+      gl.uniform2f(forms, bloom, orbit);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(time, seconds);
       gl.uniform1f(scroll, progress);
@@ -87,6 +89,7 @@ export function useSculpture(light) {
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(() => reduced.matches || document.documentElement.hasAttribute('data-paused'));
   const [version, setVersion] = useState(0);
+  const [shape, setShape] = useState(0);
   const controller = useRef(null);
 
   function toggleMotion() {
@@ -115,6 +118,8 @@ export function useSculpture(light) {
     element.addEventListener('webglcontextrestored', restored);
     let frame, last, seconds = 0, x = 0, y = 0, targetX = 0, targetY = 0;
     let visible = false, playing = false, progress = 0, distance = 1;
+    let target = 0, bloom = 0, orbit = 0;
+    function draw() { renderer.draw(seconds, x, y, progress, bloom, orbit); }
     function tick(now) {
       const dt = Math.min((now - last) / 1000, .06);
       last = now;
@@ -123,7 +128,10 @@ export function useSculpture(light) {
       x += (targetX - x) * ease;
       y += (targetY - y) * ease;
       progress += (Math.min(1, Math.max(0, window.scrollY / distance)) - progress) * ease;
-      renderer.draw(seconds, x, y, progress);
+      const blend = Math.min(1, dt * 5);
+      bloom += (Number(target === 1) - bloom) * blend;
+      orbit += (Number(target === 2) - orbit) * blend;
+      draw();
       frame = requestAnimationFrame(tick);
     }
     function sync() {
@@ -133,16 +141,21 @@ export function useSculpture(light) {
         frame = requestAnimationFrame(tick);
       }
     }
-    controller.current = (value, lightMode) => {
+    controller.current = (value, lightMode, next) => {
       playing = value;
+      target = next;
+      if (!playing) {
+        bloom = Number(target === 1);
+        orbit = Number(target === 2);
+      }
       renderer.setDaylight(lightMode);
-      renderer.draw(seconds, x, y, progress);
+      draw();
       sync();
     };
     function resize() {
       distance = Math.max(1, container.clientHeight);
       renderer.resize();
-      renderer.draw(seconds, x, y, progress);
+      draw();
     }
     function move(event) {
       if (!playing || event.pointerType === 'touch') return;
@@ -174,7 +187,7 @@ export function useSculpture(light) {
     };
   }, [version]);
 
-  useEffect(() => { controller.current?.(!paused && ready, light); }, [paused, ready, version, light]);
+  useEffect(() => { controller.current?.(!paused && ready, light, shape); }, [paused, ready, version, light, shape]);
 
   const Icon = paused ? Play : Pause;
   const label = paused ? 'Play animation' : 'Pause animation';
@@ -190,5 +203,11 @@ export function useSculpture(light) {
       <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
     </button>
   );
-  return { artwork, motionButton };
+  const shapes = ['Knot','Bloom','Orbit'];
+  const shapeButton = ready && <button type="button" className="shape-switch edge-action" onClick={()=>setShape((shape+1)%shapes.length)}
+    aria-label={'Change sculpture, currently ' + shapes[shape]} title="Change sculpture">
+    <span aria-live="polite">{shapes[shape]} <small>0{shape+1}</small></span>
+    <span><Shuffle size={17} strokeWidth={1.6}/></span>
+  </button>;
+  return { artwork, motionButton, shapeButton };
 }

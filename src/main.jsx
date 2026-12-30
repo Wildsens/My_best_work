@@ -6,6 +6,7 @@ import App from './App';
 import './style.css';
 import './night.css';
 import './motion.css';
+import './portfolio.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

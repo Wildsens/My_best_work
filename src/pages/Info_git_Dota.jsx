@@ -1,6 +1,6 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { ProjectLayout } from "../SiteChrome";
 import { fetchIssuePage, getIssueRequest } from "./dotaIssues";
@@ -240,8 +240,16 @@ function IssueFeed({ query = "", hidden = false }) {
 }
 
 export default function Issues() {
-    const [input, setInput] = useState("");
-    const [query, setQuery] = useState("");
+    const [params, setParams] = useSearchParams();
+    const query = (params.get("q") || "").trim().slice(0,160);
+    const [input, setInput] = useState(query);
+    useEffect(()=>{ setInput(query); },[query]);
+    function setQuery(value) {
+        const next = new URLSearchParams(params);
+        if (value) next.set("q",value);
+        else next.delete("q");
+        setParams(next);
+    }
 
     useEffect(() => {
         if (isTelegram) {
@@ -263,27 +271,27 @@ export default function Issues() {
     }
 
     return (
-        <ProjectLayout embedded={isTelegram} className="info-doter-theme">
+        <ProjectLayout embedded={isTelegram} className={isTelegram ? "info-doter-theme" : "info-doter-theme tracker-public"}>
             <main className="shell issues-page" id="main-content">
                 <header className="tracker-head">
                     {!isTelegram && (
-                        <Link className="back-link" to="/" aria-label="Back to Wildsen home">
+                        <Link className="back-link" to="/work/programs" aria-label="Back to Programs and Scripts">
                             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
                                 fill="none" stroke="currentColor" strokeWidth="2"
                                 strokeLinecap="round" strokeLinejoin="round">
                                 <path d="m14 6-6 6 6 6" />
                             </svg>
-                            WILDSEN
+                            Programs &amp; Scripts
                         </Link>
                     )}
                     <p className="eyebrow">Info Doter</p>
-                    <h1 className="issues-title">Dota 2 updates and bug reports</h1>
+                    <h1 className="issues-title">Dota 2 <em>updates</em> and bug reports</h1>
                     <form className="issue-search" role="search" aria-label="Bug reports" onSubmit={submitSearch}>
                         <label className="search-label" htmlFor="issue-search">Search all reports</label>
                         <div className="issue-search-controls">
                             <div className="search-label">
                                 <input id="issue-search" type="search" enterKeyHint="search" maxLength={160}
-                                    placeholder="Keywords or #issue number" value={input} onChange={event => {
+                                    placeholder="Keywords or #123" value={input} onChange={event => {
                                         setInput(event.target.value);
                                         if (!event.target.value) setQuery("");
                                     }} />
@@ -293,9 +301,9 @@ export default function Issues() {
                         </div>
                     </form>
                 </header>
-                <DotaUpdateHistory openLink={openGitHubLink} />
-                <IssueFeed hidden={Boolean(query)} />
-                {query && <IssueFeed query={query} key={query} />}
+                <div hidden={Boolean(query)}><DotaUpdateHistory openLink={openGitHubLink} /></div>
+                <h2 className="reports-heading">{query ? 'Results for “' + query + '”' : 'Recent reports'}</h2>
+                <IssueFeed query={query} key={query} />
             </main>
         </ProjectLayout>
     );

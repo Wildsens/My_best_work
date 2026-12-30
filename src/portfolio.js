@@ -27,7 +27,7 @@ export const telegramUrl = 'https://t.me/WildsenNews';
 
 export const directions = [
   { slug: 'programs', title: 'Programs & Scripts', legacyAnchor: 'tools',
-    description: 'Dota 2 bug reports, Telegram tools and software projects.' },
-  { slug: 'designs', title: 'Designs', description: 'Selected promotional graphics and templates.' },
-  { slug: 'dnd', title: 'D&D', description: 'I run Dungeons & Dragons sessions as a Dungeon Master.' },
+    description: 'A local file converter, a Dota 2 tracker and two Telegram projects.' },
+  { slug: 'designs', title: 'Designs', description: 'Logos, avatars and graphics for the communities I build tools for.' },
+  { slug: 'dnd', title: 'D&D', description: 'I run Dungeons & Dragons sessions as a Dungeon Master. Try a roll below.' },
 ];

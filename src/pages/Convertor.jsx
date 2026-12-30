@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Download, FileImage, FileText, Film, Files, FileAudio, LockKeyhole, Plus, X, Sheet, Sparkles, Moon, Sun } from 'lucide-react';
-import { transition } from '../motion';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, Download, FileImage, FileText, Film, Files, FileAudio, LockKeyhole, Plus, X, Sheet, Sparkles } from 'lucide-react';
 import { canScale, scaleSize } from '../converter/upscale';
 import { CompareImage, CompareVideo, UpscaleSettings } from './Upscale';
 import { SiteFooter, SiteHeader } from '../SiteChrome';
@@ -146,8 +145,11 @@ export default function Convertor() {
   const [progress, setProgress] = useState(0);
   const [notice, setNotice] = useState('');
   const [measured, setMeasured] = useState(null);
-  const [preset, setPreset] = useState(() => new URLSearchParams(location.search).get('mode') === 'ai' ? aiPreset : optionsFor(examples.video));
-  const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
+  const { search } = useLocation();
+  const [preset, setPreset] = useState(() => new URLSearchParams(search).get('mode') === 'ai' ? aiPreset : optionsFor(examples.video));
+  useEffect(() => {
+    setPreset(new URLSearchParams(search).get('mode') === 'ai' ? aiPreset : optionsFor(examples.video));
+  }, [search]);
   const [remaining, setRemaining] = useState('');
   const current = items[active];
   const settings = current?.settings ?? preset;
@@ -167,6 +169,17 @@ export default function Convertor() {
     batch?.media?.close();
   }
   useEffect(() => cancel, []);
+  useEffect(() => {
+    function paste(event) {
+      const files = event.clipboardData?.files;
+      if (!files?.length || busy || event.defaultPrevented || document.querySelector('dialog[open]') ||
+        event.target.closest('input, textarea, select, [contenteditable]')) return;
+      event.preventDefault();
+      add(files);
+    }
+    document.addEventListener('paste', paste);
+    return () => document.removeEventListener('paste', paste);
+  });
 
   function add(files) {
     if (busy) return;
@@ -306,15 +319,6 @@ export default function Convertor() {
         <div className="shell">
           <div className="cv-tools">
             <Link className="back-link" to="/work/programs">← Programs &amp; Scripts</Link>
-            <button type="button" onClick={e => transition('theme', () => {
-              const theme = light ? 'dark' : 'light';
-              document.documentElement.dataset.theme = theme;
-              document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#101010' : '#f5f6fc');
-              setLight(!light);
-              try { localStorage.setItem('wildsen-theme', theme); } catch { /* Storage unavailable */ }
-            }, e.currentTarget)}>
-              {light ? <Moon size={17}/> : <Sun size={17}/>} {light ? 'Dark' : 'Light'} mode
-            </button>
           </div>
           <header className="cv-heading">
             <h1>File <em>Convertor</em></h1>
@@ -357,7 +361,7 @@ export default function Convertor() {
                     ))}
                   </svg>
                   <Icon className="cv-icon" size={46} strokeWidth={1.25} />
-                  <h2>{kind === 'upscale' ? 'Drop an image or video' : 'Drop files here'}</h2>
+                  <h2>{kind === 'upscale' ? 'Drop an image or video' : 'Drop or paste files'}</h2>
                   <p>{hints[kind]}</p>
                   <button type="button" className="cv-pick" aria-describedby="cv-limits" disabled={!!busy} onClick={() => picker.current.click()}>Choose files</button>
                   <button type="button" className="cv-example" disabled={!!busy} onClick={example}>Try a sample image</button>
@@ -368,7 +372,7 @@ export default function Convertor() {
                   ? `${items.length} / ${limits.files} files · ${size(totalBytes)} / ${limits.batchGB} GB`
                   : `${limits.files} files · ${limits.fileGB} GB each · ${limits.batchGB} GB total`}</span>
                 {current ? <button type="button" disabled={!!busy} onClick={() => { setItems([]); setMeasured(null); setActive(0); setNotice(''); }}>Clear all</button>
-                  : <span>File type detected automatically</span>}
+                  : <span>Paste a screenshot or choose files</span>}
               </div>
 
               <ul className="cv-files">

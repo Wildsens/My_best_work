@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ProjectLayout, openTelegram } from '../SiteChrome';
 import dashboardScreenshot from '../IMAGES/tail-bot-dashboard.png';
+import avatar from '../assets/tail-avatar-medium.webp';
+import { ArrowUpRight } from 'lucide-react';
 
 const endpoint = import.meta.env.VITE_TAIL_BOT_API_URL;
 const botUrl = 'https://t.me/wildsen_henchman_bot';
@@ -118,16 +120,18 @@ export default function TailBot() {
   const reports = showArchive ? data?.archive ?? [] : data?.reports ?? [];
 
   return (
-    <ProjectLayout embedded={Boolean(initData)}>
+    <ProjectLayout embedded={Boolean(initData)} className={initData ? '' : 'tail-public'}>
       <main className="shell issues-page tail-panel" id="main-content">
         {!initData && <Link className="back-link" to="/work/programs">← Back to tools</Link>}
-        <h1 className="issues-title">Tail Bot</h1>
-        {!initData && (
-          <section className="tail-chat-panel">
-            <p>Tail Bot helps moderate Telegram groups and adds a tail-ranking game.
-              Members can grow their tails and check their ranking. Admins can review reports.</p>
-            <a className="primary-link" href={botUrl} target="_blank" rel="noreferrer" onClick={openTelegram}>Open in Telegram</a>
-          </section>
+        {initData ? <h1 className="issues-title">Tail Bot</h1> : (
+          <header className="tail-intro">
+            <div>
+              <h1>Tail <em>Bot</em></h1>
+              <p>A Telegram bot for group chats. Admins can review reports and manage group rules. Members can grow their tails and compete for the top spot.</p>
+              <a className="primary-link" href={botUrl} target="_blank" rel="noreferrer" onClick={openTelegram}>Open in Telegram <ArrowUpRight size={18}/></a>
+            </div>
+            <img src={avatar} alt="Henchman, the Tail Bot mascot" width="680" height="680"/>
+          </header>
         )}
         {!initData && (
           <section className="tail-demo" aria-labelledby="tail-demo-title">

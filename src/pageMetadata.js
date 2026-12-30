@@ -1,7 +1,7 @@
 export const pageMetadata = {
   '/': {
-    title: 'WILDSEN — Portfolio',
-    description: 'Wildsen’s portfolio of programs, designs and digital work, including Info Doter and Telegram projects.',
+    title: 'Wildsen — Developer & Designer',
+    description: 'Explore Makar’s browser tools, visual identities, Telegram projects and Dungeons & Dragons tabletop tools.',
   },
   '/work/programs': {
     title: 'Programs & Scripts | WILDSEN',
@@ -17,7 +17,7 @@ export const pageMetadata = {
   },
   '/work/dnd': {
     title: 'D&D | WILDSEN',
-    description: 'Dungeons & Dragons sessions run by Wildsen as Dungeon Master.',
+    description: 'Roll tabletop dice with modifiers and recent roll history on Wildsen’s Dungeons & Dragons page.',
   },
   '/info': {
     title: 'Info Doter — Dota 2 Updates and Bug Reports | WILDSEN',

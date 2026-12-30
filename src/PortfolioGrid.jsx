@@ -29,7 +29,7 @@ export default function PortfolioGrid({ items, label }) {
   return (
     <ul className="project-grid" aria-label={label}>
       {items.map(item => (
-        <li className="project-card" key={item.name}>
+        <li className="project-card" key={item.name} data-project={item.to.split('/')[1]}>
           {item.screens
             ? <div className="project-card-image"><AdsCover screens={item.screens} /></div>
             : <img className="project-card-image" src={item.img} alt="" loading="lazy" />}
