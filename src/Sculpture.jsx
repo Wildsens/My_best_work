@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { reduced } from './motion';
 import vertex from './sculpture.vert.glsl?raw';
 import fragment from './sculpture.frag.glsl?raw';
 import fallback from './assets/ribbon.webp';
@@ -54,6 +55,7 @@ function createRenderer(canvas) {
   const cursor = gl.getUniformLocation(program, 'cursor');
   const scale = gl.getUniformLocation(program, 'scale');
   const daylight = gl.getUniformLocation(program, 'daylight');
+  const scroll = gl.getUniformLocation(program, 'scroll');
   return {
     resize() {
       const ratio = Math.min(devicePixelRatio, 2, 1400 / canvas.clientWidth);
@@ -65,9 +67,10 @@ function createRenderer(canvas) {
     setDaylight(light) {
       gl.uniform1i(daylight, light ? 1 : 0);
     },
-    draw(seconds, x, y) {
+    draw(seconds, x, y, progress) {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(time, seconds);
+      gl.uniform1f(scroll, progress);
       gl.uniform2f(cursor, x, y);
       gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     },
@@ -82,9 +85,24 @@ function createRenderer(canvas) {
 export function useSculpture(light) {
   const canvas = useRef(null);
   const [ready, setReady] = useState(false);
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [paused, setPaused] = useState(() => reduced.matches || document.documentElement.hasAttribute('data-paused'));
   const [version, setVersion] = useState(0);
   const controller = useRef(null);
+
+  function toggleMotion() {
+    document.documentElement.toggleAttribute('data-paused', !paused);
+    try {
+      if (paused) sessionStorage.removeItem('wildsen-paused');
+      else sessionStorage.setItem('wildsen-paused', '1');
+    } catch { /* Private browsing can disable storage. */ }
+    setPaused(!paused);
+  }
+
+  useEffect(() => {
+    const onChange = () => setPaused(reduced.matches || document.documentElement.hasAttribute('data-paused'));
+    reduced.addEventListener('change', onChange);
+    return () => reduced.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const element = canvas.current;
@@ -96,7 +114,7 @@ export function useSculpture(light) {
     element.addEventListener('webglcontextlost', lost);
     element.addEventListener('webglcontextrestored', restored);
     let frame, last, seconds = 0, x = 0, y = 0, targetX = 0, targetY = 0;
-    let visible = false, playing = false;
+    let visible = false, playing = false, progress = 0, distance = 1;
     function tick(now) {
       const dt = Math.min((now - last) / 1000, .06);
       last = now;
@@ -104,7 +122,8 @@ export function useSculpture(light) {
       const ease = 1 - Math.exp(-5 * dt);
       x += (targetX - x) * ease;
       y += (targetY - y) * ease;
-      renderer.draw(seconds, x, y);
+      progress += (Math.min(1, Math.max(0, window.scrollY / distance)) - progress) * ease;
+      renderer.draw(seconds, x, y, progress);
       frame = requestAnimationFrame(tick);
     }
     function sync() {
@@ -117,12 +136,13 @@ export function useSculpture(light) {
     controller.current = (value, lightMode) => {
       playing = value;
       renderer.setDaylight(lightMode);
-      renderer.draw(seconds, x, y);
+      renderer.draw(seconds, x, y, progress);
       sync();
     };
     function resize() {
+      distance = Math.max(1, container.clientHeight);
       renderer.resize();
-      renderer.draw(seconds, x, y);
+      renderer.draw(seconds, x, y, progress);
     }
     function move(event) {
       if (!playing || event.pointerType === 'touch') return;
@@ -131,8 +151,6 @@ export function useSculpture(light) {
       targetY = (event.clientY - bounds.top) / bounds.height - .5;
     }
     function reset() { targetX = targetY = 0; }
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const onMotion = () => setPaused(motion.matches);
     const bounds = new ResizeObserver(resize);
     const view = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
     bounds.observe(element);
@@ -140,7 +158,6 @@ export function useSculpture(light) {
     container.addEventListener('pointermove', move);
     container.addEventListener('pointerleave', reset);
     document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', onMotion);
     resize();
     setReady(true);
     return () => {
@@ -151,7 +168,6 @@ export function useSculpture(light) {
       container.removeEventListener('pointermove', move);
       container.removeEventListener('pointerleave', reset);
       document.removeEventListener('visibilitychange', sync);
-      motion.removeEventListener('change', onMotion);
       element.removeEventListener('webglcontextlost', lost);
       element.removeEventListener('webglcontextrestored', restored);
       renderer.dispose();
@@ -168,9 +184,9 @@ export function useSculpture(light) {
       <canvas className="sculpture" aria-hidden="true" ref={canvas} />
     </>
   );
-  const motionButton = ready && (
+  const motionButton = (ready || !reduced.matches) && (
     <button type="button" className="motion-switch" aria-label={label}
-      title={label} onClick={() => setPaused(value => !value)}>
+      title={label} onClick={toggleMotion}>
       <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
     </button>
   );

@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#101010" />
     <script>
       try {
+        if (sessionStorage.getItem('wildsen-paused')) document.documentElement.dataset.paused = '';
+      } catch {}
+      try {
         if (localStorage.getItem('wildsen-theme') === 'light') {
           document.documentElement.dataset.theme = 'light';
           document.querySelector('meta[name="theme-color"]').content = '#f5f6fc';

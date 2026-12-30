@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, LayoutGrid, List, Moon, Sun } from 'lucide-rea
 import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
 import { directions, tools } from '../portfolio';
 import { useSculpture } from '../Sculpture';
+import { transition, tilt } from '../motion';
 import AdsCover from '../AdsCover';
 import knight from '../assets/wildsen-ad-creative-medium.webp';
 
@@ -26,11 +27,18 @@ function ThemeSwitch({ light, setLight }) {
     } catch { /* Storage may be blocked in an embedded browser. */ }
   }
   return (
-    <button className="edge-action theme-toggle" type="button" onClick={toggle}>
+    <button className="edge-action theme-toggle" type="button"
+      onClick={event => transition('theme', toggle, event.currentTarget)}>
       <span className="theme-label">{light ? 'Dark' : 'Light'} mode</span>
       <span><Icon size={19} strokeWidth={1.6} aria-hidden="true" /></span>
     </button>
   );
+}
+
+function letters(text, offset) {
+  return [...text].map((letter, i) => (
+    <span key={i} style={{ '--order': i + offset }}>{letter}</span>
+  ));
 }
 
 function Intro() {
@@ -40,7 +48,14 @@ function Intro() {
     <section className="intro" aria-label="Introduction">
       <div className="signature">
         {artwork}
-        <h1>Wild<em>sen</em></h1>
+        <div className="glints" aria-hidden="true">
+          {[0, 1, 2].map(i => (
+            <svg key={i} viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C13.5 9 15 10.5 24 12 15 13.5 13.5 15 12 24 10.5 15 9 13.5 0 12 9 10.5 10.5 9 12 0Z" />
+            </svg>
+          ))}
+        </div>
+        <h1 aria-label="Wildsen">{letters('Wild', 0)}<em>{letters('sen', 4)}</em></h1>
       </div>
       <div className="shell intro-base">
         <Link className="edge-action" to="/#work">
@@ -59,15 +74,18 @@ function Intro() {
 
 function SelectedWork() {
   const [list, setList] = useState(false);
+  function layout(next) {
+    if (list !== next) transition('layout', () => setList(next));
+  }
   return (
     <section className="shell selection" id="work" aria-labelledby="work-title">
       <div className="selection-header">
         <h2 id="work-title">Selected <em>work</em></h2>
         <div className="view-options" role="group" aria-label="Project layout">
-          <button type="button" aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}>
+          <button type="button" aria-label="Grid view" aria-pressed={!list} onClick={() => layout(false)}>
             <LayoutGrid size={19} aria-hidden="true" />
           </button>
-          <button type="button" aria-label="List view" aria-pressed={list} onClick={() => setList(true)}>
+          <button type="button" aria-label="List view" aria-pressed={list} onClick={() => layout(true)}>
             <List size={21} aria-hidden="true" />
           </button>
         </div>
@@ -75,8 +93,8 @@ function SelectedWork() {
       <ul className={list ? 'features is-list' : 'features'}>
         {featured.map(({ name, img, type, to, cover, screens }) => (
           <li key={to}>
-            <Link to={to}>
-              <div className={'cover cover-' + cover}>
+            <Link to={to} onPointerMove={list ? undefined : tilt}>
+              <div className={'cover cover-' + cover} style={{ '--project': 'cover-' + cover }}>
                 {screens ? <AdsCover screens={screens} /> : <img loading="lazy" src={img} width="680" height="680" alt="" />}
               </div>
               <h3>{name}</h3>

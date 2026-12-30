@@ -1,0 +1,157 @@
+/* Star reflections echo the small glint in the monogram. */
+.glints {
+  position: absolute;
+  inset: 0;
+  width: min(90%, 154svh, 104rem);
+  margin: auto;
+  pointer-events: none;
+  color: var(--accent);
+  z-index: -1;
+}
+.glints svg { position: absolute; width: clamp(17px, 2vw, 38px); }
+.glints svg:nth-child(1) { top: 17%; left: 13%; }
+.glints svg:nth-child(2) { bottom: 16%; right: 12%; width: clamp(21px, 2.6vw, 46px); }
+.glints svg:nth-child(3) { top: 22%; right: 21%; width: clamp(10px, 1vw, 18px); }
+@media (max-width: 48rem) {
+  .glints svg:nth-child(1) { left: 6%; }
+  .glints svg:nth-child(2) { right: 4%; }
+  .glints svg:nth-child(3) { right: 10%; top: 12%; }
+}
+
+@keyframes glimmer {
+  0%, 100% { opacity: .5; transform: translateY(6px) scale(.68) rotate(-12deg); }
+  50% { opacity: 1; transform: translateY(-7px) scale(1.04) rotate(12deg); }
+}
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(.23em) rotate(5deg); }
+}
+@keyframes unfurl {
+  from { opacity: 0; transform: scale(.72) rotate(-14deg); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(min(3rem, 5svh)); }
+}
+@keyframes flick {
+  35% { transform: translateY(-4px) rotate(-10deg); }
+  70% { transform: rotate(5deg); }
+}
+@keyframes nudge {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(5px); }
+}
+@keyframes theme-in {
+  from { clip-path: circle(0 at var(--origin)); }
+  to { clip-path: circle(145vmax at var(--origin)); }
+}
+@keyframes preview-in {
+  from { opacity: .15; transform: scale(.96); }
+}
+@keyframes dim {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease: cubic-bezier(.2,.75,.23,1); }
+  html:not([data-paused]) { scroll-behavior: smooth; }
+  .glints svg { animation: glimmer 5s ease-in-out infinite; }
+  .glints svg:nth-child(2) { animation-delay: -2s; animation-duration: 6s; }
+  .glints svg:nth-child(3) { animation-delay: -3s; animation-duration: 4s; }
+  [data-paused] .glints svg { animation-play-state: paused; }
+
+  .signature h1 { white-space: nowrap; }
+  .signature h1 span {
+    display: inline-block;
+    animation: letter-in .84s var(--ease) calc(50ms * var(--order)) backwards;
+    transition: translate .48s var(--ease);
+  }
+  .sculpture, .ribbon { animation: unfurl 1.25s var(--ease) backwards; }
+  .intro-base { animation: rise .85s var(--ease) .24s backwards; }
+  .arriving, .page-intro:has(.direction-tabs) h1, .archive-header h1 {
+    animation: rise .72s var(--ease) backwards;
+  }
+  .features:not(.is-list) .arriving:nth-child(even), .bio > div.arriving,
+  .work-inner .arriving:nth-child(even), .ads-screens .arriving:nth-child(2) {
+    animation-delay: 85ms;
+  }
+
+  .art-viewer[open], .art-viewer[open] > img { animation: preview-in .35s var(--ease); }
+  .art-viewer[open]::backdrop { animation: dim .25s ease-out; }
+  [data-paused] :is(.signature h1 span,.sculpture,.ribbon,.intro-base,.arriving,
+    .page-intro h1,.archive-header h1,.art-viewer[open],.art-viewer[open] > img),
+  [data-paused] .art-viewer[open]::backdrop { animation-duration: 0s; animation-delay: 0s; }
+
+  /* Only separate the covers during a layout change, so the theme wipe stays seamless. */
+  :root[data-transition="layout"] .cover { view-transition-name: var(--project); }
+  :root[data-transition="layout"]::view-transition-group(*) {
+    animation-duration: .56s;
+    animation-timing-function: var(--ease);
+  }
+  :root[data-transition="layout"]::view-transition-group(root) { animation-duration: .25s; }
+  :root[data-transition="theme"]::view-transition-old(root),
+  :root[data-transition="theme"]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root[data-transition="theme"]::view-transition-new(root) {
+    animation: theme-in .64s cubic-bezier(.55,0,.2,1) both;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) {
+    .site-brand:hover::before { animation: flick .58s var(--ease); }
+    .site-cta, .site-cta svg, .footer-inner svg, .bio a svg,
+    .selection nav a span, .is-list .cover, .design-gallery figure img {
+      transition: transform .5s var(--ease);
+    }
+    .site-cta:hover { transform: translateY(-3px); }
+    :is(.site-cta,.footer-channel,.bio a):hover svg { transform: translate(2px,-2px); }
+    .back-to-top:hover svg { transform: translateY(-4px); }
+    .intro-base > a:hover svg { animation: nudge .65s ease-in-out 2; }
+    .site-header nav a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 .45rem;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+    .site-header nav a:hover::after { transform: scaleX(1); }
+    .signature h1 span:hover { translate: 0 -.045em; }
+    .selection nav a:hover > span { transform: translateX(.32em); }
+    .is-list a:hover .cover { transform: rotate(-4deg) scale(1.09); }
+    .design-gallery figure a:hover img { transform: scale(1.045); }
+    .features:not(.is-list) .cover {
+      position: relative;
+      transition: transform .55s var(--ease);
+    }
+    .features:not(.is-list) a:hover .cover {
+      transform: perspective(1050px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+      transition-duration: .24s;
+    }
+    .features:not(.is-list) .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at var(--shine,50% 50%), #fff3, transparent 60%);
+      opacity: 0;
+      transition: opacity .45s;
+    }
+    .features:not(.is-list) a:hover .cover::after { opacity: 1; }
+    .features:not(.is-list) a:hover .ads-cover img {
+      transform: translateY(-6%);
+    }
+    .features:not(.is-list) a:hover .ads-cover img:nth-child(2) {
+      transform: translateY(-3%);
+    }
+  }
+}
+:is([data-paused] .features, [data-paused] .selection) a:is(:hover,:focus-visible) :is(img,svg) {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .selection a:is(:hover,:focus-visible) :is(img,svg) { transform: none; }
+}

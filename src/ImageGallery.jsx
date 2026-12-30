@@ -47,7 +47,7 @@ export default function ImageGallery({ items, label, className = "" }) {
           <h2 id="art-title" aria-live="polite">{current.title} <span>· {index + 1} / {items.length}</span></h2>
           <button type="button" onClick={() => dialog.current.close()}>Close</button>
         </div>
-        <img src={current.image} alt={current.alt} />
+        <img key={current.slug} src={current.image} alt={current.alt} />
         <div className="viewer-bar">
           <button type="button" onClick={() => step(-1)}>Previous</button>
           <a href={current.image} target="_blank" rel="noreferrer">Full size ↗</a>

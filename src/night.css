@@ -322,11 +322,6 @@ body:has(.art-viewer[open]) { overflow: hidden; }
   .viewer-bar button, .viewer-bar a { font-size: .8rem; padding: .25rem; }
   .direction-tabs a { font-size: .76rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .signature { animation: arrive .9s cubic-bezier(.2,.7,.25,1); }
-  @keyframes arrive { from { opacity: 0; transform: translateY(1.5rem); } }
-}
 
 .archive-header { padding-top: clamp(1.5rem, 4vw, 4rem); }
 .archive-header > div {

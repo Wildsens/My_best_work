@@ -3,6 +3,7 @@ precision highp float;
 
 in vec2 uv;
 uniform float time;
+uniform float scroll;
 uniform vec2 cursor;
 uniform vec2 scale;
 out vec3 position;
@@ -33,9 +34,9 @@ vec3 surface(float u, float v) {
   section *= 1. + .085*cos(3.*v+2.*u-time*.4);
   section = rotate(2.*u+.51*time+.4*sin(3.*u+time*.42))*section;
   p += side*section.x + up*section.y;
-  p.yz = rotate(.35*sin(time*.31+.65) + cursor.y*.44)*p.yz;
+  p.yz = rotate(.35*sin(time*.31+.65) + cursor.y*.44 + scroll*1.35)*p.yz;
   p.xz = rotate(.48*sin(time*.26-.8) + cursor.x*.62)*p.xz;
-  p.xy = rotate(.52+time*.14)*p.xy;
+  p.xy = rotate(.52+time*.14 + scroll*1.7)*p.xy;
   return p;
 }
 
@@ -45,5 +46,5 @@ void main() {
   vec3 du = surface(u+.003,v) - surface(u-.003,v);
   vec3 dv = surface(u,v+.008) - surface(u,v-.008);
   normal = normalize(cross(du,dv));
-  gl_Position = vec4(position.xy * scale, -position.z*.20, 1.);
+  gl_Position = vec4(position.xy * scale * (1. - .22*scroll), -position.z*.20, 1.);
 }

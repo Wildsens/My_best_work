@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
+import { useReveals } from './motion';
 import TailBot from './pages/TailBot';
 import WildsenAds from './pages/WildsenAds';
 import Work from './pages/Work';
@@ -10,6 +11,7 @@ const Issues = lazy(() => import('./pages/Info_git_Dota'));
 
 export default function App() {
   const { pathname, search, hash } = useLocation();
+  useReveals(pathname);
 
   useEffect(() => {
     const { title, description, language = 'en' } = getPageMetadata(pathname);
