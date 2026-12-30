@@ -14,6 +14,7 @@
     "@ffmpeg/core": "^0.13.0",
     "@ffmpeg/ffmpeg": "^0.13.0",
     "@fontsource/instrument-serif": "^6.0.0",
+    "@jsquash/resize": "^2.1.1",
     "@paper-design/shaders-react": "^0.0.76",
     "@pdf-lib/fontkit": "^1.1.1",
     "dejavu-fonts-ttf": "^2.37.3",

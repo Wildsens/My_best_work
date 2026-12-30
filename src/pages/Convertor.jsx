@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, FileImage, FileText, Film, Files, FileAudio, LockKeyhole, Plus, X, Sheet } from 'lucide-react';
+import { ArrowRight, Download, FileImage, FileText, Film, Files, FileAudio, LockKeyhole, Plus, X, Sheet, Maximize2 } from 'lucide-react';
+import { canScale, scaleSize } from '../converter/upscale';
+import { CompareImage, UpscaleSettings } from './Upscale';
 import { SiteFooter, SiteHeader } from '../SiteChrome';
 import { archive, download, outputNames, size } from '../convertImages';
 import { audioFormats, videoFormats, convertFile, examples, extension, kinds, kindOf, label, optionsFor, outputs, resultNames } from '../converter/files';
 import sample from '../IMAGES/Convertor.webp';
 import './Convertor.css';
 
-const icons = { video: Film, audio: FileAudio, image: FileImage, document: FileText, table: Sheet, other: Files };
+const icons = { video: Film, audio: FileAudio, image: FileImage, document: FileText, table: Sheet, other: Files, upscale: Maximize2 };
 const hints = {
+  upscale: 'Enlarge images and videos up to 4×',
   video: 'MP4, MOV, MKV, WebM, AVI and more',
   audio: 'MP3, WAV, FLAC, AAC, M4A, OGG and more',
   image: 'JPG, PNG, WebP, SVG, AVIF, GIF and more',
@@ -17,7 +20,7 @@ const hints = {
   other: 'ZIP, GZIP or Base64 for any file type',
 };
 
-function Preview({ item }) {
+function Preview({ item, onSize }) {
   const [url, setUrl] = useState('');
   const [failed, setFailed] = useState(false);
   const file = item.result?.blob ?? item.file;
@@ -31,8 +34,10 @@ function Preview({ item }) {
     return () => URL.revokeObjectURL(src);
   }, [file]);
   const props = { src: url, onError: () => setFailed(true) };
-  if (!failed && url && kind === 'image') return <img {...props} alt="Selected image" />;
-  if (!failed && url && kind === 'video') return <video {...props} controls playsInline preload="metadata" />;
+  if (!failed && url && kind === 'image') return <img {...props} alt="Selected image"
+    onLoad={({target}) => !item.result && onSize({file, width:target.naturalWidth, height:target.naturalHeight})} />;
+  if (!failed && url && kind === 'video') return <video {...props} controls playsInline preload="metadata"
+    onLoadedMetadata={({target}) => !item.result && onSize({file, width:target.videoWidth, height:target.videoHeight})} />;
   return <div className="cv-preview">
     <Icon className="cv-icon" size={52} strokeWidth={1.3} />
     <strong>{name}</strong>
@@ -58,8 +63,13 @@ function description(name, format) {
   return 'Aspect ratio is preserved. Animated images export as stills.';
 }
 
-function Settings({ name, settings, change, busy }) {
+function Settings({ name, settings, change, busy, source }) {
   const { format, quality, limit, background, kind, height, bitrate } = settings;
+  if (kind === 'upscale') return <fieldset disabled={busy} className="cv-settings">
+    <UpscaleSettings settings={settings} change={change} />
+    <p className="cv-upscale-hint">Images start as PNG and videos as MP4. You can change the format after choosing a file.</p>
+  </fieldset>;
+  const enlarged = canScale(settings) && settings.scale > 1;
   const choices = outputs(name);
   const image = kind === 'image' && ['jpg','png','webp','pdf'].includes(format);
   const video = ['mp4','webm','mov','mkv'].includes(format);
@@ -80,6 +90,7 @@ function Settings({ name, settings, change, busy }) {
           </button>
         ))}
       </div>
+      {canScale(settings) && <UpscaleSettings settings={settings} change={change} source={source} />}
       {image && ['jpg','webp'].includes(format) && (
         <label className="cv-quality">Quality <span>{quality}%</span>
           <input type="range" min="1" max="100" value={quality} onChange={e => change({ quality: Number(e.target.value) })} />
@@ -88,13 +99,13 @@ function Settings({ name, settings, change, busy }) {
       {image && format === 'jpg' && <label className="cv-color">Fill transparent areas
         <input type="color" value={background} onChange={e => change({ background: e.target.value })} />
       </label>}
-      {image && <label>Longest side
+      {image && !enlarged && <label>Longest side
         <select value={limit} onChange={e => change({ limit: Number(e.target.value) })}>
           <option value="0">Original size</option>
           {[3840, 2560, 1920, 1280, 1024, 800, 512, 256].map(n => <option key={n} value={n}>Up to {n} px</option>)}
         </select>
       </label>}
-      {video && <label>Video resolution
+      {video && !enlarged && <label>Video resolution
         <select value={height} onChange={e => change({height:Number(e.target.value)})}>
           <option value="0">Original size</option>
           {[1080,720,480,360].map(n => <option key={n} value={n}>Up to {n}p</option>)}
@@ -118,10 +129,14 @@ export default function Convertor() {
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState('');
   const [notice, setNotice] = useState('');
+  const [measured, setMeasured] = useState(null);
   const [preset, setPreset] = useState(() => optionsFor(examples.video));
   const current = items[active];
   const settings = current?.settings ?? preset;
   const { kind, format } = settings;
+  const source = measured && measured.file === current?.file ? measured : null;
+  const enlarged = kind === 'upscale' || (canScale(settings) && settings.scale > 1);
+  const tooLarge = enlarged && source && !scaleSize(source.width, source.height, settings.scale, kind === 'video').valid;
   const Icon = icons[kind];
   const ready = items.filter(i => i.result).map(i => i.result);
   const pending = items.some(i => !i.result && !i.error);
@@ -145,10 +160,20 @@ export default function Convertor() {
       } else if (next.length >= 20 || bytes + file.size > 100 * 1024 ** 2) {
         issues.add('Batch limit reached. Extra files skipped.');
       } else {
-        bytes += file.size;
         const defaults = optionsFor(file.name);
+        if (settings.kind === 'upscale' && !canScale(defaults)) {
+          issues.add('Choose images or videos for upscaling.');
+          continue;
+        }
+        bytes += file.size;
         const compatible = (settings.kind === defaults.kind || (!current && settings.kind === 'other')) && outputs(file.name).includes(format);
-        next.push({ file, settings: compatible ? { ...settings, kind: defaults.kind } : defaults });
+        const options = compatible ? { ...settings, kind: defaults.kind } : defaults;
+        if (settings.kind === 'upscale' || (enlarged && canScale(options))) {
+          options.scale = settings.scale;
+          options.pixelArt = settings.pixelArt;
+          if (!compatible && options.kind === 'image') options.format = 'png';
+        }
+        next.push({ file, settings: options });
       }
     }
     if (next.length > items.length) {
@@ -231,7 +256,7 @@ export default function Convertor() {
       const files = flat ? items.map((item, i) => ({name: names[i], blob: item.file})) : ready;
       download(await archive(files), 'Wildsen-files.zip');
     }
-    catch { setNotice('Could not create the ZIP. Download each image separately.'); }
+    catch { setNotice('Could not create the ZIP. Download each file separately.'); }
     finally { setBusy(''); }
   }
 
@@ -249,22 +274,28 @@ export default function Convertor() {
           {!current && <div className="cv-kinds" role="group" aria-label="Conversion presets">
             {Object.entries(kinds).map(([key, title]) => {
               const Symbol = icons[key];
-              return <button key={key} type="button" aria-pressed={kind === key} onClick={() => setPreset(optionsFor(examples[key]))}>
+              return <button key={key} type="button" aria-pressed={kind === key} onClick={() => { setPreset(optionsFor(examples[key])); setNotice(''); }}>
                 <Symbol size={17} /> {title}
               </button>;
             })}
+            <button type="button" className="cv-upscale-tab" aria-pressed={kind === 'upscale'}
+              onClick={() => { setPreset({ kind:'upscale', scale:2, pixelArt:false }); setNotice(''); }}>
+              <Maximize2 size={17} /> Upscale
+            </button>
           </div>}
           <div className="cv-grid">
             <section className="cv-source" aria-label="Source files">
               <input type="file" ref={picker} hidden multiple disabled={!!busy}
-
+                accept={kind === 'upscale' ? 'image/*,video/*' : undefined}
                 onChange={e => { add(e.target.files); e.target.value = ''; }} />
               <div className={'cv-drop' + (drag ? ' dragging' : '') + (current ? ' loaded' : '')}
                 onDragOver={e => { e.preventDefault(); if (!busy) setDrag(true); }}
                 onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDrag(false); }}
                 onDrop={e => { e.preventDefault(); setDrag(false); add(e.dataTransfer.files); }}>
                 {current ? <>
-                  <Preview item={current} />
+                  {enlarged && kind === 'image' && current.result
+                    ? <CompareImage item={current} />
+                    : <Preview item={current} onSize={setMeasured} />}
                   <button className="cv-add" type="button" disabled={!!busy} onClick={() => picker.current.click()}>
                     <Plus size={17} /> Add files
                   </button>
@@ -275,7 +306,7 @@ export default function Convertor() {
                     ))}
                   </svg>
                   <Icon className="cv-icon" size={46} strokeWidth={1.25} />
-                  <h2>Drop files here</h2>
+                  <h2>{kind === 'upscale' ? 'Drop an image or video' : 'Drop files here'}</h2>
                   <p>{hints[kind]}</p>
                   <button type="button" className="cv-pick" disabled={!!busy} onClick={() => picker.current.click()}>Choose files</button>
                   <button type="button" className="cv-example" disabled={!!busy} onClick={example}>Try a sample image</button>
@@ -291,7 +322,7 @@ export default function Convertor() {
                 {items.map(({ file, result, error, settings: output }, index) => (
                   <li key={index} className={active === index ? 'selected' : ''}>
                     <button className="cv-file" type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
-                      <span className="cv-ext">{label(output.format)}</span>
+                      <span className="cv-ext">{canScale(output) && output.scale > 1 && output.scale + '× '}{label(output.format)}</span>
                       <span><strong>{result?.name ?? file.name}</strong>
                         {error ? <small role="alert">{error}</small> :
                           <small>{size(file.size)} {result && `→ ${size(result.blob.size)}`} {result?.width && `· ${result.width} × ${result.height}`}</small>}
@@ -310,13 +341,13 @@ export default function Convertor() {
                   {items.map(({file},i) => <option value={i} key={i}>{i+1}. {file.name}</option>)}
                 </select>}
               </div>}
-              <Settings name={current?.file.name ?? examples[kind]} settings={settings} change={change} busy={!!busy} />
+              <Settings name={current?.file.name ?? examples[kind]} settings={settings} change={change} busy={!!busy} source={source} />
               {items.filter(i => i.settings.kind === kind && outputs(i.file.name).includes(format)).length > 1 &&
                 <button className="cv-apply" type="button" disabled={!!busy} onClick={() => change({},true)}>Apply to all compatible files of this type</button>}
               {notice && <p role="alert">{notice}</p>}
-              <button type="button" className="cv-action" disabled={!current || !!busy} onClick={canSave ? save : convert}>
+              <button type="button" className="cv-action" disabled={!current || !!busy || (!!tooLarge && !canSave)} onClick={canSave ? save : convert}>
                 <span aria-live="polite">{busy || (canSave ? ready.length === 1 ? 'Download file' : `Download ZIP (${ready.length})`
-                  : items.length > 1 ? 'Convert files' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
+                  : items.length > 1 ? 'Convert files' : enlarged ? 'Upscale ' + settings.scale + '×' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
                 {canSave ? <Download size={19} /> : <ArrowRight size={19} />}
               </button>
               {busy && job.current && <button type="button" className="cv-cancel" onClick={() => { cancel(); setBusy(''); setNotice('Conversion stopped.'); }}>Cancel</button>}
@@ -324,6 +355,7 @@ export default function Convertor() {
           </div>
           <details className="cv-info">
             <summary>Supported conversions &amp; limits</summary>
+            <p>Upscale by 2×, 3× or 4× per side. Images support up to 32 megapixels and 16,384 px per side. Video supports up to 4K (4096 × 2160 pixels or equivalent, 4096 px per side). Upscaling uses local resampling and cannot recover missing details.</p>
             <p>Choose any file. Select each item in a batch to change its output. For other file types, use ZIP, GZIP or Base64 to keep the original contents.</p>
             <p>Video and audio load a 35 MB engine on first use. Large files can take time or exceed your device’s memory. Video to GIF exports up to 12 seconds. Animated images converted to still formats keep one frame.</p>
             <p>Documents up to 20 MB export text only. PDF image export uses page one. Tables use the first worksheet and export values as text. Password-protected files and OCR are unsupported.</p>

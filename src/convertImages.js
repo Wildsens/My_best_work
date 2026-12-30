@@ -1,4 +1,5 @@
 import { zipSync } from 'fflate';
+import { imageWorker, scaleSize } from './converter/upscale.js';
 
 export const formats = { webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png' };
 export const inputs = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'bmp'];
@@ -28,7 +29,7 @@ export function dimensions(width, height, limit) {
   return [width, height].map(side => Math.max(1, Math.round(side * scale)));
 }
 
-export async function convertImage(file, { format, quality, limit, background }) {
+export async function convertImage(file, { format, quality, limit, background, scale = 1, pixelArt }, signal) {
   const source = URL.createObjectURL(file);
   const img = new Image();
   const canvas = document.createElement('canvas');
@@ -36,8 +37,9 @@ export async function convertImage(file, { format, quality, limit, background })
     img.src = source;
     try { await img.decode(); }
     catch { throw new Error('Cannot open this image. Check the file or try another format.'); }
-    const [width, height] = dimensions(img.naturalWidth, img.naturalHeight, limit);
-    if (width * height > 32000000 || Math.max(width, height) > 16384) {
+    const sourceSize = dimensions(img.naturalWidth, img.naturalHeight, scale > 1 ? 0 : limit);
+    const { width, height, valid } = scaleSize(...sourceSize, scale);
+    if (!valid) {
       throw new Error('Output too large. Choose a smaller size.');
     }
     canvas.width = width;
@@ -48,8 +50,15 @@ export async function convertImage(file, { format, quality, limit, background })
       ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
     }
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, 0, 0, width, height);
+    if (scale > 1 && !pixelArt) {
+      ctx.drawImage(img, 0, 0);
+      const pixels = ctx.getImageData(0, 0, ...sourceSize);
+      ctx.putImageData(await imageWorker(pixels, width, height, signal), 0, 0);
+    } else {
+      ctx.imageSmoothingEnabled = !(scale > 1 && pixelArt);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, width, height);
+    }
     const blob = await new Promise(resolve => canvas.toBlob(resolve, formats[format], quality / 100));
     if (!blob) throw new Error('Export failed. Choose a smaller size.');
     if (blob.type !== formats[format]) throw new Error('This browser cannot export ' + format.toUpperCase() + '. Try PNG or JPG.');

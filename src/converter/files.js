@@ -1,4 +1,5 @@
 import { convertImage, inputs, archive, outputNames } from '../convertImages.js';
+import { canScale } from './upscale.js';
 
 const documents = ['txt','md','markdown','log','docx','odt','pptx','pdf','xml','yaml','yml','srt','vtt','html','htm','css','js','rtf'];
 export const audioFormats = ['mp3','wav','m4a','flac','ogg','opus','aac'];
@@ -39,12 +40,14 @@ export const labels = { webp: 'WebP', webm: 'WebM', b64: 'Base64', gz: 'GZIP', u
 export const label = format => labels[format] ?? format.toUpperCase();
 export function optionsFor(name) {
   const kind = kindOf(name);
-  return { kind, format: outputs(name)[0], height: 0, bitrate: 192, quality: 85, limit: 0, background: '#ffffff' };
+  return { kind, format: outputs(name)[0], height: 0, bitrate: 192, quality: 85, limit: 0, background: '#ffffff', scale: 1, pixelArt: false };
 }
 
 export function resultNames(items) {
-  const names = items.map(({file, settings: { format }}) => {
+  const names = items.map(({file, settings}) => {
+    const { format, scale } = settings;
     const base = file.name.replace(/\.[^.]+$/, '') || 'file';
+    if (canScale(settings) && scale > 1) return base + '-' + scale + 'x.' + format;
     if (format === 'unpack') return base;
     return (['zip','gz','b64'].includes(format) ? file.name : base) + '.' + format;
   });
@@ -96,10 +99,11 @@ export async function convertFile({file, settings}, batch, report) {
     const { createMediaSession } = await import('./mediaBrowser.js');
     signal.throwIfAborted();
     batch.media ??= createMediaSession();
-    return { blob: await batch.media.run(file, settings, report, signal) };
+    return batch.media.run(file, canScale(settings) ? settings : { ...settings, scale: 1 }, report, signal);
   }
   if (kind === 'image') {
-    const result = await convertImage(file, format === 'pdf' ? { ...settings, format: 'png' } : settings);
+    if (canScale(settings) && settings.scale > 1) report('Upscaling ' + settings.scale + '×…');
+    const result = await convertImage(file, format === 'pdf' ? { ...settings, format: 'png', scale: 1 } : settings, signal);
     if (format === 'pdf') result.blob = await (await import('./pdf.js')).toPDF(result.blob);
     return result;
   }

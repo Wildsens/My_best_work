@@ -3,7 +3,30 @@ import assert from 'node:assert/strict';
 import { unzipSync, strFromU8 } from 'fflate';
 import { table } from '../src/converter/data.js';
 import { convertFile, optionsFor, outputs, resultNames } from '../src/converter/files.js';
-import { mediaSession } from '../src/converter/media.js';
+import { mediaArgs, mediaSession } from '../src/converter/media.js';
+import { canScale, scaleSize } from '../src/converter/upscale.js';
+
+test('upscaling respects image and video limits, orientation and even video dimensions', () => {
+  assert.deepEqual(scaleSize(1092,835,4), {width:4368, height:3340, valid:true});
+  assert.deepEqual(scaleSize(301,501,3,true), {width:904, height:1504, valid:true});
+  assert.equal(scaleSize(2160,3840,2,true).valid, false);
+  assert.equal(scaleSize(1080,1920,2,true).valid, true);
+  assert.equal(scaleSize(2184,1670,4).valid, false);
+  assert.equal(scaleSize(50,50,5).valid, false);
+});
+
+test('upscale filenames and filters match the selected output', () => {
+  const clip = item(new File(['source'],'clip.mov'),'mp4');
+  clip.settings.scale = 2;
+  assert.equal(canScale(clip.settings),true);
+  assert.deepEqual(resultNames([clip,clip]), ['clip-2x.mp4','clip-2x-2.mp4']);
+  assert.match(mediaArgs(clip.settings).join(' '), /scale=iw\*2:ih\*2:flags=lanczos/);
+  assert.match(mediaArgs({...clip.settings,pixelArt:true}).join(' '), /flags=neighbor/);
+  clip.settings.format = 'mp3';
+  assert.equal(canScale(clip.settings),false);
+  assert.deepEqual(resultNames([clip]),['clip.mp3']);
+  assert.ok(!mediaArgs(clip.settings).includes('-vf'));
+});
 
 function item(file, format) {
   return { file, settings: { ...optionsFor(file.name), format } };
@@ -47,7 +70,7 @@ test('media worker transcodes a short silent WAV to FLAC', async () => {
   const file = new File([header,Buffer.alloc(8000)],'silence.wav');
   const worker = mediaSession();
   try {
-    const blob = await worker.run(file,{ format:'flac' },()=>{}, new AbortController().signal);
+    const { blob } = await worker.run(file,{ format:'flac' },()=>{}, new AbortController().signal);
     assert.equal(await blob.slice(0,4).text(), 'fLaC');
   } finally { worker.close(); }
 });

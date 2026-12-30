@@ -9,7 +9,7 @@ export const pageMetadata = {
   },
   '/convertor': {
     title: 'File Convertor | WILDSEN',
-    description: 'Convert video, audio, images, documents and spreadsheets in your browser. Extract audio, resize files and download a ZIP archive.',
+    description: 'Upscale images and video up to 4×. Convert video, audio, images, documents and spreadsheets in your browser.',
   },
   '/work/designs': {
     title: 'Designs | WILDSEN',

@@ -123,6 +123,37 @@
 }
 .cv-kinds button:is(:hover,[aria-pressed=true]) { color: var(--accent); border-color: var(--accent); }
 .cv-kinds button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.cv-kinds .cv-upscale-tab { color: var(--accent); margin-left: auto; }
+.cv-scale { margin-bottom: 1.1rem; }
+.cv-scale-title { display: flex; align-items: baseline; gap: .5rem; justify-content: space-between; flex-wrap: wrap; }
+.cv-scale-title small { color: var(--soft); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.cv-scale-title b { font-weight: 550; color: var(--accent); }
+.cv-scale .cv-formats { margin-bottom: 1rem; }
+.cv .cv-upscale-hint { border-top: 1px solid var(--line); padding-top: 1rem; }
+.cv-compare, .cv-layer, .cv-compare input { position: absolute; inset: 0; }
+.cv-layer { display: grid; place-items: center; overflow: hidden; grid-template: 100% / 100%; }
+.cv-layer + .cv-layer {
+  background: repeating-conic-gradient(var(--surface) 0 25%, var(--night) 0 50%) 0 0 / 24px 24px;
+  clip-path: inset(0 0 0 var(--split));
+}
+.cv-compare input { width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
+.cv-compare:focus-within { outline: 2px solid var(--accent); outline-offset: -3px; }
+.cv-divider {
+  position: absolute; top: 0; bottom: 0; left: var(--split);
+  display: grid; place-items: center; width: 2px; background: #fff; box-shadow: 0 0 3px #1119;
+}
+.cv-divider svg {
+  position: absolute; background: var(--text); color: var(--night);
+  width: 34px; height: 34px; padding: 5px; border-radius: 50%; box-shadow: 0 1px 5px #0003;
+}
+.cv-before, .cv-after, .cv-compare .cv-zoom {
+  position: absolute; background: #101010dd; color: white; padding: .45rem .8rem;
+  bottom: .85rem; font-size: .8rem; border-radius: 2rem;
+}
+.cv-before, .cv-after { pointer-events: none; }
+.cv-before { left: .85rem; }
+.cv-after { right: .85rem; }
+.cv-compare .cv-zoom { top: .85rem; bottom: auto; left: .85rem; }
 .cv-heading { margin-top: .45rem; margin-bottom: 2rem; }
 .cv-heading h1 { font-size: clamp(3.1rem,6.4vw,6.75rem); }
 .cv .cv-panel { padding-block: 1.5rem; min-width: 0; }
@@ -148,6 +179,7 @@
   .cv-kinds { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; margin-bottom: .9rem; }
   .cv-kinds button { padding: .3rem; font-size: clamp(.75rem, 3vw, .95rem); gap: .33rem; }
   .cv-kinds svg { width: 1rem; }
+  .cv-kinds .cv-upscale-tab { grid-column: 1/-1; margin-left: 0; }
   .cv-heading { margin-bottom: 1.7rem; }
   .cv { padding-top: 0; }
   .cv-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
