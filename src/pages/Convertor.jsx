@@ -1,72 +1,138 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, FileImage, ImagePlus, LockKeyhole, Plus, X } from 'lucide-react';
+import { ArrowRight, Download, FileImage, FileText, Film, Files, FileAudio, LockKeyhole, Plus, X, Sheet } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '../SiteChrome';
-import { archive, convertImage, download, formats, inputs, outputNames, size } from '../convertImages';
+import { archive, download, outputNames, size } from '../convertImages';
+import { audioFormats, videoFormats, convertFile, examples, extension, kinds, kindOf, label, optionsFor, outputs, resultNames } from '../converter/files';
 import sample from '../IMAGES/Convertor.webp';
 import './Convertor.css';
 
-function Preview({ file }) {
+const icons = { video: Film, audio: FileAudio, image: FileImage, document: FileText, table: Sheet, other: Files };
+const hints = {
+  video: 'MP4, MOV, MKV, WebM, AVI and more',
+  audio: 'MP3, WAV, FLAC, AAC, M4A, OGG and more',
+  image: 'JPG, PNG, WebP, SVG, AVIF, GIF and more',
+  document: 'PDF, DOCX, PPTX, ODT, TXT or Markdown',
+  table: 'CSV, TSV, JSON or XLSX',
+  other: 'ZIP, GZIP or Base64 for any file type',
+};
+
+function Preview({ item }) {
   const [url, setUrl] = useState('');
   const [failed, setFailed] = useState(false);
+  const file = item.result?.blob ?? item.file;
+  const name = item.result?.name ?? file.name;
+  const kind = kindOf(name);
+  const Icon = icons[kind];
   useEffect(() => {
     const src = URL.createObjectURL(file);
     setUrl(src);
     setFailed(false);
     return () => URL.revokeObjectURL(src);
   }, [file]);
-  return failed ? <p>Preview unavailable</p> : url && <img src={url} alt="Selected image" onError={() => setFailed(true)} />;
+  const props = { src: url, onError: () => setFailed(true) };
+  if (!failed && url && kind === 'image') return <img {...props} alt="Selected image" />;
+  if (!failed && url && kind === 'video') return <video {...props} controls playsInline preload="metadata" />;
+  return <div className="cv-preview">
+    <Icon className="cv-icon" size={52} strokeWidth={1.3} />
+    <strong>{name}</strong>
+    <p>{size(file.size)}{failed && ' · Preview unavailable'}</p>
+    {kind === 'audio' && !failed && url && <audio {...props} controls preload="metadata" />}
+  </div>;
 }
 
-function Settings({ settings, change, busy }) {
-  const { format, quality, limit, background } = settings;
+function description(name, format) {
+  const ext = extension(name);
+  if (format === 'zip') return 'Package the original file in a ZIP archive.';
+  if (format === 'gz') return 'Compress the original file with GZIP.';
+  if (format === 'b64') return 'Encode the file as Base64 text. Add the .b64 file here to restore it.';
+  if (format === 'unpack') return 'Restore the original bytes. Only open files from sources you trust.';
+  if (format === 'gif') return 'Animated GIF · first 12 seconds, up to 640 px wide, without sound.';
+  if (audioFormats.includes(format)) return kindOf(name) === 'video' ? 'Extract the first audio track, without video.' :
+    ['flac','wav'].includes(format) ? 'Lossless encoding preserves the available audio quality.' : 'Stereo audio. Higher bitrates produce larger files.';
+  if (videoFormats.includes(format)) return format === 'webm' ? 'VP8 video with Opus audio.' : 'H.264 video with AAC audio when available.';
+  if (ext === 'pdf' && ['jpg','png'].includes(format)) return 'Export the first page as an image.';
+  if (kindOf(name) === 'document') return 'Text only. Layout, embedded images and scanned text are not preserved.';
+  if (kindOf(name) === 'table') return ext === 'xlsx' ? 'First worksheet only. Exports stored values without styles.' :
+    ext === 'json' ? 'Use a JSON array of objects or rows.' : 'Use a header row. Table values are exported as text.';
+  return 'Aspect ratio is preserved. Animated images export as stills.';
+}
+
+function Settings({ name, settings, change, busy }) {
+  const { format, quality, limit, background, kind, height, bitrate } = settings;
+  const choices = outputs(name);
+  const image = kind === 'image' && ['jpg','png','webp','pdf'].includes(format);
+  const video = ['mp4','webm','mov','mkv'].includes(format);
+  const audio = audioFormats.includes(format);
+  const quick = kind === 'video' ? ['mp4','webm','mp3'] : choices.slice(0,3);
   return (
     <fieldset disabled={busy} className="cv-settings">
       <legend className="sr-only">Conversion settings</legend>
-      <span>Output format</span>
-      <div className="cv-formats" role="group" aria-label="Output format">
-        {Object.keys(formats).map(ext => (
+      <label>Output format
+        <select value={format} onChange={e => change({format:e.target.value})}>
+          {choices.map(ext => <option value={ext} key={ext}>{label(ext)}{kind === 'video' && audioFormats.includes(ext) ? ' · Audio only' : ''}</option>)}
+        </select>
+      </label>
+      <div className="cv-formats" role="group" aria-label="Quick formats">
+        {quick.map(ext => (
           <button key={ext} type="button" aria-pressed={format === ext} onClick={() => change({ format: ext })}>
-            {ext === 'webp' ? 'WebP' : ext.toUpperCase()}
+            {label(ext)}
           </button>
         ))}
       </div>
-      {format === 'png' ? <p>Lossless PNG preserves transparency.</p> : (
+      {image && ['jpg','webp'].includes(format) && (
         <label className="cv-quality">Quality <span>{quality}%</span>
           <input type="range" min="1" max="100" value={quality} onChange={e => change({ quality: Number(e.target.value) })} />
         </label>
       )}
-      {format === 'jpg' && <label className="cv-color">Fill transparent areas
+      {image && format === 'jpg' && <label className="cv-color">Fill transparent areas
         <input type="color" value={background} onChange={e => change({ background: e.target.value })} />
       </label>}
-      <label>Longest side
+      {image && <label>Longest side
         <select value={limit} onChange={e => change({ limit: Number(e.target.value) })}>
           <option value="0">Original size</option>
           {[3840, 2560, 1920, 1280, 1024, 800, 512, 256].map(n => <option key={n} value={n}>Up to {n} px</option>)}
         </select>
-      </label>
-      <p>Proportions stay the same. Smaller images keep their original size.</p>
+      </label>}
+      {video && <label>Video resolution
+        <select value={height} onChange={e => change({height:Number(e.target.value)})}>
+          <option value="0">Original size</option>
+          {[1080,720,480,360].map(n => <option key={n} value={n}>Up to {n}p</option>)}
+        </select>
+      </label>}
+      {audio && !['wav','flac'].includes(format) && <label>Audio bitrate
+        <select value={bitrate} onChange={e => change({bitrate:Number(e.target.value)})}>
+          {[96,128,192,256,320].map(n => <option key={n} value={n}>{n} kbps</option>)}
+        </select>
+      </label>}
+      <p>{description(name, format)}</p>
     </fieldset>
   );
 }
 
 export default function Convertor() {
   const picker = useRef(null);
-  const stopped = useRef(false);
+  const job = useRef(null);
   const [items, setItems] = useState([]);
   const [active, setActive] = useState(0);
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState('');
   const [notice, setNotice] = useState('');
-  const [settings, setSettings] = useState({ format: 'webp', quality: 85, limit: 0, background: '#ffffff' });
+  const [preset, setPreset] = useState(() => optionsFor(examples.video));
   const current = items[active];
+  const settings = current?.settings ?? preset;
+  const { kind, format } = settings;
+  const Icon = icons[kind];
   const ready = items.filter(i => i.result).map(i => i.result);
   const pending = items.some(i => !i.result && !i.error);
 
-  useEffect(() => {
-    stopped.current = false;
-    return () => { stopped.current = true; };
-  }, []);
+  function cancel() {
+    const batch = job.current;
+    job.current = null;
+    batch?.controller.abort();
+    batch?.media?.close();
+  }
+  useEffect(() => cancel, []);
 
   function add(files) {
     if (busy) return;
@@ -74,15 +140,15 @@ export default function Convertor() {
     let bytes = items.reduce((total, i) => total + i.file.size, 0);
     const issues = new Set();
     for (const file of files) {
-      if (!inputs.includes(file.name.toLowerCase().split('.').pop())) {
-        issues.add('Unsupported files skipped.');
-      } else if (!file.size) {
+      if (!file.size) {
         issues.add('Empty files skipped.');
       } else if (next.length >= 20 || bytes + file.size > 100 * 1024 ** 2) {
         issues.add('Batch limit reached. Extra files skipped.');
       } else {
         bytes += file.size;
-        next.push({ file });
+        const defaults = optionsFor(file.name);
+        const compatible = (settings.kind === defaults.kind || (!current && settings.kind === 'other')) && outputs(file.name).includes(format);
+        next.push({ file, settings: compatible ? { ...settings, kind: defaults.kind } : defaults });
       }
     }
     if (next.length > items.length) {
@@ -112,36 +178,59 @@ export default function Convertor() {
     setNotice('');
   }
 
-  function change(patch) {
-    setSettings({ ...settings, ...patch });
-    setItems(items.map(({ file }) => ({ file })));
+  function change(patch, all = false) {
+    const options = { ...settings, ...patch };
+    if (!current) setPreset(options);
+    else setItems(items.map((item, i) =>
+      (i === active || (all && item.settings.kind === kind && outputs(item.file.name).includes(options.format)))
+        ? { file: item.file, settings: options } : item));
     setNotice('');
   }
 
   async function convert() {
-    const names = outputNames(items.map(item => item.file), settings.format);
+    const batch = { controller: new AbortController() };
+    job.current = batch;
+    const names = resultNames(items);
     const next = [...items];
     setNotice('');
-    for (const [index, item] of items.entries()) {
-      if (stopped.current) return;
-      setBusy(`Converting ${index + 1} of ${items.length}…`);
-      try {
-        const result = await convertImage(item.file, settings);
-        next[index] = { file: item.file, result: { ...result, name: names[index] } };
-      } catch (err) {
-        next[index] = { file: item.file, error: err.message };
+    try {
+      for (const [index, item] of items.entries()) {
+        const report = stage => {
+          if (job.current === batch) setBusy((items.length > 1 ? (index+1) + '/' + items.length + ' · ' : '') + stage);
+        };
+        if (item.result && item.result.name === names[index]) continue;
+        report('Converting…');
+        try {
+          const result = await convertFile(item, batch, report);
+          next[index] = { ...item, error: '', result: { ...result, name: names[index] } };
+        } catch (err) {
+          next[index] = { file: item.file, settings: item.settings,
+            error: err.message || 'Could not read the file. Try another format.' };
+        }
+        if (batch.controller.signal.aborted) return;
+        setItems([...next]);
       }
-      setItems([...next]);
+      const failures = next.filter(i => i.error);
+      if (failures.length) setNotice(failures.length + ' failed. ' + failures[0].error);
+    } finally {
+      if (job.current === batch) {
+        batch.media?.close();
+        job.current = null;
+        setBusy('');
+      }
     }
-    const first = next.findIndex(item => item.result);
-    if (first !== -1 && !next[active].result) setActive(first);
-    setBusy('');
   }
 
   async function save() {
     if (ready.length === 1) return download(ready[0].blob, ready[0].name);
     setBusy('Packing ZIP…');
-    try { download(await archive(ready), 'Wildsen-images.zip'); }
+    try {
+      // When every target is ZIP, bundle originals together instead of nesting archives.
+      const flat = items.every(item => item.settings.format === 'zip' && item.result);
+      const names = flat && outputNames(items.map(item => item.file));
+      const files = flat ? items.map((item, i) => ({name: names[i], blob: item.file})) : ready;
+      download(await archive(files), 'Wildsen-files.zip');
+    }
     catch { setNotice('Could not create the ZIP. Download each image separately.'); }
     finally { setBusy(''); }
   }
@@ -154,20 +243,28 @@ export default function Convertor() {
         <div className="shell">
           <Link className="back-link" to="/work/programs">← Programs &amp; Scripts</Link>
           <header className="cv-heading">
-            <h1>Image <em>Convertor</em></h1>
+            <h1>File <em>Convertor</em></h1>
             <span><LockKeyhole size={15} /> Files stay on your device</span>
           </header>
+          {!current && <div className="cv-kinds" role="group" aria-label="Conversion presets">
+            {Object.entries(kinds).map(([key, title]) => {
+              const Symbol = icons[key];
+              return <button key={key} type="button" aria-pressed={kind === key} onClick={() => setPreset(optionsFor(examples[key]))}>
+                <Symbol size={17} /> {title}
+              </button>;
+            })}
+          </div>}
           <div className="cv-grid">
-            <section className="cv-source" aria-label="Source images">
+            <section className="cv-source" aria-label="Source files">
               <input type="file" ref={picker} hidden multiple disabled={!!busy}
-                accept={inputs.map(ext => '.' + ext).join(',')}
+
                 onChange={e => { add(e.target.files); e.target.value = ''; }} />
               <div className={'cv-drop' + (drag ? ' dragging' : '') + (current ? ' loaded' : '')}
                 onDragOver={e => { e.preventDefault(); if (!busy) setDrag(true); }}
                 onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDrag(false); }}
                 onDrop={e => { e.preventDefault(); setDrag(false); add(e.dataTransfer.files); }}>
                 {current ? <>
-                  <Preview file={current.result?.blob ?? current.file} />
+                  <Preview item={current} />
                   <button className="cv-add" type="button" disabled={!!busy} onClick={() => picker.current.click()}>
                     <Plus size={17} /> Add files
                   </button>
@@ -177,27 +274,27 @@ export default function Convertor() {
                       <path key={n} d={`M-20 ${130 + n * 10} C120 ${525 - n * 4}, 510 ${540 - n * 3}, 720 ${120 + n * 11}`} />
                     ))}
                   </svg>
-                  <ImagePlus className="cv-icon" size={46} strokeWidth={1.25} />
-                  <h2>Drop images here</h2>
-                  <p>JPG, PNG, WebP, AVIF, GIF or BMP</p>
-                  <button type="button" className="cv-pick" disabled={!!busy} onClick={() => picker.current.click()}>Choose images</button>
-                  <button type="button" className="cv-example" disabled={!!busy} onClick={example}>Try a sample</button>
+                  <Icon className="cv-icon" size={46} strokeWidth={1.25} />
+                  <h2>Drop files here</h2>
+                  <p>{hints[kind]}</p>
+                  <button type="button" className="cv-pick" disabled={!!busy} onClick={() => picker.current.click()}>Choose files</button>
+                  <button type="button" className="cv-example" disabled={!!busy} onClick={example}>Try a sample image</button>
                 </>}
               </div>
               <div className="cv-notes">
                 <span>{items.length ? `${items.length} / 20 files` : 'Up to 20 files · 100 MB total'}</span>
                 {current ? <button type="button" disabled={!!busy} onClick={() => { setItems([]); setActive(0); setNotice(''); }}>Clear all</button>
-                  : <span>Animated images export as stills</span>}
+                  : <span>File type detected automatically</span>}
               </div>
-              {notice && <p role="alert">{notice}</p>}
+
               <ul className="cv-files">
-                {items.map(({ file, result, error }, index) => (
+                {items.map(({ file, result, error, settings: output }, index) => (
                   <li key={index} className={active === index ? 'selected' : ''}>
                     <button className="cv-file" type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
-                      <FileImage size={20} />
+                      <span className="cv-ext">{label(output.format)}</span>
                       <span><strong>{result?.name ?? file.name}</strong>
                         {error ? <small role="alert">{error}</small> :
-                          <small>{size(file.size)} {result && `→ ${size(result.blob.size)} · ${result.width} × ${result.height}`}</small>}
+                          <small>{size(file.size)} {result && `→ ${size(result.blob.size)}`} {result?.width && `· ${result.width} × ${result.height}`}</small>}
                       </span>
                     </button>
                     {result && <button type="button" aria-label={'Download ' + result.name} onClick={() => download(result.blob, result.name)}><Download size={18} /></button>}
@@ -207,14 +304,31 @@ export default function Convertor() {
               </ul>
             </section>
             <section className="cv-panel" aria-label="Output">
-              <Settings settings={settings} change={change} busy={!!busy} />
+              {current && <div className="cv-current">
+                <Icon size={20} /><strong title={current.file.name}>{current.file.name}</strong>
+                {items.length > 1 && <select aria-label="Selected file" value={active} onChange={e => setActive(Number(e.target.value))}>
+                  {items.map(({file},i) => <option value={i} key={i}>{i+1}. {file.name}</option>)}
+                </select>}
+              </div>}
+              <Settings name={current?.file.name ?? examples[kind]} settings={settings} change={change} busy={!!busy} />
+              {items.filter(i => i.settings.kind === kind && outputs(i.file.name).includes(format)).length > 1 &&
+                <button className="cv-apply" type="button" disabled={!!busy} onClick={() => change({},true)}>Apply to all compatible files of this type</button>}
+              {notice && <p role="alert">{notice}</p>}
               <button type="button" className="cv-action" disabled={!current || !!busy} onClick={canSave ? save : convert}>
-                <span aria-live="polite">{busy || (canSave ? ready.length === 1 ? 'Download image' : `Download ZIP (${ready.length})`
-                  : 'Convert to ' + (settings.format === 'webp' ? 'WebP' : settings.format.toUpperCase()))}</span>
+                <span aria-live="polite">{busy || (canSave ? ready.length === 1 ? 'Download file' : `Download ZIP (${ready.length})`
+                  : items.length > 1 ? 'Convert files' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
                 {canSave ? <Download size={19} /> : <ArrowRight size={19} />}
               </button>
+              {busy && job.current && <button type="button" className="cv-cancel" onClick={() => { cancel(); setBusy(''); setNotice('Conversion stopped.'); }}>Cancel</button>}
             </section>
           </div>
+          <details className="cv-info">
+            <summary>Supported conversions &amp; limits</summary>
+            <p>Choose any file. Select each item in a batch to change its output. For other file types, use ZIP, GZIP or Base64 to keep the original contents.</p>
+            <p>Video and audio load a 35 MB engine on first use. Large files can take time or exceed your device’s memory. Video to GIF exports up to 12 seconds. Animated images converted to still formats keep one frame.</p>
+            <p>Documents up to 20 MB export text only. PDF image export uses page one. Tables use the first worksheet and export values as text. Password-protected files and OCR are unsupported.</p>
+            <a href={import.meta.env.BASE_URL + 'converter-licenses.txt'}>Open-source credits</a>
+          </details>
         </div>
       </main>
       <SiteFooter />

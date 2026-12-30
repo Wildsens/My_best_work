@@ -20,7 +20,7 @@ export const tools = [
   { name: 'WILDSEN Ads', img: catalog, screens: adsScreens, to: '/wildsen-ads', label: 'View screenshots',
     description: 'Archived Telegram Mini App.' },
   { name: 'Convertor', img: convertorImg, label: 'Open Convertor', to: '/convertor/',
-    description: 'Resize and convert images to WebP, JPG or PNG right in your browser.' },
+    description: 'Convert video, audio, images, documents and spreadsheets right in your browser.' },
 ];
 
 export const telegramUrl = 'https://t.me/WildsenNews';

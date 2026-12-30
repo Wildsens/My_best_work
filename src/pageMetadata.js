@@ -8,8 +8,8 @@ export const pageMetadata = {
     description: 'Explore Wildsen’s software projects, including Convertor, Info Doter, Tail Bot, and WILDSEN Ads.',
   },
   '/convertor': {
-    title: 'Image Convertor | WILDSEN',
-    description: 'Convert, resize and compress images to WebP, JPG or PNG in your browser. Download individual images or a ZIP archive.',
+    title: 'File Convertor | WILDSEN',
+    description: 'Convert video, audio, images, documents and spreadsheets in your browser. Extract audio, resize files and download a ZIP archive.',
   },
   '/work/designs': {
     title: 'Designs | WILDSEN',

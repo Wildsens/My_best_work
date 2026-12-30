@@ -12,9 +12,12 @@ export function size(bytes) {
 export function outputNames(files, format) {
   const used = new Set();
   return files.map(({ name }) => {
-    const base = name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_').trim() || 'image';
-    let result = base + '.' + format;
-    for (let n = 2; used.has(result.toLowerCase()); n++) result = base + '-' + n + '.' + format;
+    const safe = name.replace(/[\\/:*?"<>|]/g, '_').trim();
+    const split = safe.lastIndexOf('.') > 0 ? safe.lastIndexOf('.') : safe.length;
+    const base = safe.slice(0, split).replace(/^\.+$/, '') || 'file';
+    const suffix = format ? '.' + format : safe.slice(split);
+    let result = base + suffix;
+    for (let n = 2; used.has(result.toLowerCase()); n++) result = base + '-' + n + suffix;
     used.add(result.toLowerCase());
     return result;
   });
@@ -63,7 +66,7 @@ export async function archive(results) {
   for (const { name, blob } of results) {
     entries[name] = new Uint8Array(await blob.arrayBuffer());
   }
-  // Images are already compressed. Store them without a second compression pass.
+  // Media is already compressed. Store it without a second compression pass.
   return new Blob([zipSync(entries, { level: 0 })], { type: 'application/zip' });
 }
 
