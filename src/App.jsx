@@ -8,6 +8,7 @@ import Work from './pages/Work';
 import { findPagePath, getCanonicalUrl, getPageMetadata } from './pageMetadata';
 
 const Issues = lazy(() => import('./pages/Info_git_Dota'));
+const Convertor = lazy(() => import('./pages/Convertor'));
 
 export default function App() {
   const { pathname, search, hash } = useLocation();
@@ -44,6 +45,11 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/convertor" element={
+        <Suspense fallback={<main className="shell hero-band" role="status">Loading Convertor…</main>}>
+          <Convertor />
+        </Suspense>
+      } />
       <Route path="/info" element={
         <Suspense fallback={<main className="shell hero-band" role="status">Loading Info Doter…</main>}>
           <Issues />

@@ -19,8 +19,8 @@ export const tools = [
     description: 'A Telegram bot for group rules, reports and a tail-ranking game.' },
   { name: 'WILDSEN Ads', img: catalog, screens: adsScreens, to: '/wildsen-ads', label: 'View screenshots',
     description: 'Archived Telegram Mini App.' },
-  { name: 'Convertor', img: convertorImg, label: 'Inactive', disabled: true,
-    description: 'A visual prototype built around a dithering shader.' },
+  { name: 'Convertor', img: convertorImg, label: 'Open Convertor', to: '/convertor/',
+    description: 'Resize and convert images to WebP, JPG or PNG right in your browser.' },
 ];
 
 export const telegramUrl = 'https://t.me/WildsenNews';

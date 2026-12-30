@@ -5,7 +5,11 @@ export const pageMetadata = {
   },
   '/work/programs': {
     title: 'Programs & Scripts | WILDSEN',
-    description: 'Explore Wildsen’s software projects, including Info Doter, Tail Bot, and WILDSEN Ads.',
+    description: 'Explore Wildsen’s software projects, including Convertor, Info Doter, Tail Bot, and WILDSEN Ads.',
+  },
+  '/convertor': {
+    title: 'Image Convertor | WILDSEN',
+    description: 'Convert, resize and compress images to WebP, JPG or PNG in your browser. Download individual images or a ZIP archive.',
   },
   '/work/designs': {
     title: 'Designs | WILDSEN',

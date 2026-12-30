@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource/instrument-serif": "^6.0.0",
     "@paper-design/shaders-react": "^0.0.76",
+    "fflate": "^0.8.4",
     "lucide-react": "^1.96.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
