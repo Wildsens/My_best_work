@@ -1,6 +1,5 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import mark from './assets/wildsen-mark.svg';
 import { telegramUrl } from './portfolio';
 
 export function DirectionTitle({ slug, title }) {
@@ -38,9 +37,7 @@ export function SiteHeader({ language = 'en' }) {
   return (
     <header className="shell site-header" id="top" tabIndex={-1}>
       <a className="skip-link" href="#main-content">{labels.skip}</a>
-      <Link className="site-brand" to="/" aria-label="WILDSEN">
-        <img src={mark} alt="" width="44" height="44" />
-      </Link>
+      <Link className="site-brand" to="/" aria-label="WILDSEN" />
       <nav aria-label={language === 'ru' ? 'Навигация' : 'Main'}>
         <Link to="/" aria-current={pathname === '/' ? 'page' : undefined}>{labels.home}</Link>
         <Link to="/#work" className={pathname !== '/' ? 'current' : undefined}>{labels.work}</Link>
