@@ -1,5 +1,9 @@
 WILDSEN File Convertor — third-party software
 
+@jsquash/resize 2.1.1 · Apache License, Version 2.0 (included below)
+Copyright 2020 Google Inc. All Rights Reserved.
+https://github.com/jamsinclair/jSquash
+
 FFmpeg WebAssembly engine · @ffmpeg/core 0.13.0 · GPL-2.0-or-later
 Unmodified single-thread build. Build scripts and corresponding upstream sources:
 https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.13.0
