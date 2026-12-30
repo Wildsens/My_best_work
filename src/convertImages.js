@@ -48,7 +48,7 @@ export async function fitImage(encode, quality, maxBytes, signal) {
   return best;
 }
 
-export async function convertImage(file, { format, quality, limit, background, scale = 1, pixelArt, maxKB }, signal, report) {
+export async function convertImage(file, { format, quality, limit, background, scale = 1, pixelArt, maxKB, ai }, signal, report) {
   const source = URL.createObjectURL(file);
   const img = new Image();
   const canvas = document.createElement('canvas');
@@ -72,7 +72,15 @@ export async function convertImage(file, { format, quality, limit, background, s
     if (scale > 1 && !pixelArt) {
       ctx.drawImage(img, 0, 0);
       const pixels = ctx.getImageData(0, 0, ...sourceSize);
-      await imageWorker(pixels, width, height, signal, ctx, report);
+      if (ai) {
+        const { aiSession } = await import('./converter/ai.js');
+        const session = aiSession(signal);
+        try {
+          const data = await session.frame(pixels.data, ...sourceSize, scale,
+            part => report?.('AI · ' + Math.floor(part * 100) + '%'));
+          ctx.putImageData(new ImageData(data, width, height),0,0);
+        } finally { session.close(); }
+      } else await imageWorker(pixels, width, height, signal, ctx, report);
     } else {
       ctx.imageSmoothingEnabled = !(scale > 1 && pixelArt);
       ctx.imageSmoothingQuality = 'high';

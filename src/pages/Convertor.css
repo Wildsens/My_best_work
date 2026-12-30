@@ -1,5 +1,23 @@
 .cv { padding: 1rem 0 clamp(3rem, 6vw, 6rem); }
 .cv > .shell { max-width: 80rem; }
+.cv { color-scheme: dark; }
+[data-theme="light"] .cv { color-scheme: light; }
+.cv-tools { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.cv .cv-tools button { font-size: .875rem; color: var(--soft); gap: .45rem; }
+.cv .cv-tools button:hover { color: var(--accent); }
+.cv :is(button,select,input,summary,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cv .cv-video-switch {
+  position: absolute; top: .8rem; left: .8rem; border-radius: 2rem;
+  color: white; background: #101010e6; padding: .5rem .9rem; font-size: .82rem;
+}
+.cv .cv-eta { text-align: center; margin-top: .7rem; font-size: .82rem; }
+.cv .cv-action { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 23rem) {
+  .cv .cv-video-switch, .cv .cv-add { font-size: .75rem; padding-inline: .65rem; }
+  .cv .cv-tools { font-size: .8rem; }
+}
+.cv :is(.cv-after,.cv-before,.cv-divider) { pointer-events: none; }
+.cv .cv-compare input:focus-visible { outline: none; }
 .cv-heading, .cv-heading span, .cv-notes, .cv-files li, .cv-file, .cv button, .cv-color, .cv-quality {
   display: flex;
   align-items: center;
@@ -125,6 +143,11 @@
 .cv-kinds button:is(:hover,[aria-pressed=true]) { color: var(--accent); border-color: var(--accent); }
 .cv-kinds button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 11%, transparent); }
 .cv-kinds .cv-upscale-tab { color: var(--accent); margin-left: auto; }
+.cv .cv-kinds .cv-upscale-tab[aria-pressed=true] { background: var(--pill); color: var(--pill-text,#16131d); }
+.cv .cv-kinds button[aria-pressed=true], .cv .cv-formats button[aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor; }
+@media (forced-colors:active) {
+  .cv button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -4px; }
+}
 .cv-scale { margin-bottom: 1.1rem; }
 .cv-scale-title { display: flex; align-items: baseline; gap: .5rem; justify-content: space-between; flex-wrap: wrap; }
 .cv-scale-title small { color: var(--soft); font-size: .78rem; font-variant-numeric: tabular-nums; }

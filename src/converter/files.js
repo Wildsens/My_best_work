@@ -55,7 +55,7 @@ export function resultNames(items) {
   const names = items.map(({file, settings}) => {
     const { format, scale } = settings;
     const base = file.name.replace(/\.[^.]+$/, '') || 'file';
-    if (canScale(settings) && scale > 1) return base + '-' + scale + 'x.' + format;
+    if (canScale(settings) && scale > 1) return base + (settings.ai ? '-ai-' : '-') + scale + 'x.' + format;
     if (format === 'unpack') return base;
     return (['zip','gz','b64'].includes(format) ? file.name : base) + '.' + format;
   });

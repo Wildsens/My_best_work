@@ -35,12 +35,12 @@ export function mediaArgs({ format, height, bitrate, scale = 1, pixelArt, compre
 async function videoSize(ff, input) {
   const path = 'dimensions.json';
   const status = await ff.ffprobe(['-v','error','-protocol_whitelist','file','-select_streams','v:0',
-    '-show_entries','stream=width,height','-of','json','-o',path,input]);
+    '-show_entries','stream=width,height,avg_frame_rate,nb_frames,duration:stream_side_data=rotation:format=duration','-of','json','-o',path,input]);
   if (status !== 0) throw new Error('Could not read the video dimensions.');
-  const { streams } = JSON.parse(await ff.readFile(path, 'utf8'));
+  const { streams, format } = JSON.parse(await ff.readFile(path, 'utf8'));
   await ff.deleteFile(path);
   if (!streams?.[0]?.width) throw new Error('No readable video track.');
-  return streams[0];
+  return { ...streams[0], seconds: Number(streams[0].duration || format?.duration) };
 }
 
 // Keep the encoder's output in MEMFS, but avoid another full-size JS buffer.
@@ -101,21 +101,32 @@ export function mediaSession() {
           await ff.writeFile(input, bytes);
         }
         const upscale = options.scale > 1 && video[format] && format !== 'gif';
+        const info = upscale && await videoSize(ff, input);
         if (upscale) {
-          const { width, height } = await videoSize(ff, input);
+          const { width, height } = info;
           if (!scaleSize(width, height, options.scale, true).valid) {
             throw new Error('Video exceeds the 4K limit. Choose a smaller factor.');
           }
           report('Upscaling ' + options.scale + '×…');
         }
-        const status = await ff.exec(['-hide_banner', '-protocol_whitelist', 'file', '-i', input,
-          ...mediaArgs(options), '-map_metadata','-1', output]);
+        let status = 0;
+        if (upscale && options.ai) {
+          ff.off('progress',progress);
+          const { aiVideo } = await import('./aiVideo.js');
+          await aiVideo(ff, input, output, info, options, mediaArgs(options), report, signal);
+        } else {
+          status = await ff.exec(['-hide_banner', '-protocol_whitelist', 'file', '-i', input,
+            ...mediaArgs(options), '-map_metadata','-1', output]);
+        }
         if (status !== 0) throw new Error(audio[format]
           ? 'No readable audio track. Try another source or audio format.'
           : 'Cannot encode this video. Try a smaller resolution or another format.');
         report('Preparing download…');
         const blob = await readOutput(ff, output, video[format] ?? audio[format][1], signal);
-        if (upscale) return { blob, ...await videoSize(ff, output) };
+        if (upscale) {
+          const {width,height} = await videoSize(ff, output);
+          return { blob, width, height };
+        }
         return { blob };
       } finally {
         ff.off('progress', progress);

@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, FileImage, FileText, Film, Files, FileAudio, LockKeyhole, Plus, X, Sheet, Maximize2 } from 'lucide-react';
+import { ArrowRight, Download, FileImage, FileText, Film, Files, FileAudio, LockKeyhole, Plus, X, Sheet, Sparkles, Moon, Sun } from 'lucide-react';
+import { transition } from '../motion';
 import { canScale, scaleSize } from '../converter/upscale';
-import { CompareImage, UpscaleSettings } from './Upscale';
+import { CompareImage, CompareVideo, UpscaleSettings } from './Upscale';
 import { SiteFooter, SiteHeader } from '../SiteChrome';
 import { archive, download, outputNames, size } from '../convertImages';
 import { audioFormats, videoFormats, checkFile, convertFile, examples, extension, kinds, kindOf, label, limits, optionsFor, outputs, resultNames } from '../converter/files';
 import sample from '../IMAGES/Convertor.webp';
 import './Convertor.css';
 
-const icons = { video: Film, audio: FileAudio, image: FileImage, document: FileText, table: Sheet, other: Files, upscale: Maximize2 };
+const icons = { video: Film, audio: FileAudio, image: FileImage, document: FileText, table: Sheet, other: Files, upscale: Sparkles };
+const aiPreset = { kind:'upscale', scale:2, pixelArt:false, ai:true };
 const hints = {
-  upscale: 'Enlarge images and videos up to 4×',
+  upscale: 'AI upscaling for images and videos up to 4×',
   video: 'MP4, MOV, MKV, WebM, AVI and more',
   audio: 'MP3, WAV, FLAC, AAC, M4A, OGG and more',
   image: 'JPG, PNG, WebP, SVG, AVIF, GIF and more',
@@ -144,7 +146,9 @@ export default function Convertor() {
   const [progress, setProgress] = useState(0);
   const [notice, setNotice] = useState('');
   const [measured, setMeasured] = useState(null);
-  const [preset, setPreset] = useState(() => optionsFor(examples.video));
+  const [preset, setPreset] = useState(() => new URLSearchParams(location.search).get('mode') === 'ai' ? aiPreset : optionsFor(examples.video));
+  const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
+  const [remaining, setRemaining] = useState('');
   const current = items[active];
   const settings = current?.settings ?? preset;
   const { kind, format } = settings;
@@ -185,6 +189,7 @@ export default function Convertor() {
         if (settings.kind === 'upscale' || (enlarged && canScale(options))) {
           options.scale = settings.scale;
           options.pixelArt = settings.pixelArt;
+          options.ai = settings.ai;
           if (!compatible && options.kind === 'image') options.format = 'png';
         }
         next.push({ file, settings: options });
@@ -236,8 +241,9 @@ export default function Convertor() {
     setProgress(0);
     try {
       for (const [index, item] of items.entries()) {
-        const report = stage => {
+        const report = (stage, estimate = '') => {
           if (job.current !== batch) return;
+          setRemaining(estimate);
           const fraction = Number(stage.match(/(\d+)%$/)?.[1] ?? 0) / 100;
           setProgress(prev => Math.max(prev, (index + fraction) / items.length));
           setBusy((items.length > 1 ? (index+1) + '/' + items.length + ' · ' : '') + stage);
@@ -270,6 +276,7 @@ export default function Convertor() {
     const batch = { controller: new AbortController() };
     job.current = batch;
     setProgress(0);
+    setRemaining('');
     setBusy('Packing ZIP…');
     try {
       // When every target is ZIP, bundle originals together instead of nesting archives.
@@ -297,7 +304,18 @@ export default function Convertor() {
       <div className="hero-band"><SiteHeader /></div>
       <main className="work-page work-body cv" id="main-content">
         <div className="shell">
-          <Link className="back-link" to="/work/programs">← Programs &amp; Scripts</Link>
+          <div className="cv-tools">
+            <Link className="back-link" to="/work/programs">← Programs &amp; Scripts</Link>
+            <button type="button" onClick={e => transition('theme', () => {
+              const theme = light ? 'dark' : 'light';
+              document.documentElement.dataset.theme = theme;
+              document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#101010' : '#f5f6fc');
+              setLight(!light);
+              try { localStorage.setItem('wildsen-theme', theme); } catch { /* Storage unavailable */ }
+            }, e.currentTarget)}>
+              {light ? <Moon size={17}/> : <Sun size={17}/>} {light ? 'Dark' : 'Light'} mode
+            </button>
+          </div>
           <header className="cv-heading">
             <h1>File <em>Convertor</em></h1>
             <span><LockKeyhole size={15} /> Files stay on your device</span>
@@ -310,8 +328,8 @@ export default function Convertor() {
               </button>;
             })}
             <button type="button" className="cv-upscale-tab" aria-pressed={kind === 'upscale'}
-              onClick={() => { setPreset({ kind:'upscale', scale:2, pixelArt:false }); setNotice(''); }}>
-              <Maximize2 size={17} /> Upscale
+              onClick={() => { setPreset(aiPreset); setNotice(''); }}>
+              <Sparkles size={17} /> AI Upscale
             </button>
           </div>}
           <div className="cv-grid">
@@ -326,6 +344,8 @@ export default function Convertor() {
                 {current ? <>
                   {enlarged && kind === 'image' && current.result
                     ? <CompareImage item={current} />
+                    : enlarged && kind === 'video' && current.result
+                    ? <CompareVideo key={active} item={current} />
                     : <Preview item={current} onSize={setMeasured} />}
                   <button className="cv-add" type="button" disabled={!!busy} onClick={() => picker.current.click()}>
                     <Plus size={17} /> Add files
@@ -339,12 +359,12 @@ export default function Convertor() {
                   <Icon className="cv-icon" size={46} strokeWidth={1.25} />
                   <h2>{kind === 'upscale' ? 'Drop an image or video' : 'Drop files here'}</h2>
                   <p>{hints[kind]}</p>
-                  <button type="button" className="cv-pick" disabled={!!busy} onClick={() => picker.current.click()}>Choose files</button>
+                  <button type="button" className="cv-pick" aria-describedby="cv-limits" disabled={!!busy} onClick={() => picker.current.click()}>Choose files</button>
                   <button type="button" className="cv-example" disabled={!!busy} onClick={example}>Try a sample image</button>
                 </>}
               </div>
               <div className="cv-notes">
-                <span>{items.length
+                <span id="cv-limits">{items.length
                   ? `${items.length} / ${limits.files} files · ${size(totalBytes)} / ${limits.batchGB} GB`
                   : `${limits.files} files · ${limits.fileGB} GB each · ${limits.batchGB} GB total`}</span>
                 {current ? <button type="button" disabled={!!busy} onClick={() => { setItems([]); setMeasured(null); setActive(0); setNotice(''); }}>Clear all</button>
@@ -355,7 +375,7 @@ export default function Convertor() {
                 {items.map(({ file, result, error, settings: output }, index) => (
                   <li key={index} className={active === index ? 'selected' : ''}>
                     <button className="cv-file" type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
-                      <span className="cv-ext">{canScale(output) && output.scale > 1 && output.scale + '× '}{label(output.format)}</span>
+                      <span className="cv-ext">{canScale(output) && output.scale > 1 && (output.ai ? 'AI ' : '') + output.scale + '× '}{label(output.format)}</span>
                       <span><strong>{result?.name ?? file.name}</strong>
                         {error ? <small role="alert">{error}</small> :
                           <small>{size(file.size)} {result && `→ ${size(result.blob.size)}`} {result?.width && `· ${result.width} × ${result.height}`}</small>}
@@ -378,13 +398,15 @@ export default function Convertor() {
               {items.filter(i => i.settings.kind === kind && outputs(i.file.name).includes(format)).length > 1 &&
                 <button className="cv-apply" type="button" disabled={!!busy} onClick={() => change({},true)}>Apply to all compatible files of this type</button>}
               {notice && <p role="alert">{notice}</p>}
-              <button type="button" className="cv-action" disabled={!current || !!busy || (!!tooLarge && !canSave)} onClick={canSave ? save : convert}>
-                <span aria-live="polite">{busy || (canSave ? ready.length === 1 ? 'Download file' : `Download ZIP (${ready.length})`
-                  : items.length > 1 ? 'Convert files' : enlarged ? 'Upscale ' + settings.scale + '×' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
+              <button type="button" className="cv-action" disabled={!current || !!busy || (!!tooLarge && !canSave && items.length === 1)} onClick={canSave ? save : convert}>
+                <span>{busy || (canSave ? ready.length === 1 ? 'Download file' : `Download ZIP (${ready.length})`
+                  : items.length > 1 ? 'Convert files' : enlarged ? (settings.ai ? 'AI upscale ' : 'Upscale ') + settings.scale + '×' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
                 {canSave ? <Download size={19} /> : <ArrowRight size={19} />}
               </button>
+              <span role="status" className="sr-only">{busy ? 'Processing files' : canSave ? ready.length + ' ready to download' : ''}</span>
               {busy && job.current && <>
                 <progress className="cv-progress" aria-label="Batch progress" max="1" value={progress || undefined} />
+                {remaining && <p className="cv-eta">{remaining}</p>}
                 <button type="button" className="cv-cancel" onClick={() => { cancel(); setBusy(''); setNotice('Stopped. Your files are still here.'); }}>Cancel</button>
               </>}
             </section>
@@ -392,7 +414,8 @@ export default function Convertor() {
           <details className="cv-info">
             <summary>Supported conversions &amp; limits</summary>
             <p>Choose up to {limits.files} files, {limits.fileGB} GB each and {limits.batchGB} GB total. Files are processed one at a time. If your device runs low on memory, try a lower resolution or a smaller batch.</p>
-            <p>Upscale by 2×, 3× or 4× per side. Images support up to 64 megapixels and 16,384 px per side. Video upscaling supports up to 4K (4096 × 2160 pixels or equivalent, 4096 px per side). Upscaling uses local resampling and cannot recover missing details.</p>
+            <p>Upscale by 2×, 3× or 4× per side. Images support up to 64 megapixels and 16,384 px per side. Video upscaling supports up to 4K (4096 × 2160 pixels or equivalent, 4096 px per side).</p>
+            <p>Anime4K runs on your device and estimates detail. It works best on line art and animation. 2× uses one neural pass, 4× uses two, and 3× reduces the 4× result. Video is processed frame by frame at a constant rate with the first audio track. Long clips may take time and fine details may flicker.</p>
             <p>For JPG and WebP, choose a maximum file size to automatically lower quality as needed. If the image still exceeds the limit, reduce the longest side.</p>
             <p>Choose any file. Select each item in a batch to change its output. For other file types, use ZIP, GZIP or Base64 to keep the original contents.</p>
             <p>Video and audio load a 35 MB engine on first use. Large files can take time or exceed your device’s memory. Video to GIF exports up to 12 seconds. Animated images converted to still formats keep one frame.</p>
