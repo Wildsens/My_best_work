@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#101010" />
     <script>
       try {
+        if (sessionStorage.getItem('wildsen-paused')) document.documentElement.dataset.paused = '';
+      } catch {}
+      try {
         if (localStorage.getItem('wildsen-theme') === 'light') {
           document.documentElement.dataset.theme = 'light';
           document.querySelector('meta[name="theme-color"]').content = '#f5f6fc';
@@ -21,8 +24,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Info Doter — Dota 2 Updates and Bug Reports | WILDSEN" />
     <meta property="og:description" content="Browse Dota 2 update history and commit diffs, and search Valve’s public bug tracker." />
-    <script type="module" crossorigin src="/My_best_work/assets/index-CPOnj_i7.js"></script>
-    <link rel="stylesheet" crossorigin href="/My_best_work/assets/index-DSEt1FtQ.css">
+    <script type="module" crossorigin src="/My_best_work/assets/index-C2gvNrnp.js"></script>
+    <link rel="stylesheet" crossorigin href="/My_best_work/assets/index-3K-LPBRs.css">
   </head>
   <body>
     <div id="root"></div>
