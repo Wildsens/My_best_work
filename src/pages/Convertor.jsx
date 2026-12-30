@@ -5,7 +5,7 @@ import { canScale, scaleSize } from '../converter/upscale';
 import { CompareImage, UpscaleSettings } from './Upscale';
 import { SiteFooter, SiteHeader } from '../SiteChrome';
 import { archive, download, outputNames, size } from '../convertImages';
-import { audioFormats, videoFormats, convertFile, examples, extension, kinds, kindOf, label, optionsFor, outputs, resultNames } from '../converter/files';
+import { audioFormats, videoFormats, checkFile, convertFile, examples, extension, kinds, kindOf, label, limits, optionsFor, outputs, resultNames } from '../converter/files';
 import sample from '../IMAGES/Convertor.webp';
 import './Convertor.css';
 
@@ -91,24 +91,37 @@ function Settings({ name, settings, change, busy, source }) {
         ))}
       </div>
       {canScale(settings) && <UpscaleSettings settings={settings} change={change} source={source} />}
-      {image && ['jpg','webp'].includes(format) && (
-        <label className="cv-quality">Quality <span>{quality}%</span>
+      {image && ['jpg','webp'].includes(format) && <>
+        <label>Maximum file size
+          <select value={settings.maxKB} onChange={e => change({ maxKB:Number(e.target.value) })}>
+            <option value="0">No limit</option>
+            {[100, 250, 500, 1024, 2048, 5120, 10240].map(n => <option key={n} value={n}>{n < 1024 ? n + ' KB' : n / 1024 + ' MB'}</option>)}
+          </select>
+        </label>
+        <label className="cv-quality">{settings.maxKB ? 'Quality up to' : 'Quality'} <span>{quality}%</span>
           <input type="range" min="1" max="100" value={quality} onChange={e => change({ quality: Number(e.target.value) })} />
         </label>
-      )}
+      </>}
       {image && format === 'jpg' && <label className="cv-color">Fill transparent areas
         <input type="color" value={background} onChange={e => change({ background: e.target.value })} />
       </label>}
       {image && !enlarged && <label>Longest side
         <select value={limit} onChange={e => change({ limit: Number(e.target.value) })}>
           <option value="0">Original size</option>
-          {[3840, 2560, 1920, 1280, 1024, 800, 512, 256].map(n => <option key={n} value={n}>Up to {n} px</option>)}
+          {[7680, 5120, 3840, 2560, 1920, 1280, 1024, 800, 512, 256].map(n => <option key={n} value={n}>Up to {n} px</option>)}
         </select>
       </label>}
       {video && !enlarged && <label>Video resolution
         <select value={height} onChange={e => change({height:Number(e.target.value)})}>
           <option value="0">Original size</option>
-          {[1080,720,480,360].map(n => <option key={n} value={n}>Up to {n}p</option>)}
+          {[2160,1440,1080,720,480,360].map(n => <option key={n} value={n}>Up to {n}p</option>)}
+        </select>
+      </label>}
+      {video && <label>Video quality
+        <select value={settings.compression} onChange={e => change({compression:e.target.value})}>
+          <option value="compact">Compact · Smaller files</option>
+          <option value="balanced">Balanced</option>
+          <option value="high">High · More detail</option>
         </select>
       </label>}
       {audio && !['wav','flac'].includes(format) && <label>Audio bitrate
@@ -128,6 +141,7 @@ export default function Convertor() {
   const [active, setActive] = useState(0);
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState('');
+  const [progress, setProgress] = useState(0);
   const [notice, setNotice] = useState('');
   const [measured, setMeasured] = useState(null);
   const [preset, setPreset] = useState(() => optionsFor(examples.video));
@@ -140,6 +154,7 @@ export default function Convertor() {
   const Icon = icons[kind];
   const ready = items.filter(i => i.result).map(i => i.result);
   const pending = items.some(i => !i.result && !i.error);
+  const totalBytes = items.reduce((total, i) => total + i.file.size, 0);
 
   function cancel() {
     const batch = job.current;
@@ -152,13 +167,12 @@ export default function Convertor() {
   function add(files) {
     if (busy) return;
     const next = [...items];
-    let bytes = items.reduce((total, i) => total + i.file.size, 0);
+    let bytes = totalBytes;
     const issues = new Set();
     for (const file of files) {
-      if (!file.size) {
-        issues.add('Empty files skipped.');
-      } else if (next.length >= 20 || bytes + file.size > 100 * 1024 ** 2) {
-        issues.add('Batch limit reached. Extra files skipped.');
+      const issue = checkFile(file, next.length, bytes);
+      if (issue) {
+        issues.add(issue);
       } else {
         const defaults = optionsFor(file.name);
         if (settings.kind === 'upscale' && !canScale(defaults)) {
@@ -198,6 +212,7 @@ export default function Convertor() {
 
   function remove(index) {
     const next = items.filter((_, i) => i !== index);
+    if (measured?.file === items[index].file) setMeasured(null);
     setItems(next);
     setActive(Math.max(0, Math.min(active - Number(index < active), next.length - 1)));
     setNotice('');
@@ -218,10 +233,14 @@ export default function Convertor() {
     const names = resultNames(items);
     const next = [...items];
     setNotice('');
+    setProgress(0);
     try {
       for (const [index, item] of items.entries()) {
         const report = stage => {
-          if (job.current === batch) setBusy((items.length > 1 ? (index+1) + '/' + items.length + ' · ' : '') + stage);
+          if (job.current !== batch) return;
+          const fraction = Number(stage.match(/(\d+)%$/)?.[1] ?? 0) / 100;
+          setProgress(prev => Math.max(prev, (index + fraction) / items.length));
+          setBusy((items.length > 1 ? (index+1) + '/' + items.length + ' · ' : '') + stage);
         };
         if (item.result && item.result.name === names[index]) continue;
         report('Converting…');
@@ -248,16 +267,28 @@ export default function Convertor() {
 
   async function save() {
     if (ready.length === 1) return download(ready[0].blob, ready[0].name);
+    const batch = { controller: new AbortController() };
+    job.current = batch;
+    setProgress(0);
     setBusy('Packing ZIP…');
     try {
       // When every target is ZIP, bundle originals together instead of nesting archives.
       const flat = items.every(item => item.settings.format === 'zip' && item.result);
       const names = flat && outputNames(items.map(item => item.file));
       const files = flat ? items.map((item, i) => ({name: names[i], blob: item.file})) : ready;
-      download(await archive(files), 'Wildsen-files.zip');
+      const zip = await archive(files, batch.controller.signal, stage => {
+        setProgress(Number(stage.match(/(\d+)%$/)[1]) / 100);
+        setBusy(stage);
+      });
+      if (job.current === batch) download(zip, 'Wildsen-files.zip');
+    } catch {
+      if (job.current === batch) setNotice('Could not create the ZIP. Download each file separately.');
+    } finally {
+      if (job.current === batch) {
+        job.current = null;
+        setBusy('');
+      }
     }
-    catch { setNotice('Could not create the ZIP. Download each file separately.'); }
-    finally { setBusy(''); }
   }
 
   const canSave = !pending && ready.length > 0;
@@ -313,8 +344,10 @@ export default function Convertor() {
                 </>}
               </div>
               <div className="cv-notes">
-                <span>{items.length ? `${items.length} / 20 files` : 'Up to 20 files · 100 MB total'}</span>
-                {current ? <button type="button" disabled={!!busy} onClick={() => { setItems([]); setActive(0); setNotice(''); }}>Clear all</button>
+                <span>{items.length
+                  ? `${items.length} / ${limits.files} files · ${size(totalBytes)} / ${limits.batchGB} GB`
+                  : `${limits.files} files · ${limits.fileGB} GB each · ${limits.batchGB} GB total`}</span>
+                {current ? <button type="button" disabled={!!busy} onClick={() => { setItems([]); setMeasured(null); setActive(0); setNotice(''); }}>Clear all</button>
                   : <span>File type detected automatically</span>}
               </div>
 
@@ -350,15 +383,20 @@ export default function Convertor() {
                   : items.length > 1 ? 'Convert files' : enlarged ? 'Upscale ' + settings.scale + '×' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
                 {canSave ? <Download size={19} /> : <ArrowRight size={19} />}
               </button>
-              {busy && job.current && <button type="button" className="cv-cancel" onClick={() => { cancel(); setBusy(''); setNotice('Conversion stopped.'); }}>Cancel</button>}
+              {busy && job.current && <>
+                <progress className="cv-progress" aria-label="Batch progress" max="1" value={progress || undefined} />
+                <button type="button" className="cv-cancel" onClick={() => { cancel(); setBusy(''); setNotice('Stopped. Your files are still here.'); }}>Cancel</button>
+              </>}
             </section>
           </div>
           <details className="cv-info">
             <summary>Supported conversions &amp; limits</summary>
-            <p>Upscale by 2×, 3× or 4× per side. Images support up to 32 megapixels and 16,384 px per side. Video supports up to 4K (4096 × 2160 pixels or equivalent, 4096 px per side). Upscaling uses local resampling and cannot recover missing details.</p>
+            <p>Choose up to {limits.files} files, {limits.fileGB} GB each and {limits.batchGB} GB total. Files are processed one at a time. If your device runs low on memory, try a lower resolution or a smaller batch.</p>
+            <p>Upscale by 2×, 3× or 4× per side. Images support up to 64 megapixels and 16,384 px per side. Video upscaling supports up to 4K (4096 × 2160 pixels or equivalent, 4096 px per side). Upscaling uses local resampling and cannot recover missing details.</p>
+            <p>For JPG and WebP, choose a maximum file size to automatically lower quality as needed. If the image still exceeds the limit, reduce the longest side.</p>
             <p>Choose any file. Select each item in a batch to change its output. For other file types, use ZIP, GZIP or Base64 to keep the original contents.</p>
             <p>Video and audio load a 35 MB engine on first use. Large files can take time or exceed your device’s memory. Video to GIF exports up to 12 seconds. Animated images converted to still formats keep one frame.</p>
-            <p>Documents up to 20 MB export text only. PDF image export uses page one. Tables use the first worksheet and export values as text. Password-protected files and OCR are unsupported.</p>
+            <p>Document and table conversions support up to {limits.documentMB} MB per file. Documents export text only. PDF image export uses page one. Tables use the first worksheet and export values as text. Password-protected files and OCR are unsupported.</p>
             <a href={import.meta.env.BASE_URL + 'converter-licenses.txt'}>Open-source credits</a>
           </details>
         </div>

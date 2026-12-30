@@ -38,9 +38,17 @@ export function outputs(name) {
 }
 export const labels = { webp: 'WebP', webm: 'WebM', b64: 'Base64', gz: 'GZIP', unpack: 'Restore file' };
 export const label = format => labels[format] ?? format.toUpperCase();
+export const limits = { files: 100, fileGB: 1, batchGB: 2, documentMB: 50 };
+export function checkFile(file, count, bytes) {
+  if (!file.size) return 'Empty files skipped.';
+  if (file.size > limits.fileGB * 1024 ** 3) return 'Skipped files over ' + limits.fileGB + ' GB.';
+  if (count >= limits.files) return 'Skipped extra files. Choose up to ' + limits.files + ' at a time.';
+  if (bytes + file.size > limits.batchGB * 1024 ** 3) return 'Skipped files that would exceed the ' + limits.batchGB + ' GB batch limit.';
+}
+
 export function optionsFor(name) {
   const kind = kindOf(name);
-  return { kind, format: outputs(name)[0], height: 0, bitrate: 192, quality: 85, limit: 0, background: '#ffffff', scale: 1, pixelArt: false };
+  return { kind, format: outputs(name)[0], height: 0, bitrate: 192, compression: 'balanced', quality: 85, maxKB: 0, limit: 0, background: '#ffffff', scale: 1, pixelArt: false };
 }
 
 export function resultNames(items) {
@@ -54,47 +62,59 @@ export function resultNames(items) {
   return outputNames(names.map(name => ({name})));
 }
 
-async function binary(file, format) {
-  if (format === 'zip') return archive([{ name: outputNames([file])[0], blob: file }]);
-  if (format === 'b64') {
+async function binary(file, format, signal, report) {
+  if (format === 'zip') return archive([{ name: outputNames([file])[0], blob: file }], signal, report);
+  if (format === 'b64' || (format === 'unpack' && extension(file.name) === 'b64')) {
     const chunks = [];
-    // Every chunk except the last must end at a three-byte boundary.
-    for (let i = 0; i < file.size; i += 49152) {
-      const bytes = new Uint8Array(await file.slice(i,i+49152).arrayBuffer());
-      chunks.push(btoa(String.fromCharCode(...bytes)));
+    const step = 3 * 1024 ** 2;
+    let tail = '';
+    for (let i = 0; i < file.size; i += step) {
+      signal.throwIfAborted();
+      const part = file.slice(i, i + step);
+      if (format === 'b64') {
+        const bytes = new Uint8Array(await part.arrayBuffer());
+        if (bytes.toBase64) chunks.push(new Blob([bytes.toBase64()]));
+        else {
+          const segments = [];
+          for (let j = 0; j < bytes.length; j += 24576) segments.push(btoa(String.fromCharCode(...bytes.subarray(j, j + 24576))));
+          chunks.push(new Blob(segments));
+        }
+      } else {
+        const text = tail + (await part.text()).replace(/\s/g,'');
+        const cut = i + step >= file.size ? text.length : text.length - text.length % 4;
+        tail = text.slice(cut);
+        const data = text.slice(0, cut);
+        chunks.push(new Blob([Uint8Array.fromBase64 ? Uint8Array.fromBase64(data) : Uint8Array.from(atob(data), c => c.charCodeAt(0))]));
+      }
+      report?.(Math.floor((i + part.size) / file.size * 100) + '%');
     }
-    return new Blob(chunks, { type: 'text/plain' });
-  }
-  if (format === 'unpack' && extension(file.name) === 'b64') {
-    const source = (await file.text()).replace(/\s/g,'');
-    const chunks = [];
-    for (let i = 0; i < source.length; i += 65536) {
-      chunks.push(Uint8Array.from(atob(source.slice(i,i+65536)), c => c.charCodeAt(0)));
-    }
-    return new Blob(chunks);
+    return new Blob(chunks, {type:format === 'b64' ? 'text/plain' : 'application/octet-stream'});
   }
   const gzip = format === 'gz';
   const stream = gzip ? new CompressionStream('gzip') : new DecompressionStream('gzip');
-  const reader = file.stream().pipeThrough(stream).getReader();
-  const chunks = [];
+  let consumed = 0;
   let length = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if ((length += value.length) > 150 * 1024 ** 2) {
-      await reader.cancel();
-      throw new Error('Output exceeds 150 MB.');
+  const input = file.stream().pipeThrough(new TransformStream({
+    transform(chunk, controller) {
+      consumed += chunk.length;
+      report?.(Math.min(99, Math.floor(consumed / file.size * 100)) + '%');
+      controller.enqueue(chunk);
     }
-    chunks.push(value);
-  }
-  return new Blob(chunks, { type: gzip ? 'application/gzip' : 'application/octet-stream' });
+  }), { signal });
+  const output = input.pipeThrough(stream).pipeThrough(new TransformStream({
+    transform(chunk, controller) {
+      if ((length += chunk.length) > 1024 ** 3) throw new Error('Output exceeds 1 GB.');
+      controller.enqueue(chunk);
+    }
+  }), { signal });
+  return new Response(output, {headers:{'Content-Type': gzip ? 'application/gzip' : 'application/octet-stream'}}).blob();
 }
 
 export async function convertFile({file, settings}, batch, report) {
   const { kind, format } = settings;
   const { signal } = batch.controller;
   const ext = extension(file.name);
-  if (['zip','gz','b64','unpack'].includes(format)) return { blob: await binary(file, format) };
+  if (['zip','gz','b64','unpack'].includes(format)) return { blob: await binary(file, format, signal, report) };
   if (kind === 'video' || kind === 'audio' || (ext === 'gif' && ['mp4','webm'].includes(format))) {
     const { createMediaSession } = await import('./mediaBrowser.js');
     signal.throwIfAborted();
@@ -103,11 +123,11 @@ export async function convertFile({file, settings}, batch, report) {
   }
   if (kind === 'image') {
     if (canScale(settings) && settings.scale > 1) report('Upscaling ' + settings.scale + '×…');
-    const result = await convertImage(file, format === 'pdf' ? { ...settings, format: 'png', scale: 1 } : settings, signal);
+    const result = await convertImage(file, format === 'pdf' ? { ...settings, format: 'png', scale: 1 } : settings, signal, report);
     if (format === 'pdf') result.blob = await (await import('./pdf.js')).toPDF(result.blob);
     return result;
   }
-  if (file.size > 20 * 1024 ** 2) throw new Error('Use a document under 20 MB.');
+  if (file.size > limits.documentMB * 1024 ** 2) throw new Error('Choose a document or table up to ' + limits.documentMB + ' MB.');
   if (kind === 'table' && format !== 'txt') {
     return { blob: await (await import('./data.js')).table(file, ext, format) };
   }

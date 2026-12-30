@@ -73,6 +73,7 @@
 .cv-drop img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .cv-notes { font-size: .81rem; margin: .35rem 0; min-height: 2.75rem; flex-wrap: wrap; }
 .cv-notes span { min-width: 0; }
+.cv-progress { display: block; width: 100%; height: .5rem; margin-top: .9rem; accent-color: var(--accent); }
 .cv-panel { padding: clamp(1.25rem, 2.4vw, 2.25rem); border: 1px solid var(--line); }
 .cv-settings { border: 0; margin: 0; padding: 0; min-width: 0; font-size: .98rem; font-weight: 500; }
 .cv-formats { display: flex; gap: .4rem; margin: .8rem 0 1.5rem; }
@@ -96,7 +97,7 @@
 .cv-settings select { display: block; width: 100%; padding: .8rem; margin: .75rem 0 .55rem; cursor: pointer; }
 .cv .cv-action { margin-top: 1.6rem; width: 100%; min-height: 3.25rem; }
 .cv :is(.cv-pick,.cv-add,.cv-action):enabled:hover { background: var(--pill-hover,#e0d5ff); }
-.cv-files { padding: 0; margin: 0; list-style: none; }
+.cv-files { padding: 0; margin: 0; list-style: none; max-height: 25rem; overflow-y: auto; }
 .cv-files li { border-top: 1px solid var(--line); padding: .45rem .5rem; gap: 0; }
 .cv-files li.selected { background: var(--surface); border-radius: .6rem; }
 .cv-files button { min-width: 44px; }

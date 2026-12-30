@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { unzipSync, strFromU8 } from 'fflate';
 import { table } from '../src/converter/data.js';
-import { convertFile, optionsFor, outputs, resultNames } from '../src/converter/files.js';
+import { checkFile, convertFile, optionsFor, outputs, resultNames } from '../src/converter/files.js';
 import { mediaArgs, mediaSession } from '../src/converter/media.js';
 import { canScale, scaleSize } from '../src/converter/upscale.js';
 
@@ -11,8 +11,31 @@ test('upscaling respects image and video limits, orientation and even video dime
   assert.deepEqual(scaleSize(301,501,3,true), {width:904, height:1504, valid:true});
   assert.equal(scaleSize(2160,3840,2,true).valid, false);
   assert.equal(scaleSize(1080,1920,2,true).valid, true);
-  assert.equal(scaleSize(2184,1670,4).valid, false);
+  assert.equal(scaleSize(2184,1670,4).valid, true);
+  assert.equal(scaleSize(2000,2000,4).valid, true);
+  assert.equal(scaleSize(2000,2001,4).valid, false);
   assert.equal(scaleSize(50,50,5).valid, false);
+});
+
+test('file, count and total limits are inclusive and checked separately', () => {
+  const GB = 1024 ** 3;
+  assert.equal(checkFile({size:GB},99,GB), undefined);
+  assert.match(checkFile({size:GB+1},0,0), /1 GB/);
+  assert.match(checkFile({size:1},100,0), /100/);
+  assert.match(checkFile({size:GB},2,GB+1), /2 GB/);
+  assert.match(checkFile({size:0},0,0), /Empty/);
+});
+
+test('compact and high quality presets adjust H.264 and VP8 compression', () => {
+  for (const format of ['mp4','webm']) {
+    const crf = compression => {
+      const args = mediaArgs({format,compression,height:1440});
+      assert.match(args.join(' '),/min\(1440,ih\)/);
+      return Number(args[args.indexOf('-crf')+1]);
+    };
+    assert.ok(crf('compact') > crf('balanced'));
+    assert.ok(crf('balanced') > crf('high'));
+  }
 });
 
 test('upscale filenames and filters match the selected output', () => {
@@ -50,7 +73,8 @@ test('CSV with mixed newlines, quoted text and Cyrillic retains cell boundaries'
 });
 
 test('GZIP and Base64 restore arbitrary bytes across chunk boundaries', async () => {
-  const bytes = Uint8Array.from({length:106243},(_,i) => i % 256);
+  const bytes = new Uint8Array(3 * 1024 ** 2 + 17);
+  for (let i=0; i<bytes.length; i++) bytes[i] = i % 256;
   const batch = {controller:new AbortController()};
   const file = new File([bytes], 'file.bin');
   for (const format of ['gz','b64']) {

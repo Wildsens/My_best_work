@@ -25,7 +25,7 @@ export function UpscaleSettings({ settings, change, source }) {
         </select>
       </label>
       {output && !output.valid
-        ? <p role="alert">Above the {video ? '4K video' : '32 MP image'} limit. Choose a smaller factor.</p>
+        ? <p role="alert">Above the {video ? '4K video' : '64 MP image'} limit. Choose a smaller factor.</p>
         : <p>{pixelArt ? 'Keeps hard pixel edges on sprites and icons.' : 'Smooths edges on photos and video.'}</p>}
     </>}
   </div>;
