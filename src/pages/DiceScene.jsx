@@ -1,108 +1,183 @@
 import { useLayoutEffect, useRef } from 'react';
 import { diceFor, projectDie } from '../diceGeometry';
+import { cos, sin, createThrow, projectBody, results, STEP } from '../dicePhysics';
 import { canMove, reduced } from '../motion';
 
-const typeSize = {4:.69,6:.63,8:.55,10:.43,12:.43,20:.32};
+const typeSize = {4:.69,6:.69,8:.59,10:.45,12:.46,20:.36};
 
-function paintDie(ctx, die, index, time, x, y, radius) {
-  const direction = index%2 ? -1 : 1;
-  const spin = (1-time)**2 * Math.PI;
-  const jump = Math.abs(Math.sin(time*Math.PI*3)) * (1-time)**1.6;
-  const faces = projectDie(die, spin*(4+index%3), direction*spin*3.4);
+function shadow(ctx,x,y,radius,z) {
+  const lift = Math.max(0,z-.7);
   ctx.save();
-  ctx.translate(x - direction*spin*radius*.28, y);
+  ctx.translate(x+z*radius*.19,y+z*radius*.08);
+  ctx.scale(radius*(1+lift*.14),radius*.88);
+  const fill = ctx.createRadialGradient(0,0,.35,0,0,1.36);
+  fill.addColorStop(0,'#050214ed');
+  fill.addColorStop(.45,'#09041eac');
+  fill.addColorStop(1,'#09031e00');
+  ctx.globalAlpha = 1/(1+lift*.56);
+  ctx.fillStyle = fill;
+  ctx.fillRect(-1.4,-1.4,2.8,2.8);
+  ctx.restore();
+}
+
+function number(ctx,text,selected) {
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.font='bold 100px Georgia, serif';
+  ctx.fillStyle = '#18092f';
+  ctx.fillText(text,0,5);
+  ctx.fillStyle = selected ? '#fff9db' : '#e4d7ffa6';
+  ctx.fillText(text,0,0);
+  if (text==='6' || text==='9') ctx.fillRect(-15,40,30,4);
+}
+
+function paintDie(ctx,die,faces,x,y,radius) {
+  ctx.save();
+  ctx.translate(x,y);
   ctx.scale(radius,radius);
-  ctx.fillStyle = 'rgba(5,2,21,'+(.54-jump*.36)+')';
-  ctx.beginPath();
-  ctx.ellipse(0,.84,.78-jump*.25,.115,0,0,Math.PI*2);
-  ctx.fill();
-  ctx.translate(0,-jump*.55);
-  ctx.rotate(direction*spin*1.55);
   ctx.lineJoin = 'round';
+  const edge = ctx.createLinearGradient(-.4,-.8,.6,.8);
+  edge.addColorStop(0,'#fff7d8');
+  edge.addColorStop(.5,'#deb676');
+  edge.addColorStop(1,'#83537b');
   for (const face of faces) {
     const {points,n,u,v,center,text} = face;
     const light = Math.max(0, -.43*n[0]-.69*n[1]+.57*n[2]);
-    const hue = die.digit==='units' ? 219 : 259;
+    const hue = die.digit==='units' ? 208 : 262;
     const fill = ctx.createLinearGradient(-.35,-.85,.25,.85);
-    fill.addColorStop(0, 'hsl('+hue+' 82% '+(23+light*48)+'%)');
-    fill.addColorStop(1, 'hsl('+(hue-14)+' 62% '+(9+light*26)+'%)');
+    const shine = Math.pow(Math.max(0,-.24*n[0]-.39*n[1]+.888*n[2]),22);
+    fill.addColorStop(0,'hsl('+hue+' 78% '+(24+light*46+shine*22)+'%)');
+    fill.addColorStop(.55,'hsl('+(hue-7)+' 68% '+(13+light*33+shine*21)+'%)');
+    fill.addColorStop(1,'hsl('+(hue-17)+' 66% '+(10+light*21)+'%)');
     ctx.beginPath();
     for (const p of points) ctx.lineTo(p[0],p[1]);
     ctx.closePath();
     ctx.fillStyle = fill;
     ctx.fill();
-    ctx.lineWidth = Math.max(.023,1.35/radius);
+    ctx.lineWidth = Math.max(.035,1.65/radius);
     ctx.strokeStyle = '#251641';
     ctx.stroke();
-    ctx.lineWidth *= .52;
-    ctx.strokeStyle = 'rgba(255,232,189,'+(.58+light*.42)+')';
+    ctx.lineWidth *= .55;
+    ctx.strokeStyle = edge;
     ctx.stroke();
-    if (n[2]<.12 || (radius<36 && !face.selected)) continue;
+    if (n[2]<.09 || (radius<31 && !face.selected && !face.corners)) continue;
     ctx.save();
     ctx.clip();
-    const size = typeSize[die.sides] * (text.length>1 ? .93 : 1.12);
-    ctx.transform(u[0]*size,u[1]*size,v[0]*size,v[1]*size,center[0],center[1]);
-    ctx.scale(.01,.01);
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.font='bold 100px Georgia, serif';
-    ctx.fillStyle = '#1e104e';
-    ctx.fillText(text,0,6);
-    ctx.fillStyle = n[2]>.8 ? '#fff8e7' : 'rgba(237,220,255,'+(.18+.48*n[2])+')';
-    ctx.fillText(text,0,1);
-    if (text==='6' || text==='9') ctx.fillRect(-15,40,30,4);
+    if (face.corners) {
+      for (const corner of face.corners) {
+        const px = center[0]*.48+corner.point[0]*.52;
+        const py = center[1]*.48+corner.point[1]*.52;
+        ctx.save();
+        ctx.translate(px,py);
+        ctx.rotate(Math.atan2(corner.point[0]-center[0], center[1]-corner.point[1]));
+        ctx.scale(.0039,.0039);
+        number(ctx,corner.text,corner.selected);
+        ctx.restore();
+      }
+    } else {
+      const size = typeSize[die.sides] * (text.length>1 ? .92 : 1.13) / 100;
+      ctx.transform(u[0]*size,u[1]*size,v[0]*size,v[1]*size,center[0],center[1]);
+      number(ctx,text,face.selected);
+    }
     ctx.restore();
   }
   ctx.restore();
 }
 
-export default function DiceScene({ roll, sides }) {
+function drawTable(ctx,sim,w,h) {
+  const r = Math.min(w/(sim.width+.35),h/(sim.height*cos+.42));
+  const dice = sim.bodies.map(body=>{
+    const {x,y,z} = body.position;
+    return {body,x:w/2+x*r,y:h/2+(y*cos+.27)*r,z,depth:y*sin+z*cos};
+  }).sort((a,b)=>a.depth-b.depth);
+  for (const d of dice) shadow(ctx,d.x,d.y,r,d.z);
+  for (const d of dice) {
+    paintDie(ctx,d.body,projectBody(d.body),d.x,d.y-d.z*sin*r,r*(1+.036*(d.z-.7)));
+  }
+}
+
+function preview(ctx,sides,count,w,h) {
+  const dice = diceFor(sides,Array(count).fill(sides));
+  const pair = sides===100 ? 2 : 1;
+  const cols = pair*Math.min(count,Math.max(1,Math.round(Math.sqrt(count*w/(h*pair)))));
+  const rows = Math.ceil(dice.length/cols);
+  const r = Math.min(h*.32,h/(rows*2.35),w/(cols*2.35));
+  dice.forEach((die,i)=>{
+    const row = Math.floor(i/cols);
+    const length = Math.min(cols,dice.length-row*cols);
+    const x = w/2 + (i%cols-(length-1)/2)*r*2.15;
+    const y = h/2 + (row-(rows-1)/2)*r*2.12;
+    shadow(ctx,x,y+r*.27,r,.7);
+    paintDie(ctx,die,projectDie(die,0,0),x,y,r);
+  });
+}
+
+export default function DiceScene({roll,sides,count,onLand,onImpact}) {
   const canvas = useRef(null);
-  useLayoutEffect(() => {
+  useLayoutEffect(()=>{
     const el = canvas.current;
     const ctx = el.getContext('2d');
-    if (!ctx) return;
-    const dice = roll ? diceFor(roll.sides,roll.values) : diceFor(sides,[sides]);
-    const started = performance.now();
-    let frame, width, height;
-    function draw(now) {
-      if (!width || !height) return;
-      const elapsed = roll && canMove() && !document.hidden ? now-started : Infinity;
-      const pairs = dice[0].digit ? 2 : 1;
-      const count = dice.length/pairs;
-      const cols = Math.min(count,Math.max(1,Math.round(Math.sqrt(count*width/(height*pairs)))));
-      const rows = Math.ceil(count/cols);
-      const cell = Math.min(width/(cols*pairs),height/rows);
-      ctx.clearRect(0,0,width,height);
-      dice.forEach((die,i)=>{
-        const row = Math.floor(i/(cols*pairs));
-        const across = Math.min(cols*pairs,dice.length-row*cols*pairs);
-        const x = width/2 + (i%(cols*pairs) - (across-1)/2)*cell;
-        const y = height/2 + (row-(rows-1)/2)*cell;
-        const t = Math.min(1,Math.max(0,(elapsed-(i%6)*31)/900));
-        paintDie(ctx,die,i,t,x,y,.455*cell);
-      });
-      if (elapsed < 900 + Math.min(5,dice.length-1)*31) frame = requestAnimationFrame(draw);
+    let frame, w, h, sim, finished = false;
+    let last = performance.now(), accumulated = 0;
+    function paint() {
+      if (!ctx || !w || !h) return;
+      ctx.clearRect(0,0,w,h);
+      if (sim) drawTable(ctx,sim,w,h);
+      else preview(ctx,sides,count,w,h);
     }
     function resize() {
-      cancelAnimationFrame(frame);
       const dpr = Math.min(window.devicePixelRatio || 1,2);
-      width = el.clientWidth;
-      height = el.clientHeight;
-      el.width = Math.round(width*dpr);
-      el.height = Math.round(height*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);
+      w = el.clientWidth;
+      h = el.clientHeight;
+      el.width = Math.round(w*dpr);
+      el.height = Math.round(h*dpr);
+      ctx?.setTransform(dpr,0,0,dpr,0,0);
+      paint();
+    }
+    function draw(now) {
+      if (!sim || finished) return;
+      const instant = !canMove() || document.hidden || !ctx;
+      accumulated += instant ? 5 : Math.max(0,Math.min(.1,(now-last)/1000));
+      last = now;
+      while (accumulated>=STEP && !finished) {
+        finished = sim.step(instant ? null : onImpact);
+        accumulated -= STEP;
+      }
+      paint();
+      if (finished) {
+        if (instant && !document.hidden) onImpact('felt',6,0);
+        onLand(roll,results(sim.bodies));
+      } else frame = requestAnimationFrame(draw);
+    }
+    function visibility() {
+      cancelAnimationFrame(frame);
       draw(performance.now());
     }
+    if (roll) {
+      const aspect = el.clientWidth/(el.clientHeight || 1);
+      sim = createThrow(sides,roll.count,Math.max(1.12,Math.min(2.6,aspect)));
+    }
     resize();
+    if (roll) draw(last);
     const observer = new ResizeObserver(resize);
     observer.observe(el);
-    reduced.addEventListener('change',resize);
-    return () => {
+    reduced.addEventListener('change',visibility);
+    document.addEventListener('visibilitychange',visibility);
+    return ()=>{
       cancelAnimationFrame(frame);
       observer.disconnect();
-      reduced.removeEventListener('change',resize);
+      reduced.removeEventListener('change',visibility);
+      document.removeEventListener('visibilitychange',visibility);
     };
-  }, [roll, sides]);
-  return <canvas ref={canvas} aria-hidden="true"/>;
+  },[roll,sides,count,onLand,onImpact]);
+  return <div className="throw-tray" aria-hidden="true">
+    <svg viewBox="-100 -100 200 200" className="tray-inlay" fill="none" stroke="currentColor" strokeWidth=".65">
+      <circle r="84"/><circle r="88"/><circle r="49"/>
+      {Array.from({length:8},(_,i)=><g key={i} transform={'rotate('+i*45+')'}>
+        <path d="M-11 -27 L0 -78 L11 -27 L0 -43 Z M0 -78 V-43 M-4 -86 L0 -96 L4 -86 L0 -79 Z"/>
+        <path d="M-6 -57 L0 -74 L6 -57" />
+      </g>)}
+    </svg>
+    <canvas ref={canvas}/>
+  </div>;
 }

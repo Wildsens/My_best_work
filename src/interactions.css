@@ -49,7 +49,7 @@
   /* The newly mounted page remains interactive during the crossfade. */
   :root::view-transition { pointer-events:none; }
   html:not([data-paused]) {
-    .roll-total { animation:settle .38s var(--ease) .76s backwards; }
+    .roll-total { animation:settle .32s var(--ease) backwards; }
     .roll-history p, .cv-files li, .issues-grid > *, .cv-compare { animation:enter-page .35s var(--ease) backwards; }
     .cv-heading h1, .tracker-public h1, .dice h2, .page-intro:has(.direction-tabs) h1, .archive-header h1 {
       animation:reveal-line .58s var(--ease) backwards;

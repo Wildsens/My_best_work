@@ -1,5 +1,5 @@
 import ImageGallery from '../ImageGallery';
-import Dice from './Dice';
+import { lazy, Suspense } from 'react';
 import { Link, NavLink, Navigate, useParams } from 'react-router-dom';
 import PortfolioGrid from '../PortfolioGrid';
 import { DirectionTitle, SiteFooter, SiteHeader } from '../SiteChrome';
@@ -13,6 +13,7 @@ import botPreview from '../assets/tail-avatar-medium.webp';
 import adPreview from '../assets/wildsen-ad-creative-medium.webp';
 import minecraftPreview from '../assets/minecraft-server-template-medium.webp';
 
+const Dice = lazy(()=>import('./Dice'));
 const selectedDesigns = [
   {
     slug: 'info-doter',
@@ -73,7 +74,11 @@ export default function Work() {
           <div className="shell work-inner">
             {direction === 'programs' && <PortfolioGrid items={tools} label="Projects" />}
             {direction === 'designs' && <ImageGallery items={selectedDesigns} label="Selected designs" />}
-            {direction === 'dnd' && <Dice />}
+            {direction === 'dnd' && <div id="roll">
+              <Suspense fallback={<div role="status" className="dice-loading">Setting up the table…</div>}>
+                <Dice />
+              </Suspense>
+            </div>}
           </div>
         </div>
       </main>

@@ -21,6 +21,11 @@ function shareTags(path) {
     '<meta name="twitter:card" content="summary_large_image" />',
   ];
   if (route) tags.push('<link rel="modulepreload" href="/My_best_work/assets/'+route+'" />');
+  if (path==='/work/dnd') {
+    const dice = assets.find(name=>name.startsWith('Dice-') && name.endsWith('.js'));
+    if (!dice) throw new Error('Missing tabletop physics bundle');
+    tags.push('<link rel="modulepreload" href="/My_best_work/assets/'+dice+'" />');
+  }
   if (path==='/') {
     for (const font of assets.filter(name=>name.startsWith('instrument-serif-latin-400-') && name.endsWith('.woff2'))) {
       tags.push('<link rel="preload" as="font" type="font/woff2" crossorigin href="/My_best_work/assets/'+font+'" />');
