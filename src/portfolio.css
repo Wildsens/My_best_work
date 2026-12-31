@@ -69,7 +69,7 @@ body:has(.finder[open]) { overflow:hidden; }
 .project-card .project-card-image { aspect-ratio:1.9; border-radius:1rem; background:var(--surface); border:1px solid var(--dark-line); }
 .project-card[data-project=info] .project-card-image { background:#fff; padding:2.8%; }
 .project-card[data-project=tail-bot] .project-card-image { background:#281125; object-fit:cover; object-position:50% 36%; }
-.project-card[data-project=convertor] .project-card-image { object-fit:cover; }
+.project-card[data-project=upscaler] .project-card-image { object-fit:cover; }
 .project-card .project-card-content { padding:1.2rem .2rem; align-items:flex-start; gap:.45rem; }
 .project-card-content h2, .design-gallery figcaption h2, .tail-demo h2, .tracker-public .dota-updates h2, .reports-heading {
   font-size:clamp(1.4rem,2.1vw,2.2rem); font-weight:520; letter-spacing:-.045em; margin:0;
@@ -91,7 +91,7 @@ body:has(.finder[open]) { overflow:hidden; }
 .design-gallery .art-viewer img { aspect-ratio:auto; touch-action:pan-y pinch-zoom; }
 .ads-screens figure > a img { aspect-ratio:auto; height:auto; }
 .design-gallery .art-viewer .viewer-bar a { overflow:visible; }
-.dice { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,7vw,8rem); margin-top:clamp(2rem,5vw,6rem); align-items:start; }
+.dice { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(2rem,5vw,6rem); align-items:start; scroll-margin:2rem; }
 .dice h2, .tail-intro h1, .tracker-public .issues-title { font:400 clamp(3rem,6.4vw,7.5rem)/1.02 var(--display); letter-spacing:-.04em; margin:0; }
 .dice-sides { margin:1.75rem 0 1rem; flex-wrap:wrap; }
 .dice-sides button, .dice-count button { border-radius:50%; border:1px solid var(--line); font-size:.89rem; }
@@ -104,11 +104,18 @@ body:has(.finder[open]) { overflow:hidden; }
 }
 .dice .dice-go, .tail-public .primary-link { margin-top:1.5rem; padding:.95rem 1.65rem; border-radius:999px; font-weight:550; }
 .dice button:enabled:hover, .tail-public .primary-link:hover { color:var(--pill-text,#16131d); background:var(--pill-hover,#e0d5ff); }
-.dice-results { background:var(--surface); border:1px solid var(--line); padding:1.5rem; border-radius:1.2rem; }
-.dice-results [role=status] { min-height:18rem; display:grid; align-content:center; text-align:center; gap:1rem; }
-.dice-results strong { font:normal 8rem/1 var(--display); color:var(--accent); }
-.dice-results p { color:var(--soft); margin:0; overflow-wrap:anywhere; }
-.dice-results div+div p { display:flex; justify-content:space-between; padding:.75rem 0; border-top:1px solid var(--line); }
+.dice-stage {
+  background:linear-gradient(#10033139,#10072563 52%,#09071bee),url('./assets/valley.webp') center / cover #120c24;
+  border:1px solid var(--line); border-radius:1.2rem; overflow:hidden; scroll-margin:1rem;
+  color:#fff; padding:1rem; text-align:center;
+}
+.dice-stage canvas { width:100%; height:clamp(14rem,22vw,21rem); display:block; filter:drop-shadow(0 8px 16px #150b3499); }
+.dice-stage [role=status] { min-height:6rem; display:grid; align-items:center; }
+.roll-total { display:flex; justify-content:center; align-items:center; gap:.25rem 1.25rem; flex-wrap:wrap; }
+.roll-total strong { font:normal 4.2rem/1 var(--display); color:#eadfff; }
+.roll-total p { flex-basis:100%; font-size:.94rem; }
+.dice-results p { margin:0; overflow-wrap:anywhere; }
+.roll-history p { display:flex; justify-content:space-between; padding:.75rem 0; border-top:1px solid var(--line); }
 .dice-results button { margin-left:auto; color:var(--accent); font-size:.85rem; }
 .tail-public { background:var(--night); color:var(--text); }
 .tail-intro { display:grid; grid-template-columns:1fr minmax(16rem,36%); align-items:center; margin:1.8rem 0 clamp(3rem,6vw,6rem); gap:4vw; }
@@ -118,7 +125,7 @@ body:has(.finder[open]) { overflow:hidden; }
 .tail-public .tail-demo img { border-radius:1.1rem; border-color:var(--dark-line); width:100%; }
 .tail-demo h2 { padding-bottom:.65rem; }
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-paused]) :is(.finder[open],.dice-results strong,.tail-intro,.campaign-art) { animation:rise .48s var(--ease) backwards; }
+  html:not([data-paused]) :is(.finder[open],.tail-intro) { animation:rise .48s var(--ease) backwards; }
   .project-card img, .art-expand, .shape-switch svg { transition:transform .5s var(--ease); }
   html:not([data-paused]) .project-card:hover > img { transform:translateY(-4px); }
   html:not([data-paused]) .shape-switch:hover svg { transform:rotate(20deg); }
@@ -145,7 +152,9 @@ body:has(.finder[open]) { overflow:hidden; }
   .selection .features { margin-top:1rem; }
   .campaign-link { font-size:clamp(1.65rem,6vw,2.25rem); }
   .project-grid[aria-label="Projects"] { gap:1.5rem; }
-  .dice-results [role=status] { min-height:13rem; }
+  .dice { gap:1.25rem; }
+  .dice .dice-go { width:100%; }
+  .dice-stage canvas { height:clamp(12rem,52vw,15rem); }
   .dice-sides { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; }
   .dice-sides button { border-radius:2rem; }
   .dice-sides button:last-child { grid-column:span 2; }

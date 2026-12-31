@@ -5,11 +5,15 @@ export const pageMetadata = {
   },
   '/work/programs': {
     title: 'Programs & Scripts | WILDSEN',
-    description: 'Explore Wildsen’s software projects, including Convertor, Info Doter, Tail Bot, and WILDSEN Ads.',
+    description: 'Explore AI Upscaler, File Converter, Info Doter, Tail Bot and WILDSEN Ads.',
   },
   '/convertor': {
-    title: 'File Convertor | WILDSEN',
-    description: 'Upscale images and video up to 4× with local AI. Convert video, audio, images, documents and spreadsheets in your browser.',
+    title: 'File Converter | WILDSEN',
+    description: 'Convert video, audio, images, documents and spreadsheets in your browser.',
+  },
+  '/upscaler': {
+    title: 'AI Upscaler | WILDSEN',
+    description: 'Upscale images and videos up to 4× with AI on your device. Compare the original with the result before downloading.',
   },
   '/work/designs': {
     title: 'Designs | WILDSEN',

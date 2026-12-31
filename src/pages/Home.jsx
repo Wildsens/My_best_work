@@ -6,10 +6,12 @@ import { directions, tools } from '../portfolio';
 import { useSculpture } from '../Sculpture';
 import { transition, tilt } from '../motion';
 import AdsCover from '../AdsCover';
+import FormatCover from '../FormatCover';
 import knight from '../assets/wildsen-ad-creative-medium.webp';
 
 const featured = [
-  { ...tools.find(tool => tool.to === '/convertor/'), name:'AI Upscaler', type:'Images and video · Runs on your device', to:'/convertor/?mode=ai', cover:'ai' },
+  { ...tools.find(tool => tool.to === '/upscaler/'), type:'Image and video enlargement', cover:'ai' },
+  { ...tools.find(tool => tool.to === '/convertor/'), type:'Media, documents and tables', cover:'formats' },
   { ...tools.find(tool => tool.to === '/info'), type: 'Dota 2 update tracker', cover: 'doter' },
   { ...tools.find(tool => tool.to === '/tail-bot'), type: 'Telegram bot', cover: 'tail' },
   { ...tools.find(tool => tool.to === '/wildsen-ads'), type: 'Telegram Mini App · Archived', cover: 'ads' },
@@ -85,7 +87,7 @@ function SelectedWork() {
             <Link to={to} onPointerMove={list ? undefined : tilt}>
               <div className={'cover cover-' + cover} style={{ '--project': 'cover-' + cover }}>
                 {cover === 'ai' && <div className="cover-scale" aria-hidden="true">2<em>×</em> 3<em>×</em> 4<em>×</em></div>}
-                {screens ? <AdsCover screens={screens} /> : <img loading="lazy" src={img} width="680" height="680" alt="" />}
+                {cover === 'formats' ? <FormatCover /> : screens ? <AdsCover screens={screens} /> : <img loading="lazy" src={img} width="680" height="680" alt="" />}
               </div>
               <h3>{name}</h3>
               <p>{type}</p>

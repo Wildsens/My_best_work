@@ -7,9 +7,9 @@ const assets = await readdir(new URL('assets/',dist));
 const previews = {
   '/':'ribbon', '/work/programs':'Convertor', '/work/designs':'wildsen-ad-creative-medium',
   '/work/dnd':'valley', '/tail-bot':'tail-avatar-medium', '/convertor':'Convertor',
-  '/info':'info-doter-logo-medium', '/wildsen-ads':'catalog',
+  '/info':'info-doter-logo-medium', '/wildsen-ads':'catalog', '/upscaler':'Convertor',
 };
-const modules = { '/info':'Info_git_Dota', '/convertor':'Convertor', '/tail-bot':'TailBot', '/wildsen-ads':'WildsenAds' };
+const modules = { '/info':'Info_git_Dota', '/convertor':'Convertor', '/upscaler':'Convertor', '/tail-bot':'TailBot', '/wildsen-ads':'WildsenAds' };
 function shareTags(path) {
   const image = assets.find(name=>name.startsWith(previews[path]+'-') && name.endsWith('.webp'));
   if (!image) throw new Error('Missing preview for '+path);

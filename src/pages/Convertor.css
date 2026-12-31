@@ -142,8 +142,6 @@
 }
 .cv-kinds button:is(:hover,[aria-pressed=true]) { color: var(--accent); border-color: var(--accent); }
 .cv-kinds button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 11%, transparent); }
-.cv-kinds .cv-upscale-tab { color: var(--accent); margin-left: auto; }
-.cv .cv-kinds .cv-upscale-tab[aria-pressed=true] { background: var(--pill); color: var(--pill-text,#16131d); }
 .cv .cv-kinds button[aria-pressed=true], .cv .cv-formats button[aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor; }
 @media (forced-colors:active) {
   .cv button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -4px; }
@@ -203,7 +201,6 @@
   .cv-kinds { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; margin-bottom: .9rem; }
   .cv-kinds button { padding: .3rem; font-size: clamp(.75rem, 3vw, .95rem); gap: .33rem; }
   .cv-kinds svg { width: 1rem; }
-  .cv-kinds .cv-upscale-tab { grid-column: 1/-1; margin-left: 0; }
   .cv-heading { margin-bottom: 1.7rem; }
   .cv { padding-top: 0; }
   .cv-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
@@ -219,6 +216,6 @@
   .cv-formats button { font-size: .82rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-paused]) .cv-waves { animation: cv-wave 1.25s cubic-bezier(.2,.7,.3,1) backwards; }
+  html:not([data-paused]) .cv-waves { animation:cv-wave 1.1s var(--ease) backwards, wave-lift 6s ease-in-out 1.1s infinite; }
   @keyframes cv-wave { from { opacity: 0; transform: translateY(15%); } }
 }

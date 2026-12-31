@@ -64,18 +64,18 @@ function description(name, format) {
   return 'Aspect ratio is preserved. Animated images export as stills.';
 }
 
-function Settings({ name, settings, change, busy, source }) {
+function Settings({ name, settings, change, busy, source, upscaler }) {
   const { format, quality, limit, background, kind, height, bitrate } = settings;
   if (kind === 'upscale') return <fieldset disabled={busy} className="cv-settings">
     <UpscaleSettings settings={settings} change={change} />
     <p className="cv-upscale-hint">Images start as PNG and videos as MP4. You can change the format after choosing a file.</p>
   </fieldset>;
   const enlarged = canScale(settings) && settings.scale > 1;
-  const choices = outputs(name);
+  const choices = outputs(name).filter(format => !upscaler || canScale({kind, format}));
   const image = kind === 'image' && ['jpg','png','webp','pdf'].includes(format);
   const video = ['mp4','webm','mov','mkv'].includes(format);
   const audio = audioFormats.includes(format);
-  const quick = kind === 'video' ? ['mp4','webm','mp3'] : choices.slice(0,3);
+  const quick = kind === 'video' && !upscaler ? ['mp4','webm','mp3'] : choices.slice(0,3);
   return (
     <fieldset disabled={busy} className="cv-settings">
       <legend className="sr-only">Conversion settings</legend>
@@ -91,7 +91,7 @@ function Settings({ name, settings, change, busy, source }) {
           </button>
         ))}
       </div>
-      {canScale(settings) && <UpscaleSettings settings={settings} change={change} source={source} />}
+      {canScale(settings) && <UpscaleSettings settings={settings} change={change} source={source} required={upscaler} />}
       {image && ['jpg','webp'].includes(format) && <>
         <label>Maximum file size
           <select value={settings.maxKB} onChange={e => change({ maxKB:Number(e.target.value) })}>
@@ -136,6 +136,33 @@ function Settings({ name, settings, change, busy, source }) {
 }
 
 export default function Convertor() {
+  const { pathname } = useLocation();
+  const upscale = pathname.startsWith('/upscaler');
+  // Keep independent queues alive while switching between the two tools.
+  return <>
+    <div className="hero-band"><SiteHeader /></div>
+    <main className="work-page work-body cv" id="main-content">
+      <div className="shell">
+        <div className="cv-tools">
+          <Link className="back-link" to="/work/programs">← Programs &amp; Scripts</Link>
+          <nav className="tool-tabs" aria-label="File tools">
+            <Link to="/convertor/" aria-current={!upscale ? 'page' : undefined}><Files size={16}/>File Converter</Link>
+            <Link to="/upscaler/" aria-current={upscale ? 'page' : undefined}><Sparkles size={16}/>AI Upscaler</Link>
+          </nav>
+        </div>
+        <header className="cv-heading">
+          <h1 key={pathname}>{upscale ? <>AI <em>Upscaler</em></> : <>File <em>Converter</em></>}</h1>
+          <span><LockKeyhole size={15} /> Files stay on your device</span>
+        </header>
+        <Workspace visible={!upscale} upscaler={false} />
+        <Workspace visible={upscale} upscaler />
+      </div>
+    </main>
+    <SiteFooter />
+  </>;
+}
+
+function Workspace({visible, upscaler}) {
   const picker = useRef(null);
   const job = useRef(null);
   const [items, setItems] = useState([]);
@@ -145,11 +172,7 @@ export default function Convertor() {
   const [progress, setProgress] = useState(0);
   const [notice, setNotice] = useState('');
   const [measured, setMeasured] = useState(null);
-  const { search } = useLocation();
-  const [preset, setPreset] = useState(() => new URLSearchParams(search).get('mode') === 'ai' ? aiPreset : optionsFor(examples.video));
-  useEffect(() => {
-    setPreset(new URLSearchParams(search).get('mode') === 'ai' ? aiPreset : optionsFor(examples.video));
-  }, [search]);
+  const [preset, setPreset] = useState(() => upscaler ? aiPreset : optionsFor(examples.video));
   const [remaining, setRemaining] = useState('');
   const current = items[active];
   const settings = current?.settings ?? preset;
@@ -170,6 +193,7 @@ export default function Convertor() {
   }
   useEffect(() => cancel, []);
   useEffect(() => {
+    if (!visible) return;
     function paste(event) {
       const files = event.clipboardData?.files;
       if (!files?.length || busy || event.defaultPrevented || document.querySelector('dialog[open]') ||
@@ -192,7 +216,7 @@ export default function Convertor() {
         issues.add(issue);
       } else {
         const defaults = optionsFor(file.name);
-        if (settings.kind === 'upscale' && !canScale(defaults)) {
+        if (upscaler && !canScale(defaults)) {
           issues.add('Choose images or videos for upscaling.');
           continue;
         }
@@ -311,124 +335,110 @@ export default function Convertor() {
     }
   }
 
+  if (!visible) return null;
   const canSave = !pending && ready.length > 0;
   return (
     <>
-      <div className="hero-band"><SiteHeader /></div>
-      <main className="work-page work-body cv" id="main-content">
-        <div className="shell">
-          <div className="cv-tools">
-            <Link className="back-link" to="/work/programs">← Programs &amp; Scripts</Link>
-          </div>
-          <header className="cv-heading">
-            <h1>File <em>Convertor</em></h1>
-            <span><LockKeyhole size={15} /> Files stay on your device</span>
-          </header>
-          {!current && <div className="cv-kinds" role="group" aria-label="Conversion presets">
-            {Object.entries(kinds).map(([key, title]) => {
-              const Symbol = icons[key];
-              return <button key={key} type="button" aria-pressed={kind === key} onClick={() => { setPreset(optionsFor(examples[key])); setNotice(''); }}>
-                <Symbol size={17} /> {title}
-              </button>;
-            })}
-            <button type="button" className="cv-upscale-tab" aria-pressed={kind === 'upscale'}
-              onClick={() => { setPreset(aiPreset); setNotice(''); }}>
-              <Sparkles size={17} /> AI Upscale
-            </button>
-          </div>}
-          <div className="cv-grid">
-            <section className="cv-source" aria-label="Source files">
-              <input type="file" ref={picker} hidden multiple disabled={!!busy}
-                accept={kind === 'upscale' ? 'image/*,video/*' : undefined}
-                onChange={e => { add(e.target.files); e.target.value = ''; }} />
-              <div className={'cv-drop' + (drag ? ' dragging' : '') + (current ? ' loaded' : '')}
-                onDragOver={e => { e.preventDefault(); if (!busy) setDrag(true); }}
-                onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDrag(false); }}
-                onDrop={e => { e.preventDefault(); setDrag(false); add(e.dataTransfer.files); }}>
-                {current ? <>
-                  {enlarged && kind === 'image' && current.result
-                    ? <CompareImage item={current} />
-                    : enlarged && kind === 'video' && current.result
-                    ? <CompareVideo key={active} item={current} />
-                    : <Preview item={current} onSize={setMeasured} />}
-                  <button className="cv-add" type="button" disabled={!!busy} onClick={() => picker.current.click()}>
-                    <Plus size={17} /> Add files
-                  </button>
-                </> : <>
-                  <svg className="cv-waves" viewBox="0 0 700 380" preserveAspectRatio="none" aria-hidden="true">
-                    {Array.from({ length: 26 }, (_, n) => (
-                      <path key={n} d={`M-20 ${130 + n * 10} C120 ${525 - n * 4}, 510 ${540 - n * 3}, 720 ${120 + n * 11}`} />
-                    ))}
-                  </svg>
-                  <Icon className="cv-icon" size={46} strokeWidth={1.25} />
-                  <h2>{kind === 'upscale' ? 'Drop an image or video' : 'Drop or paste files'}</h2>
-                  <p>{hints[kind]}</p>
-                  <button type="button" className="cv-pick" aria-describedby="cv-limits" disabled={!!busy} onClick={() => picker.current.click()}>Choose files</button>
-                  <button type="button" className="cv-example" disabled={!!busy} onClick={example}>Try a sample image</button>
-                </>}
-              </div>
-              <div className="cv-notes">
-                <span id="cv-limits">{items.length
-                  ? `${items.length} / ${limits.files} files · ${size(totalBytes)} / ${limits.batchGB} GB`
-                  : `${limits.files} files · ${limits.fileGB} GB each · ${limits.batchGB} GB total`}</span>
-                {current ? <button type="button" disabled={!!busy} onClick={() => { setItems([]); setMeasured(null); setActive(0); setNotice(''); }}>Clear all</button>
-                  : <span>Paste a screenshot or choose files</span>}
-              </div>
-
-              <ul className="cv-files">
-                {items.map(({ file, result, error, settings: output }, index) => (
-                  <li key={index} className={active === index ? 'selected' : ''}>
-                    <button className="cv-file" type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
-                      <span className="cv-ext">{canScale(output) && output.scale > 1 && (output.ai ? 'AI ' : '') + output.scale + '× '}{label(output.format)}</span>
-                      <span><strong>{result?.name ?? file.name}</strong>
-                        {error ? <small role="alert">{error}</small> :
-                          <small>{size(file.size)} {result && `→ ${size(result.blob.size)}`} {result?.width && `· ${result.width} × ${result.height}`}</small>}
-                      </span>
-                    </button>
-                    {result && <button type="button" aria-label={'Download ' + result.name} onClick={() => download(result.blob, result.name)}><Download size={18} /></button>}
-                    <button type="button" disabled={!!busy} aria-label={'Remove ' + file.name} onClick={() => remove(index)}><X size={18} /></button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section className="cv-panel" aria-label="Output">
-              {current && <div className="cv-current">
-                <Icon size={20} /><strong title={current.file.name}>{current.file.name}</strong>
-                {items.length > 1 && <select aria-label="Selected file" value={active} onChange={e => setActive(Number(e.target.value))}>
-                  {items.map(({file},i) => <option value={i} key={i}>{i+1}. {file.name}</option>)}
-                </select>}
-              </div>}
-              <Settings name={current?.file.name ?? examples[kind]} settings={settings} change={change} busy={!!busy} source={source} />
-              {items.filter(i => i.settings.kind === kind && outputs(i.file.name).includes(format)).length > 1 &&
-                <button className="cv-apply" type="button" disabled={!!busy} onClick={() => change({},true)}>Apply to all compatible files of this type</button>}
-              {notice && <p role="alert">{notice}</p>}
-              <button type="button" className="cv-action" disabled={!current || !!busy || (!!tooLarge && !canSave && items.length === 1)} onClick={canSave ? save : convert}>
-                <span>{busy || (canSave ? ready.length === 1 ? 'Download file' : `Download ZIP (${ready.length})`
-                  : items.length > 1 ? 'Convert files' : enlarged ? (settings.ai ? 'AI upscale ' : 'Upscale ') + settings.scale + '×' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
-                {canSave ? <Download size={19} /> : <ArrowRight size={19} />}
+      {!current && !upscaler && <div className="cv-kinds" role="group" aria-label="Conversion presets">
+        {Object.entries(kinds).map(([key, title]) => {
+          const Symbol = icons[key];
+          return <button key={key} type="button" aria-pressed={kind === key} onClick={() => { setPreset(optionsFor(examples[key])); setNotice(''); }}>
+            <Symbol size={17} /> {title}
+          </button>;
+        })}
+      </div>}
+      <div className="cv-grid">
+        <section className="cv-source" aria-label="Source files">
+          <input type="file" ref={picker} hidden multiple disabled={!!busy}
+            accept={upscaler ? 'image/*,video/*' : undefined}
+            onChange={e => { add(e.target.files); e.target.value = ''; }} />
+          <div className={'cv-drop' + (drag ? ' dragging' : '') + (current ? ' loaded' : '')}
+            onDragOver={e => { e.preventDefault(); if (!busy) setDrag(true); }}
+            onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDrag(false); }}
+            onDrop={e => { e.preventDefault(); setDrag(false); add(e.dataTransfer.files); }}>
+            {current ? <>
+              {enlarged && kind === 'image' && current.result
+                ? <CompareImage item={current} />
+                : enlarged && kind === 'video' && current.result
+                ? <CompareVideo key={active} item={current} />
+                : <Preview item={current} onSize={setMeasured} />}
+              <button className="cv-add" type="button" disabled={!!busy} onClick={() => picker.current.click()}>
+                <Plus size={17} /> Add files
               </button>
-              <span role="status" className="sr-only">{busy ? 'Processing files' : canSave ? ready.length + ' ready to download' : ''}</span>
-              {busy && job.current && <>
-                <progress className="cv-progress" aria-label="Batch progress" max="1" value={progress || undefined} />
-                {remaining && <p className="cv-eta">{remaining}</p>}
-                <button type="button" className="cv-cancel" onClick={() => { cancel(); setBusy(''); setNotice('Stopped. Your files are still here.'); }}>Cancel</button>
-              </>}
-            </section>
+            </> : <>
+              <svg className="cv-waves" viewBox="0 0 700 380" preserveAspectRatio="none" aria-hidden="true">
+                {Array.from({ length: 26 }, (_, n) => (
+                  <path key={n} d={`M-20 ${130 + n * 10} C120 ${525 - n * 4}, 510 ${540 - n * 3}, 720 ${120 + n * 11}`} />
+                ))}
+              </svg>
+              <Icon className="cv-icon" size={46} strokeWidth={1.25} />
+              <h2>{kind === 'upscale' ? 'Drop an image or video' : 'Drop or paste files'}</h2>
+              <p>{hints[kind]}</p>
+              <button type="button" className="cv-pick" aria-describedby="cv-limits" disabled={!!busy} onClick={() => picker.current.click()}>Choose files</button>
+              <button type="button" className="cv-example" disabled={!!busy} onClick={example}>Try a sample image</button>
+            </>}
           </div>
-          <details className="cv-info">
-            <summary>Supported conversions &amp; limits</summary>
-            <p>Choose up to {limits.files} files, {limits.fileGB} GB each and {limits.batchGB} GB total. Files are processed one at a time. If your device runs low on memory, try a lower resolution or a smaller batch.</p>
-            <p>Upscale by 2×, 3× or 4× per side. Images support up to 64 megapixels and 16,384 px per side. Video upscaling supports up to 4K (4096 × 2160 pixels or equivalent, 4096 px per side).</p>
-            <p>Anime4K runs on your device and estimates detail. It works best on line art and animation. 2× uses one neural pass, 4× uses two, and 3× reduces the 4× result. Video is processed frame by frame at a constant rate with the first audio track. Long clips may take time and fine details may flicker.</p>
-            <p>For JPG and WebP, choose a maximum file size to automatically lower quality as needed. If the image still exceeds the limit, reduce the longest side.</p>
-            <p>Choose any file. Select each item in a batch to change its output. For other file types, use ZIP, GZIP or Base64 to keep the original contents.</p>
-            <p>Video and audio load a 35 MB engine on first use. Large files can take time or exceed your device’s memory. Video to GIF exports up to 12 seconds. Animated images converted to still formats keep one frame.</p>
-            <p>Document and table conversions support up to {limits.documentMB} MB per file. Documents export text only. PDF image export uses page one. Tables use the first worksheet and export values as text. Password-protected files and OCR are unsupported.</p>
-            <a href={import.meta.env.BASE_URL + 'converter-licenses.txt'}>Open-source credits</a>
-          </details>
-        </div>
-      </main>
-      <SiteFooter />
+          <div className="cv-notes">
+            <span id="cv-limits">{items.length
+              ? `${items.length} / ${limits.files} files · ${size(totalBytes)} / ${limits.batchGB} GB`
+              : `${limits.files} files · ${limits.fileGB} GB each · ${limits.batchGB} GB total`}</span>
+            {current ? <button type="button" disabled={!!busy} onClick={() => { setItems([]); setMeasured(null); setActive(0); setNotice(''); }}>Clear all</button>
+              : <span>Paste a screenshot or choose files</span>}
+          </div>
+
+          <ul className="cv-files">
+            {items.map(({ file, result, error, settings: output }, index) => (
+              <li key={index} className={active === index ? 'selected' : ''}>
+                <button className="cv-file" type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
+                  <span className="cv-ext">{canScale(output) && output.scale > 1 && (output.ai ? 'AI ' : '') + output.scale + '× '}{label(output.format)}</span>
+                  <span><strong>{result?.name ?? file.name}</strong>
+                    {error ? <small role="alert">{error}</small> :
+                      <small>{size(file.size)} {result && `→ ${size(result.blob.size)}`} {result?.width && `· ${result.width} × ${result.height}`}</small>}
+                  </span>
+                </button>
+                {result && <button type="button" aria-label={'Download ' + result.name} onClick={() => download(result.blob, result.name)}><Download size={18} /></button>}
+                <button type="button" disabled={!!busy} aria-label={'Remove ' + file.name} onClick={() => remove(index)}><X size={18} /></button>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="cv-panel" aria-label="Output">
+          {current && <div className="cv-current">
+            <Icon size={20} /><strong title={current.file.name}>{current.file.name}</strong>
+            {items.length > 1 && <select aria-label="Selected file" value={active} onChange={e => setActive(Number(e.target.value))}>
+              {items.map(({file},i) => <option value={i} key={i}>{i+1}. {file.name}</option>)}
+            </select>}
+          </div>}
+          <Settings name={current?.file.name ?? examples[kind]} settings={settings} change={change} busy={!!busy} source={source} upscaler={upscaler} />
+          {items.filter(i => i.settings.kind === kind && outputs(i.file.name).includes(format)).length > 1 &&
+            <button className="cv-apply" type="button" disabled={!!busy} onClick={() => change({},true)}>Apply to all compatible files of this type</button>}
+          {notice && <p role="alert">{notice}</p>}
+          <button type="button" className="cv-action" disabled={!current || !!busy || (!!tooLarge && !canSave && items.length === 1)} onClick={canSave ? save : convert}>
+            <span>{busy || (canSave ? ready.length === 1 ? 'Download file' : `Download ZIP (${ready.length})`
+              : items.length > 1 ? (upscaler ? 'Upscale files' : 'Convert files') : enlarged ? (settings.ai ? 'AI upscale ' : 'Upscale ') + settings.scale + '×' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
+            {canSave ? <Download size={19} /> : <ArrowRight size={19} />}
+          </button>
+          <span role="status" className="sr-only">{busy ? 'Processing files' : canSave ? ready.length + ' ready to download' : ''}</span>
+          {busy && job.current && <>
+            <progress className="cv-progress" aria-label="Batch progress" max="1" value={progress || undefined} />
+            {remaining && <p className="cv-eta">{remaining}</p>}
+            <button type="button" className="cv-cancel" onClick={() => { cancel(); setBusy(''); setNotice('Stopped. Your files are still here.'); }}>Cancel</button>
+          </>}
+        </section>
+      </div>
+      <details className="cv-info">
+        <summary>{upscaler ? 'Upscaling methods & limits' : 'Supported conversions & limits'}</summary>
+        <p>Choose up to {limits.files} files, {limits.fileGB} GB each and {limits.batchGB} GB total. Files are processed one at a time. If your device runs low on memory, try a lower resolution or a smaller batch.</p>
+        <p>Upscale by 2×, 3× or 4× per side. Images support up to 64 megapixels and 16,384 px per side. Video upscaling supports up to 4K (4096 × 2160 pixels or equivalent, 4096 px per side).</p>
+        <p>Anime4K runs on your device and estimates detail. It works best on line art and animation. 2× uses one neural pass, 4× uses two, and 3× reduces the 4× result. Video is processed frame by frame at a constant rate with the first audio track. Long clips may take time and fine details may flicker.</p>
+        <p>For JPG and WebP, choose a maximum file size to automatically lower quality as needed. If the image still exceeds the limit, reduce the longest side.</p>
+        {upscaler ? <p>Video processing loads a 35 MB engine on first use. Animated images export a single frame.</p> : <>
+        <p>Choose any file. Select each item in a batch to change its output. For other file types, use ZIP, GZIP or Base64 to keep the original contents.</p>
+        <p>Video and audio load a 35 MB engine on first use. Large files can take time or exceed your device’s memory. Video to GIF exports up to 12 seconds. Animated images converted to still formats keep one frame.</p>
+        <p>Document and table conversions support up to {limits.documentMB} MB per file. Documents export text only. PDF image export uses page one. Tables use the first worksheet and export values as text. Password-protected files and OCR are unsupported.</p>
+        </>}
+        <a href={import.meta.env.BASE_URL + 'converter-licenses.txt'}>Open-source credits</a>
+      </details>
     </>
   );
 }

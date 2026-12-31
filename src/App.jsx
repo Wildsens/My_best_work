@@ -1,19 +1,73 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
-import { useReveals } from './motion';
+import { pageMotion, useReveals } from './motion';
 import { findPagePath, getCanonicalUrl, getPageMetadata } from './pageMetadata';
 
-const Issues = lazy(() => import('./pages/Info_git_Dota'));
-const TailBot = lazy(() => import('./pages/TailBot'));
-const WildsenAds = lazy(() => import('./pages/WildsenAds'));
-const Work = lazy(() => import('./pages/Work'));
-const Convertor = lazy(() => import('./pages/Convertor'));
+const loadTools = () => import('./pages/Convertor');
+const loadWork = () => import('./pages/Work');
+const loaders = {
+  '/info': () => import('./pages/Info_git_Dota'),
+  '/tail-bot': () => import('./pages/TailBot'),
+  '/wildsen-ads': () => import('./pages/WildsenAds'),
+  '/upscaler': loadTools,
+  '/convertor': loadTools,
+};
+
+function loaderFor(path) {
+  return path.startsWith('/work/') ? loadWork : loaders[findPagePath(path)];
+}
+
+function warmLink(event) {
+  const link = event.target.closest('a');
+  const base = import.meta.env.BASE_URL;
+  if (!link || link.origin !== window.location.origin || !link.pathname.startsWith(base)) return;
+  loaderFor(link.pathname.slice(base.length - 1))?.().catch(() => {});
+}
 
 export default function App() {
-  const { pathname, search, hash } = useLocation();
+  const location = useLocation();
+  const [view, setView] = useState(() => ({ location, Page: loaderFor(location.pathname) ? null : Home }));
+  const { pathname, search, hash } = view.location;
   const previous = useRef({pathname,hash});
-  useReveals(pathname);
+  useReveals(view.Page && pathname);
+
+  useEffect(() => {
+    if (navigator.connection?.saveData) return;
+    document.addEventListener('pointerover', warmLink);
+    document.addEventListener('focusin', warmLink);
+    return () => {
+      document.removeEventListener('pointerover', warmLink);
+      document.removeEventListener('focusin', warmLink);
+    };
+  }, []);
+
+  // Keep the previous screen intact until the next chunk and its styles are ready.
+  useEffect(() => {
+    if (view.Page && location.pathname === pathname) {
+      if (view.location !== location) setView({ ...view, location });
+      return;
+    }
+    let stale = false;
+    let outgoing;
+    async function navigate() {
+      const load = loaderFor(location.pathname);
+      let Page;
+      try {
+        Page = load ? (await load()).default : Home;
+      } catch {
+        Page = LoadError;
+      }
+      if (stale) return;
+      if (view.Page) {
+        outgoing = pageMotion('leave');
+        if (outgoing) await outgoing.finished.catch(() => {});
+      }
+      if (!stale) setView({ location, Page });
+    }
+    navigate();
+    return () => { stale = true; outgoing?.cancel(); };
+  }, [location, pathname, view]);
 
   useEffect(() => {
     const { title, description, language = 'en' } = getPageMetadata(pathname);
@@ -26,15 +80,23 @@ export default function App() {
     document.querySelector('meta[property="og:url"]')?.setAttribute('content',getCanonicalUrl(pathname));
   }, [pathname]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!view.Page) return;
     const anchor = hash && document.getElementById(hash.slice(1));
     if (anchor) {
-      anchor.scrollIntoView();
-    } else if (!hash && (previous.current.pathname !== pathname || previous.current.hash)) {
+      anchor.scrollIntoView({ behavior: previous.current.pathname === pathname ? 'auto' : 'instant' });
+    } else if (previous.current.pathname !== pathname || previous.current.hash) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
+    if (previous.current.pathname !== pathname) pageMotion('enter');
     previous.current = {pathname,hash};
-  }, [pathname, hash, search]);
+  }, [pathname, hash, view.Page]);
+
+  const params = new URLSearchParams(search);
+  if (findPagePath(pathname) === '/convertor' && params.get('mode') === 'ai') {
+    params.delete('mode');
+    return <Navigate replace to={{ pathname:'/upscaler/', search:params.toString(), hash }} />;
+  }
 
   if (/^\/work\/(?:posts|emoji)(?:\/index)?(?:\.html)?\/?$/.test(pathname) || (pathname === '/' && hash === '#channels')) {
     return <Navigate replace to="/#work" />;
@@ -45,25 +107,16 @@ export default function App() {
     return <Navigate replace to={{ pathname: aliasPath === '/' ? '/' : `${aliasPath}/`, search, hash }} />;
   }
 
-  return (
-    <Suspense fallback={<main className="shell hero-band route-loading" role="status">Loading project…</main>}>
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/convertor" element={
-        <Suspense fallback={<main className="shell hero-band" role="status">Loading Convertor…</main>}>
-          <Convertor />
-        </Suspense>
-      } />
-      <Route path="/info" element={
-        <Suspense fallback={<main className="shell hero-band" role="status">Loading Info Doter…</main>}>
-          <Issues />
-        </Suspense>
-      } />
-      <Route path="/tail-bot" element={<TailBot />} />
-      <Route path="/wildsen-ads" element={<WildsenAds />} />
-      <Route path="/work/:direction" element={<Work />} />
-      <Route path="*" element={<Home />} />
-    </Routes>
-    </Suspense>
-  );
+  const Page = view.Page;
+  if (!Page) return <main className="shell hero-band route-loading" role="status">Loading project…</main>;
+  return <Routes location={view.location}>
+    <Route path="/work/:direction" element={<Page key={pathname} />} />
+    <Route path="*" element={<Page />} />
+  </Routes>;
+}
+
+function LoadError() {
+  return <main className="shell route-loading" role="alert">Couldn’t load this page.
+    <a href={window.location.href}>Reload</a>
+  </main>;
 }

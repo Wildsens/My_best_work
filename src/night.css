@@ -197,13 +197,11 @@
 }
 .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.75,.25,1); }
 .cover-doter { background: #fff; }
-.features:not(.is-list) li:has(.cover-ai) { grid-column: 1 / -1; }
 .cover-ai { background: #d6c9ff; }
 .cover-scale { display: none; }
 .features:not(.is-list) .cover-ai {
   position: relative;
-  aspect-ratio: auto;
-  min-height: clamp(12rem, 26vw, 26rem);
+  container-type: inline-size;
   grid-template-columns: 52% 48%;
 }
 .features:not(.is-list) .cover-ai img {
@@ -218,7 +216,7 @@
   display: block;
   position: relative;
   z-index: 1;
-  font: 400 clamp(2.4rem,9.6vw,10rem)/1 var(--display);
+  font: 400 10cqw/1 var(--display);
   letter-spacing: -.045em;
   word-spacing: .09em;
   white-space: nowrap;
@@ -291,7 +289,6 @@
 .direction-tabs { display: flex; gap: 1.8rem; margin-top: 2rem; }
 .direction-tabs a { padding-block: 1rem; color: var(--soft); text-decoration: none; font-size: .95rem; border-bottom: 2px solid transparent; }
 .direction-tabs a:hover, .direction-tabs a[aria-current] { color: var(--accent); border-color: currentColor; }
-.campaign-art { width: 100%; height: auto; border-radius: .75rem; }
 .project-grid[aria-label="Projects"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .project-card { border-radius: .75rem; background: var(--surface); }
 .project-card-image { background: #121215; aspect-ratio: 2; object-fit: contain; }
@@ -341,7 +338,6 @@ body:has(.art-viewer[open]) { overflow: hidden; }
   .intro-base { padding-bottom: 1.5rem; }
   .intro-base p { font-size: 1rem; }
   .cover { margin-bottom: .85rem; }
-  .campaign-art { height: 58vw; object-fit: cover; }
 }
 @media (max-width: 24rem) {
   .site-header nav { gap: .9rem; }

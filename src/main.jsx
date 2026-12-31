@@ -7,6 +7,7 @@ import './style.css';
 import './night.css';
 import './motion.css';
 import './portfolio.css';
+import './interactions.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

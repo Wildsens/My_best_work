@@ -27,10 +27,10 @@ export function openTelegram(event) {
 
 const siteLabels = {
   en: {
-    home: 'Index', work: 'Work', about: 'About', skip: 'Skip to content', telegram: 'Wildsen News on Telegram', top: 'Back to top',
+    home: 'Index', work: 'Work', about: 'About', skip: 'Skip to content', telegram: '@fildsen on Telegram', top: 'Back to top',
   },
   ru: {
-    home: 'Главная', work: 'Работы', about: 'Обо мне', skip: 'Перейти к содержимому', telegram: 'Wildsen News в Telegram', top: 'Наверх',
+    home: 'Главная', work: 'Работы', about: 'Обо мне', skip: 'Перейти к содержимому', telegram: '@fildsen в Telegram', top: 'Наверх',
   },
 };
 
@@ -88,7 +88,7 @@ export function SiteFooter({ language = 'en' }) {
         <Link to="/work/programs">Projects</Link>
         <a href="https://github.com/Wildsens" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a>
         <a className="footer-channel" href={telegramUrl} target="_blank" rel="noreferrer" onClick={openTelegram}>
-          Wildsen News <ArrowUpRight size={16} aria-hidden="true" />
+          @fildsen <ArrowUpRight size={16} aria-hidden="true" />
         </a>
         <a className="back-to-top" href="#top">{siteLabels[language].top} <ArrowUp size={16} aria-hidden="true" /></a>
       </div>

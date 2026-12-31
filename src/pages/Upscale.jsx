@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { ChevronsLeftRight } from 'lucide-react';
 import { scales, scaleSize } from '../converter/upscale';
 
-export function UpscaleSettings({ settings, change, source }) {
+export function UpscaleSettings({ settings, change, source, required = false }) {
   const { scale, pixelArt, kind, ai } = settings;
   const video = kind === 'video';
   const output = source && scaleSize(source.width, source.height, scale, video);
@@ -13,7 +13,7 @@ export function UpscaleSettings({ settings, change, source }) {
         {scale > 1 && <> → <b>{output.width} × {output.height}</b></>}</small>}
     </div>
     <div className="cv-formats" role="group" aria-label="Scale factor">
-      {scales.filter(n => n !== 1 || kind !== 'upscale').map(n =>
+      {scales.filter(n => n !== 1 || (!required && kind !== 'upscale')).map(n =>
         <button type="button" key={n} aria-pressed={scale === n}
           onClick={() => change({ scale: n, height: 0, limit: 0 })}>{n === 1 ? 'Off' : n + '×'}</button>)}
     </div>

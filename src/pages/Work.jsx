@@ -12,7 +12,6 @@ import infoPreview from '../assets/info-doter-logo-medium.webp';
 import botPreview from '../assets/tail-avatar-medium.webp';
 import adPreview from '../assets/wildsen-ad-creative-medium.webp';
 import minecraftPreview from '../assets/minecraft-server-template-medium.webp';
-import valley from '../assets/valley.webp';
 
 const selectedDesigns = [
   {
@@ -74,13 +73,7 @@ export default function Work() {
           <div className="shell work-inner">
             {direction === 'programs' && <PortfolioGrid items={tools} label="Projects" />}
             {direction === 'designs' && <ImageGallery items={selectedDesigns} label="Selected designs" />}
-            {direction === 'dnd' && (
-              <div className="campaign">
-                <img className="campaign-art" src={valley} width="1983" height="793" fetchPriority="high"
-                  alt="A traveler holding a lantern looks across a moonlit valley toward a castle." />
-                <Dice />
-              </div>
-            )}
+            {direction === 'dnd' && <Dice />}
           </div>
         </div>
       </main>

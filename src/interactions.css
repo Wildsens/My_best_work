@@ -1,0 +1,80 @@
+/* File tool navigation and the two floating file sheets on the project index. */
+.tool-tabs {
+  display:flex; padding:.25rem; border:1px solid var(--line); border-radius:2rem;
+  background:var(--surface); font-size:clamp(.78rem,1.25vw,.92rem);
+}
+.tool-tabs a {
+  display:flex; align-items:center; justify-content:center; flex:1 0 auto;
+  gap:.42rem; min-height:42px; padding:.5rem 1rem; border-radius:2rem; text-decoration:none;
+}
+.tool-tabs a[aria-current] { color:var(--pill-text,#16131d); background:var(--pill); }
+.tool-tabs a:not([aria-current]):hover { color:var(--accent); }
+@media(max-width:42rem) {
+  .tool-tabs { width:100%; }
+  .tool-tabs a { padding-inline:.3rem; }
+}
+@media(max-width:22rem) { .tool-tabs svg { display:none; } }
+.cover-formats, .project-card-image:has(.format-art) { position:relative; overflow:hidden; }
+.format-art {
+  container-type:inline-size; position:absolute; inset:0; isolation:isolate;
+  display:flex; align-items:center; justify-content:center; gap:13%;
+  background:radial-gradient(ellipse at 20% 105%,#b2c7ff,transparent 60%),
+    radial-gradient(ellipse at 80% -20%,#8493ff,transparent 60%),#3545d6;
+}
+.format-art::before {
+  content:''; position:absolute; inset:-22%; z-index:-1; rotate:-20deg; opacity:.5;
+  background:repeating-radial-gradient(ellipse at 55% 140%,transparent 0 2.25cqw,#c8dbff80 2.4cqw 2.5cqw);
+}
+.format-art span {
+  width:26%; aspect-ratio:.8; display:grid; place-items:end center; padding-bottom:3cqw;
+  font:400 9cqw/1 var(--display); letter-spacing:-.05em; color:#201451; background:#ede8ff;
+  border-radius:2cqw; rotate:-10deg;
+  clip-path:polygon(0 0,70% 0,100% 24%,100% 100%,0 100%);
+}
+.format-art span::before {
+  content:''; position:absolute; top:0; right:0; width:30%; aspect-ratio:1;
+  background:#a79adf; border-bottom-left-radius:1.25cqw;
+}
+.format-art span+span { rotate:10deg; color:#fff; background:#25195c; }
+.format-art i { position:absolute; color:white; font:400 10cqw/1 var(--display); }
+
+@keyframes enter-page { from { opacity:0; transform:translateY(20px) scale(.995); } }
+@keyframes reveal-line { from { opacity:0; translate:0 .45em; clip-path:inset(0 0 70%); } to { clip-path:inset(-15%); } }
+@keyframes settle { from { opacity:0; transform:scale(.9) translateY(.25rem); } 70% { transform:scale(1.04); } }
+@keyframes wave-lift { 50% { translate:0 -4%; scale:1.02 1.08; } }
+@keyframes drift-sheet { 50% { translate:0 -6%; rotate:-6deg; } }
+@keyframes drift-output { 50% { translate:0 6%; rotate:6deg; } }
+@keyframes swing { 45% { rotate:25deg; } 75% { rotate:-12deg; } }
+@media(prefers-reduced-motion:no-preference) {
+  /* The newly mounted page remains interactive during the crossfade. */
+  :root::view-transition { pointer-events:none; }
+  html:not([data-paused]) {
+    .roll-total { animation:settle .38s var(--ease) .76s backwards; }
+    .roll-history p, .cv-files li, .issues-grid > *, .cv-compare { animation:enter-page .35s var(--ease) backwards; }
+    .cv-heading h1, .tracker-public h1, .dice h2, .page-intro:has(.direction-tabs) h1, .archive-header h1 {
+      animation:reveal-line .58s var(--ease) backwards;
+    }
+    .cv-panel, .dice-stage, .tail-intro img, .tracker-public .issue-search { animation:enter-page .55s var(--ease) .08s backwards; }
+    .cv-drop .cv-icon, .dice-sides [aria-pressed=true], .cv-formats [aria-pressed=true], .cv-kinds [aria-pressed=true] {
+      animation:settle .36s var(--ease) backwards;
+    }
+    .tool-tabs a[aria-current], .direction-tabs a[aria-current] { animation:settle .32s var(--ease) backwards; }
+    .format-art span:first-child { animation:drift-sheet 5s ease-in-out infinite; }
+    .format-art span+span { animation:drift-output 5s ease-in-out infinite; }
+    .finder[open]::backdrop { animation:dim .24s ease-out; }
+    .finder[open] .find-list a { animation:enter-page .32s var(--ease) backwards; }
+    .finder[open] .find-list a:nth-child(2) { animation-delay:.04s; }
+    .finder[open] .find-list a:nth-child(n+3) { animation-delay:.08s; }
+    :is(.site-actions button,.dice button,.cv-pick,.cv-action,.cv-add,.tool-tabs a,.card-action,.primary-link,.direction-tabs a,.view-options button) {
+      transition:translate .28s var(--ease),scale .2s var(--ease),background-color .24s,color .24s,border-color .24s;
+    }
+    :is(.site-actions button,.dice button,.cv button,.tool-tabs a,.primary-link,.direction-tabs a,.view-options button):active { scale:.955; }
+    .site-theme svg,.find-list a svg,.cv-action svg,.tail-intro a svg,.footer-inner a,.back-link { transition:translate .32s var(--ease),rotate .45s var(--ease),color .25s; }
+    .site-theme:hover svg { rotate:45deg; }
+    .find-list a:hover svg,.tail-intro a:hover svg { translate:3px -3px; }
+    .cv-action:hover svg { translate:3px 0; }
+    .footer-inner a:hover,.cv-pick:hover,.dice-go:hover,.primary-link:hover { translate:0 -3px; }
+    .back-link:hover { translate:-4px 0; }
+    .dice-go:hover svg { animation:swing .48s ease-out; }
+  }
+}

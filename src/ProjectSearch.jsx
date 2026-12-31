@@ -4,8 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { tools, directions } from './portfolio';
 
 const destinations = [
-  { name:'AI Upscaler', to:'/convertor/?mode=ai', description:'Enlarge images and video', terms:'neural anime4k 2x 3x 4x photos upscale' },
-  ...tools.map(item => item.name === 'Convertor' ? {...item, name:'File Convertor', terms:'converter audio pdf mp4 webp jpg convert'} : item),
+  ...tools,
   ...directions.map(d => ({name:d.title, description:d.description, to:'/work/'+d.slug, terms:d.slug==='dnd'?'dice roll d20 dnd':''})),
   ...[['Info Doter logo','info-doter'],['Henchman avatar','henchman'],['Wildsen News','wildsen-news'],['Minecraft server template','minecraft']].map(([name,slug]) =>
     ({name,to:'/work/designs?preview='+slug,description:'Design gallery'})),
