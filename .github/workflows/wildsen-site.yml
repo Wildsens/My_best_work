@@ -1,0 +1,103 @@
+name: Wildsen site
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wildsen-site-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    if: >-
+      github.repository == 'Wildsens/My_best_work' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        startsWith(github.head_ref, 'wildsen-daily/')) ||
+       (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Wildsen daily:')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: node --test scripts/*.test.js
+      - name: Check mobile and desktop in both themes
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
+          cp scripts/browser-check.mjs "$RUNNER_TEMP/browser/"
+          ./node_modules/.bin/vite preview --host 127.0.0.1 --port 4199 --strictPort &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:4199/My_best_work/ >/dev/null
+          node "$RUNNER_TEMP/browser/browser-check.mjs"
+      - if: github.event_name == 'push'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: tested-site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: gh-pages
+          path: pages
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: tested-site
+          path: built
+      - name: Release the tested build and verify GitHub Pages
+        working-directory: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .source.branch)" = gh-pages
+          test -s ../built/index.html
+          # Retain previous hashed assets for tabs still using an older entry point.
+          rsync -rt --exclude='.git*' ../built/ ./
+          printf '%s\n' "$GITHUB_SHA" > wildsen-release.txt
+          touch .nojekyll
+          git add -- .
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish $GITHUB_SHA"
+            git push origin HEAD:refs/heads/gh-pages
+          fi
+          # Pushes with GITHUB_TOKEN do not start branch-based Pages builds.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          site=https://wildsens.github.io/My_best_work
+          for attempt in {1..30}; do
+            query="?v=$GITHUB_SHA-$attempt"
+            if [[ "$(curl -fsS --max-time 10 "$site/wildsen-release.txt$query")" == "$GITHUB_SHA" ]]; then
+              for route in '' work/dnd/ convertor/ upscaler/; do
+                curl -fsS --retry 3 "$site/$route$query" | cmp - "${route}index.html"
+              done
+              echo "Verified $site/ at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo 'Pages did not serve the tested revision in time' >&2
+          exit 1
