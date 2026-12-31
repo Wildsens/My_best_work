@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffectEvent, useLayoutEffect, useRef } from 'react';
 import { diceFor, projectDie } from '../diceGeometry';
-import { cos, sin, createThrow, projectBody, results, STEP } from '../dicePhysics';
+import { cos, sin, createThrow, aimThrow, projectBody, results, STEP, tableRadius } from '../dicePhysics';
+import { bindThrow } from '../diceGesture';
 import { canMove, reduced } from '../motion';
 
 const typeSize = {4:.69,6:.69,8:.59,10:.45,12:.46,20:.36};
@@ -85,7 +86,7 @@ function paintDie(ctx,die,faces,x,y,radius) {
 }
 
 function drawTable(ctx,sim,w,h) {
-  const r = Math.min(w/(sim.width+.35),h/(sim.height*cos+.42));
+  const r = tableRadius(sim,w,h);
   const dice = sim.bodies.map(body=>{
     const {x,y,z} = body.position;
     return {body,x:w/2+x*r,y:h/2+(y*cos+.27)*r,z,depth:y*sin+z*cos};
@@ -112,17 +113,51 @@ function preview(ctx,sides,count,w,h) {
   });
 }
 
-export default function DiceScene({roll,sides,count,onLand,onImpact}) {
+function guide(ctx,{x,y,r},{dx,dy,power},w,h) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(Math.atan2(dy,dx));
+  const reach = Math.min(r,42)+22+power*68;
+  const edge = (p,size,d)=>d===0 ? Infinity : (d>0 ? size-p : p)/Math.abs(d);
+  const length = Math.min(reach,edge(x,w,dx)-8,edge(y,h,dy)-8);
+  const trail = ctx.createLinearGradient(-reach,0,length,0);
+  trail.addColorStop(0,'#FFE3A400');
+  trail.addColorStop(.5,'#FFE3A4');
+  trail.addColorStop(1,'#FFFBE4');
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  ctx.lineWidth=2.5;
+  ctx.shadowColor='#120720';
+  ctx.shadowBlur=4;
+  ctx.strokeStyle=trail;
+  ctx.beginPath();
+  ctx.moveTo(-reach,0);
+  ctx.lineTo(length,0);
+  for (const dir of [-1,1]) {
+    ctx.moveTo(length-10,dir*7);
+    ctx.lineTo(length,0);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+export default function DiceScene({roll,sides,count,onLand,onImpact,onPower,onThrow}) {
   const canvas = useRef(null);
+  const prepared = useRef(null);
+  const launch = useEffectEvent(onThrow);
   useLayoutEffect(()=>{
     const el = canvas.current;
     const ctx = el.getContext('2d');
-    let frame, w, h, sim, finished = false;
+    let frame, w, h, sim, hand, aiming, finished = false;
+    const setup = ()=>createThrow(sides,count,Math.max(1.12,Math.min(2.6,w/(h||1))));
     let last = performance.now(), accumulated = 0;
     function paint() {
       if (!ctx || !w || !h) return;
       ctx.clearRect(0,0,w,h);
-      if (sim) drawTable(ctx,sim,w,h);
+      if (hand) {
+        drawTable(ctx,hand,w,h);
+        guide(ctx,aiming.center,aiming.gesture,w,h);
+      } else if (sim) drawTable(ctx,sim,w,h);
       else preview(ctx,sides,count,w,h);
     }
     function resize() {
@@ -153,23 +188,56 @@ export default function DiceScene({roll,sides,count,onLand,onImpact}) {
       cancelAnimationFrame(frame);
       draw(performance.now());
     }
-    if (roll) {
-      const aspect = el.clientWidth/(el.clientHeight || 1);
-      sim = createThrow(sides,roll.count,Math.max(1.12,Math.min(2.6,aspect)));
-    }
     resize();
-    if (roll) draw(last);
+    if (roll) {
+      sim = roll.manual && prepared.current ? prepared.current : setup();
+      prepared.current = null;
+      draw(last);
+    }
+    let aimFrame;
+    function hold(gesture) {
+      hand ??= setup();
+      aiming = {center:aimThrow(hand,gesture,w,h),gesture};
+    }
+    const unbind = bindThrow(el,{
+      available:()=>!sim || finished,
+      aim(gesture) {
+        hold(gesture);
+        if (aimFrame) return;
+        aimFrame = requestAnimationFrame(()=>{
+          aimFrame = null;
+          onPower(aiming.gesture.power);
+          paint();
+        });
+      },
+      release(gesture) {
+        cancelAnimationFrame(aimFrame);
+        hold(gesture);
+        prepared.current = hand;
+        launch();
+      },
+      cancel() {
+        if (!hand) return;
+        cancelAnimationFrame(aimFrame);
+        aimFrame = hand = null;
+        onPower(null);
+        paint();
+      },
+    });
     const observer = new ResizeObserver(resize);
     observer.observe(el);
     reduced.addEventListener('change',visibility);
     document.addEventListener('visibilitychange',visibility);
     return ()=>{
+      unbind();
+      cancelAnimationFrame(aimFrame);
+      if (hand) onPower(null);
       cancelAnimationFrame(frame);
       observer.disconnect();
       reduced.removeEventListener('change',visibility);
       document.removeEventListener('visibilitychange',visibility);
     };
-  },[roll,sides,count,onLand,onImpact]);
+  },[roll,sides,count,onLand,onImpact,onPower]);
   return <div className="throw-tray" aria-hidden="true">
     <svg viewBox="-100 -100 200 200" className="tray-inlay" fill="none" stroke="currentColor" strokeWidth=".65">
       <circle r="84"/><circle r="88"/><circle r="49"/>

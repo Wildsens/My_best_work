@@ -138,6 +138,19 @@ body:has(.finder[open]) { overflow:hidden; }
 }
 .tray-inlay { position:absolute; inset:0; margin:auto; height:85%; max-width:75%; color:#eed1a66b; z-index:-1; }
 .dice-stage canvas { width:100%; height:clamp(17rem,24vw,25rem); display:block; }
+.throw-tray canvas { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.dice-stage[data-rolling=false] canvas { touch-action:none; cursor:grab; }
+.dice-stage[data-aiming=true] canvas, .dice-stage[data-rolling=false] canvas:active { cursor:grabbing; }
+.throw-ready { display:grid; justify-items:center; gap:.55rem; }
+.throw-ready span+span { display:flex; gap:.35rem; align-items:center; font-size:clamp(.74rem,1.12vw,.9rem); color:#e0cef7; }
+.throw-ready svg { flex:none; }
+.throw-meter {
+  width:min(100%,24rem); margin:auto; display:flex; gap:.8rem; align-items:center;
+  color:#f9e6c2; font-variant-numeric:tabular-nums; font-size:.88rem;
+}
+.throw-meter span:last-child { min-width:4ch; text-align:right; }
+.throw-meter i { flex:1; background:#52425f; border-radius:1rem; overflow:hidden; }
+.throw-meter b { display:block; height:.45rem; background:linear-gradient(90deg,#c7a7ff,#ffde9e); transform-origin:left; }
 .dice-stage [role=status] { min-height:5.85rem; padding:.55rem .75rem; display:grid; align-items:center; }
 .roll-total { display:flex; justify-content:center; align-items:center; gap:.25rem 1.25rem; flex-wrap:wrap; }
 .roll-total strong { font:normal 4.2rem/1 var(--display); color:#eadfff; }

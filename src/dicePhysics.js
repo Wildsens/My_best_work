@@ -116,6 +116,42 @@ export function createThrow(sides, count, aspect, random=Math.random) {
 // Orthographic camera tilted towards the near rail. Rotate the lettering with each face.
 export const tilt = .30;
 export const cos = Math.cos(tilt), sin = Math.sin(tilt);
+
+export function tableRadius(sim,w,h) {
+  return Math.min(w/(sim.width+.35),h/(sim.height*cos+.42));
+}
+
+// Map the gesture through the tilted camera onto the table. The same bodies are
+// held under the pointer and then released, with no change of pose at lift-off.
+export function aimThrow(sim,gesture,w,h) {
+  const {bodies,width,height} = sim;
+  const {x,y,dx,dy,power} = gesture;
+  const r = tableRadius(sim,w,h);
+  const cols = Math.min(bodies.length,Math.floor(width/2.1),Math.ceil(Math.sqrt(bodies.length*width/height)));
+  const rows = Math.ceil(bodies.length/cols);
+  const gap = 2.06;
+  const clamp = (val,bound)=>Math.max(-bound,Math.min(bound,val));
+  const z = 1.5;
+  const cx = clamp((x-.5)*w/r,width/2-1.1-gap*(cols-1)/2);
+  const cy = clamp(((y-.5)*h/r+z*sin-.27)/cos,height/2-1.1-gap*(rows-1)/2);
+  const speed = (3.5+power*19)/Math.hypot(dx,dy/cos);
+  bodies.forEach((body,i)=>{
+    const row = Math.floor(i/cols);
+    const length = Math.min(cols,bodies.length-row*cols);
+    const ox = (i%cols-(length-1)/2)*gap;
+    const oy = (row-(rows-1)/2)*gap;
+    body.position.set(cx+ox,cy+oy,z);
+    body.aabbNeedsUpdate = true;
+    // A slight inward spread lets a handful of dice knock against one another.
+    const vx = speed*dx-ox*.38;
+    const vy = speed*dy/cos-oy*.38;
+    body.velocity.set(vx,vy,1+power*6.5);
+    const spin = 1.12+.14*Math.sin(i*2.4);
+    body.angularVelocity.set(-vy*spin,vx*spin,(3+power*8)*Math.cos(i*2.4));
+  });
+  return {x:w/2+cx*r,y:h/2+(cy*cos+.27-z*sin)*r,r};
+}
+
 export function projectBody(body) {
   const {points,faces} = mesh(body.sides);
   const m = new Mat3().setRotationFromQuaternion(body.quaternion).elements;

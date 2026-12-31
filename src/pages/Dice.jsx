@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import DiceScene from './DiceScene';
 import { diceAudio } from '../diceAudio';
 import { canMove } from '../motion';
-import { Dices, Minus, Plus, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { Dices, Minus, MousePointer2, Plus, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 
 export default function Dice() {
   const [sides,setSides] = useState(20);
@@ -10,6 +10,7 @@ export default function Dice() {
   const [modifier,setModifier] = useState(0);
   const [rolls,setRolls] = useState([]);
   const [attempt,setAttempt] = useState(null);
+  const [power,setPower] = useState(null);
   const [sound,setSound] = useState(()=>{
     try { return localStorage.getItem('wildsen-dice-muted') !== 'yes'; } catch { return true; }
   });
@@ -21,11 +22,12 @@ export default function Dice() {
   const stage = useRef(null);
   const expression = count+'d'+sides+(modifier ? (modifier>0?' + ':' − ')+Math.abs(modifier) : '');
 
-  function roll() {
+  function roll(manual=false) {
     if (rolling) return;
     if (sound && !audio.enable()) setUnavailable(true);
-    setAttempt({id:(rolls[0]?.id||0)+1, count, sides, modifier, expression});
-    stage.current.scrollIntoView({block:'nearest', behavior:canMove() ? 'smooth' : 'instant'});
+    setPower(null);
+    setAttempt({id:(rolls[0]?.id||0)+1, count, sides, modifier, expression, manual});
+    if (!manual) stage.current.scrollIntoView({block:'nearest', behavior:canMove() ? 'smooth' : 'instant'});
   }
   const landed = useCallback((roll,values)=>{
     const total = values.reduce((sum,n)=>sum+n,roll.modifier);
@@ -53,7 +55,7 @@ export default function Dice() {
       {stepper('Dice',count,setCount,1,20)}
       {stepper('Modifier',modifier,setModifier,-20,20)}
       <div className="throw-actions">
-        <button type="button" className="dice-go" disabled={rolling} onClick={roll}><Dices size={21}/>{rolling ? 'Rolling…' : 'Roll '+expression}</button>
+        <button type="button" className="dice-go" disabled={rolling} aria-describedby="throw-help" onClick={()=>roll()}><Dices size={21}/>{rolling ? 'Rolling…' : 'Roll '+expression}</button>
         <button type="button" className="throw-sound" disabled={unavailable} onClick={toggleSound}
           aria-label="Dice sound" aria-pressed={sound && !unavailable}
           title={unavailable ? 'Sound unavailable' : sound ? 'Mute dice' : 'Enable dice sound'}>
@@ -63,15 +65,23 @@ export default function Dice() {
       </div>
     </div>
     <div className="dice-results">
-      <div className="dice-stage" ref={stage}>
-        <DiceScene roll={attempt} sides={sides} count={count} onLand={landed} onImpact={audio.hit}/>
+      <div className="dice-stage" ref={stage} data-rolling={rolling} data-aiming={power!==null}>
+        <DiceScene roll={attempt} sides={sides} count={count} onLand={landed} onImpact={audio.hit}
+          onPower={setPower} onThrow={()=>roll(true)}/>
         <div role="status" aria-atomic="true">
-          {rolling ? <span>Rolling {attempt.expression}…</span> : current ? <div className="roll-total" key={current.id}>
+          {power!==null ? <div className="throw-meter" aria-hidden="true">
+            <span>Throw power</span><i><b style={{transform:'scaleX('+power+')'}}/></i>
+            <span>{Math.round(power*100)}%</span>
+          </div> : rolling ? <span>Rolling {attempt.expression}…</span> : current ? <div className="roll-total" key={current.id}>
             <span>{current.expression}</span><strong>{current.total}</strong>
             {(current.values.length>1 || !!current.modifier) && <p>{current.values.join(' + ')}
               {current.modifier ? (current.modifier>0?' + ':' − ')+Math.abs(current.modifier) : ''}</p>}
-          </div> : <span>{sides===100 ? 'Percentile dice · 00 + 0 = 100' : expression+' · Ready to roll'}</span>}
+          </div> : <div className="throw-ready">
+            <span>{sides===100 ? 'Percentile dice · 00 + 0 = 100' : expression+' · Ready to roll'}</span>
+            <span><MousePointer2 size={15} aria-hidden="true"/>Swipe or drag across the table to throw</span>
+          </div>}
         </div>
+        <span className="sr-only" id="throw-help">Drag on the table and release. A faster swipe throws harder. Use Roll for an automatic throw.</span>
       </div>
       {!!rolls.length && <div className="roll-history"><button disabled={rolling} onClick={()=>{setRolls([]); setAttempt(null);}} type="button"><RotateCcw size={15}/> Clear rolls</button>
         {rolls.slice(current ? 1 : 0).map(r=><p key={r.id}>{r.expression} <b>{r.total}</b></p>)}</div>}
