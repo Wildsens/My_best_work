@@ -1,6 +1,7 @@
 import { useEffectEvent, useLayoutEffect, useRef } from 'react';
-import { diceFor, projectDie } from '../diceGeometry';
-import { cos, sin, createThrow, aimThrow, projectBody, results, STEP, tableRadius } from '../dicePhysics';
+import { projectDie } from '../diceGeometry';
+import { physicalDice, hue as dieHue } from '../dicePool';
+import { cos, sin, createPoolThrow, aimThrow, projectBody, results, STEP, tableRadius } from '../dicePhysics';
 import { bindThrow } from '../diceGesture';
 import { canMove, reduced } from '../motion';
 
@@ -44,7 +45,7 @@ function paintDie(ctx,die,faces,x,y,radius) {
   for (const face of faces) {
     const {points,n,u,v,center,text} = face;
     const light = Math.max(0, -.43*n[0]-.69*n[1]+.57*n[2]);
-    const hue = die.digit==='units' ? 208 : 262;
+    const hue = die.digit ? dieHue[100] + (die.digit==='units' ? 18 : 0) : dieHue[die.sides];
     const fill = ctx.createLinearGradient(-.35,-.85,.25,.85);
     const shine = Math.pow(Math.max(0,-.24*n[0]-.39*n[1]+.888*n[2]),22);
     fill.addColorStop(0,'hsl('+hue+' 78% '+(24+light*46+shine*22)+'%)');
@@ -97,10 +98,9 @@ function drawTable(ctx,sim,w,h) {
   }
 }
 
-function preview(ctx,sides,count,w,h) {
-  const dice = diceFor(sides,Array(count).fill(sides));
-  const pair = sides===100 ? 2 : 1;
-  const cols = pair*Math.min(count,Math.max(1,Math.round(Math.sqrt(count*w/(h*pair)))));
+function preview(ctx,pool,w,h) {
+  const dice = physicalDice(pool);
+  const cols = Math.min(dice.length,Math.max(1,Math.round(Math.sqrt(dice.length*w/h))));
   const rows = Math.ceil(dice.length/cols);
   const r = Math.min(h*.32,h/(rows*2.35),w/(cols*2.35));
   dice.forEach((die,i)=>{
@@ -141,7 +141,7 @@ function guide(ctx,{x,y,r},{dx,dy,power},w,h) {
   ctx.restore();
 }
 
-export default function DiceScene({roll,sides,count,onLand,onImpact,onPower,onThrow}) {
+export default function DiceScene({roll,pool,onLand,onImpact,onPower,onThrow}) {
   const canvas = useRef(null);
   const prepared = useRef(null);
   const launch = useEffectEvent(onThrow);
@@ -149,7 +149,7 @@ export default function DiceScene({roll,sides,count,onLand,onImpact,onPower,onTh
     const el = canvas.current;
     const ctx = el.getContext('2d');
     let frame, w, h, sim, hand, aiming, finished = false;
-    const setup = ()=>createThrow(sides,count,Math.max(1.12,Math.min(2.6,w/(h||1))));
+    const setup = ()=>createPoolThrow(pool,Math.max(.35,Math.min(4,w/(h||1))));
     let last = performance.now(), accumulated = 0;
     function paint() {
       if (!ctx || !w || !h) return;
@@ -158,7 +158,7 @@ export default function DiceScene({roll,sides,count,onLand,onImpact,onPower,onTh
         drawTable(ctx,hand,w,h);
         guide(ctx,aiming.center,aiming.gesture,w,h);
       } else if (sim) drawTable(ctx,sim,w,h);
-      else preview(ctx,sides,count,w,h);
+      else preview(ctx,pool,w,h);
     }
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1,2);
@@ -237,7 +237,7 @@ export default function DiceScene({roll,sides,count,onLand,onImpact,onPower,onTh
       reduced.removeEventListener('change',visibility);
       document.removeEventListener('visibilitychange',visibility);
     };
-  },[roll,sides,count,onLand,onImpact,onPower]);
+  },[roll,pool,onLand,onImpact,onPower]);
   return <div className="throw-tray" aria-hidden="true">
     <svg viewBox="-100 -100 200 200" className="tray-inlay" fill="none" stroke="currentColor" strokeWidth=".65">
       <circle r="84"/><circle r="88"/><circle r="49"/>

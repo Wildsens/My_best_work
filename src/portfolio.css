@@ -5,7 +5,7 @@
 body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .site-header { z-index: 3; }
 .site-actions, .site-actions button, .find-head, .find-help, .find-list a, .footer-inner a,
-.work-shortcuts, .work-shortcuts a, .dice button, .dice-count, .dice-sides, .art-expand {
+.work-shortcuts, .work-shortcuts a, .dice button, .art-expand {
   display: flex; align-items: center; gap: .5rem;
 }
 .site-actions { justify-self:end; gap: .3rem; }
@@ -93,11 +93,6 @@ body:has(.finder[open]) { overflow:hidden; }
 .design-gallery .art-viewer .viewer-bar a { overflow:visible; }
 .dice { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(2rem,5vw,6rem); align-items:start; scroll-margin:2rem; }
 .dice h2, .tail-intro h1, .tracker-public .issues-title { font:400 clamp(3rem,6.4vw,7.5rem)/1.02 var(--display); letter-spacing:-.04em; margin:0; }
-.dice-sides { margin:1.75rem 0 1rem; flex-wrap:wrap; }
-.dice-sides button, .dice-count button { border-radius:50%; border:1px solid var(--line); font-size:.89rem; }
-.dice-count { padding:.65rem 0; border-bottom:1px solid var(--line); }
-.dice-count b { min-width:2rem; text-align:center; font-weight:500; }
-.dice-count span { margin-right:auto; }
 .dice button:disabled { opacity:.45; }
 .dice .dice-go, .dice button[aria-pressed=true], .tail-public .primary-link {
   background:var(--pill); color:var(--pill-text,#16131d); border-color:transparent;
@@ -154,7 +149,6 @@ body:has(.finder[open]) { overflow:hidden; }
 .dice-stage [role=status] { min-height:5.85rem; padding:.55rem .75rem; display:grid; align-items:center; }
 .roll-total { display:flex; justify-content:center; align-items:center; gap:.25rem 1.25rem; flex-wrap:wrap; }
 .roll-total strong { font:normal 4.2rem/1 var(--display); color:#eadfff; }
-.roll-total p { flex-basis:100%; font-size:.94rem; }
 .dice-results p { margin:0; overflow-wrap:anywhere; }
 .roll-history p { display:flex; justify-content:space-between; padding:.75rem 0; border-top:1px solid var(--line); }
 .dice-results button { margin-left:auto; color:var(--accent); font-size:.85rem; }
@@ -199,9 +193,6 @@ body:has(.finder[open]) { overflow:hidden; }
   .dice .throw-sound[aria-pressed] { padding-inline:.55rem; }
   .dice-stage canvas { height:clamp(13.5rem,59vw,20rem); }
   .roll-total strong { font-size:3.45rem; }
-  .dice-sides { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; }
-  .dice-sides button { border-radius:2rem; }
-  .dice-sides button:last-child { grid-column:span 2; }
 }
 @media(max-width:37rem) {
   .site-header nav a:first-child { display:none; }

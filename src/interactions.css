@@ -55,7 +55,7 @@
       animation:reveal-line .58s var(--ease) backwards;
     }
     .cv-panel, .dice-stage, .tail-intro img, .tracker-public .issue-search { animation:enter-page .55s var(--ease) .08s backwards; }
-    .cv-drop .cv-icon, .dice-sides [aria-pressed=true], .cv-formats [aria-pressed=true], .cv-kinds [aria-pressed=true] {
+    .cv-drop .cv-icon, .pool-row .die-dot, .cv-formats [aria-pressed=true], .cv-kinds [aria-pressed=true] {
       animation:settle .36s var(--ease) backwards;
     }
     .tool-tabs a[aria-current], .direction-tabs a[aria-current] { animation:settle .32s var(--ease) backwards; }

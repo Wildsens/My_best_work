@@ -1,5 +1,6 @@
 import { Body, ConvexPolyhedron, Mat3, Plane, Vec3, World } from 'cannon-es';
 import { mesh, labelFor } from './diceGeometry.js';
+import { physicalDice } from './dicePool.js';
 
 export const STEP = 1/120;
 const up = new Vec3(0,0,1);
@@ -42,14 +43,18 @@ export function results(bodies) {
 }
 
 export function createThrow(sides, count, aspect, random=Math.random) {
+  return createPoolThrow([{sides,count}],aspect,random);
+}
+
+export function createPoolThrow(pool, aspect, random=Math.random) {
   const world = new World({gravity:new Vec3(0,0,-48), allowSleep:true});
   world.solver.iterations = 12;
   Object.assign(world.defaultContactMaterial,{
     friction:.32, restitution:.46, contactEquationRelaxation:3,
   });
-  const size = count * (sides===100 ? 2 : 1);
-  const type = sides===100 ? 10 : sides;
-  const height = Math.max(5.6,Math.sqrt(size*12/aspect));
+  const dice = physicalDice(pool);
+  const size = dice.length;
+  const height = Math.max(5.6,5.6/aspect,Math.sqrt(size*12/aspect));
   const width = height*aspect;
   function boundary(x,y,nx,ny,nz) {
     const wall = new Body({shape:new Plane(),position:new Vec3(x,y,0)});
@@ -66,7 +71,7 @@ export function createThrow(sides, count, aspect, random=Math.random) {
   const rowCount = Math.min(size,Math.floor(height/2.1));
   const spread = (height - 2.2 - (rowCount-1)*2.08);
   const offset = (random()-.5)*spread;
-  const bodies = Array.from({length:size},(_,i)=>{
+  const bodies = dice.map(({sides:type,digit},i)=>{
     const row = i%rowCount;
     const col = Math.floor(i/rowCount);
     const y = offset + (row-(rowCount-1)/2)*2.08;
@@ -79,7 +84,7 @@ export function createThrow(sides, count, aspect, random=Math.random) {
     });
     orient(body.quaternion,random);
     body.sides = type;
-    body.digit = sides===100 ? (i%2 ? 'units' : 'tens') : null;
+    body.digit = digit;
     world.addBody(body);
     return body;
   });
