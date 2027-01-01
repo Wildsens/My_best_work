@@ -1,9 +1,11 @@
+import { t, language } from './i18n';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { tools, directions } from './portfolio';
 
 const aliases = {
+  '/wildsen-today/': 'андроид андроїд додаток застосунок приложение завдання задачи фокус таймер компанйон компаньйон компаньон лис лиса фантом вісп висп серія серии стрік стрик англійська английский обсидиан обсидіан',
   '/convertor/': 'конвертер конвертор файлов файлів конвертація конвертация перетворення преобразовать видео відео музыка музика аудио аудіо фото документы документи таблицы таблиці зображення изображения формат архів архив mp3 png',
   '/upscaler/': 'апскейлер апскейл увеличить збільшити збільшення увеличение покращити улучшить качество якість зображення изображения фото видео відео ші ии',
   '/work/dnd': 'днд д н д кубик кубики кости кості гральні бросок бросить кидок кинути преимущество перевага помеха перешкода advantage disadvantage d4 d6 d8 d10 d12 d100',
@@ -37,7 +39,7 @@ export default function ProjectSearch() {
   const navigate=useNavigate();
   const words=normalize(query).split(' ');
   const results=destinations.filter(({name,description,terms,to})=>{
-    const searchable = normalize([name,description,terms,aliases[to]].join(' '));
+    const searchable = normalize([name,description,t(name),t(description),terms,aliases[to]].join(' '));
     return words.every(word=>searchable.includes(word));
   });
   function open() {
@@ -70,25 +72,25 @@ export default function ProjectSearch() {
     }
   }
   return <>
-    <button type="button" className="find-open" onClick={open} aria-label="Search projects" aria-keyshortcuts="/" aria-haspopup="dialog" title="Search projects (/)">
+    <button type="button" className="find-open" onClick={open} aria-label={t("Search projects")} aria-keyshortcuts="/" aria-haspopup="dialog" title={t("Search projects (/)")}>
       <Search size={19}/><kbd>/</kbd>
     </button>
-    <dialog ref={dialog} className="finder" aria-label="Search Wildsen" onClick={e=>{if(e.target===dialog.current) dialog.current.close();}}
+    <dialog ref={dialog} className="finder" aria-label={t("Search Wildsen")} onClick={e=>{if(e.target===dialog.current) dialog.current.close();}}
       onClose={()=>{setQuery('');setActive(0);}}>
       <div>
         <div className="find-head"><Search size={21}/>
-          <input ref={input} type="search" aria-label="Search projects and tools" placeholder="Find a project or tool" value={query}
+          <input ref={input} type="search" aria-label={t("Search projects and tools")} placeholder={t("Find a project or tool")} value={query}
             onChange={e=>{setQuery(e.target.value);setActive(0);}} onKeyDown={key} autoComplete="off"/>
-          <button type="button" aria-label="Close search" onClick={()=>dialog.current.close()}><X size={21}/></button>
+          <button type="button" aria-label={t("Close search")} onClick={()=>dialog.current.close()}><X size={21}/></button>
         </div>
         <div className="find-list">
           {results.map(({name,to,description},i)=><Link to={to} key={to} data-highlight={active===i?'':undefined}
             onClick={()=>dialog.current.close()}>
-            <span>{name}<small>{description}</small></span><ArrowUpRight size={18}/>
+            <span>{t(name)}<small>{t(description)}</small></span><ArrowUpRight size={18}/>
           </Link>)}
-          {!results.length && <p>No matches. Try “video”, “кубики” or “зображення”.</p>}
+          {!results.length && <p>{t("No matches. Try “video”, “кубики” or “зображення”.")}</p>}
         </div>
-        <div className="find-help"><span role="status">{results.length ? results.length + (results.length===1?' result · ':' results · ') + results[active].name : 'No results'}</span><span>↑ ↓ Select · Enter Open</span></div>
+        <div className="find-help"><span role="status">{results.length ? (language()==='en' ? results.length + (results.length===1?' result':' results') : t('Matches')+' '+results.length) + ' · ' + t(results[active].name) : t("No results")}</span><span>{t("↑ ↓ Select · Enter Open")}</span></div>
       </div>
     </dialog>
   </>;

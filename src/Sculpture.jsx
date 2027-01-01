@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Shuffle } from 'lucide-react';
 import { reduced } from './motion';
@@ -190,7 +191,7 @@ export function useSculpture(light) {
   useEffect(() => { controller.current?.(!paused && ready, light, shape); }, [paused, ready, version, light, shape]);
 
   const Icon = paused ? Play : Pause;
-  const label = paused ? 'Play animation' : 'Pause animation';
+  const label = paused ? t("Play animation") : t("Pause animation");
   const artwork = (
     <>
       {!ready && <img className="ribbon" src={fallback} width="1536" height="1024" alt="" />}
@@ -203,9 +204,9 @@ export function useSculpture(light) {
       <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
     </button>
   );
-  const shapes = ['Knot','Bloom','Orbit'];
+  const shapes = [t("Knot"),t("Bloom"),t("Orbit")];
   const shapeButton = ready && <button type="button" className="shape-switch edge-action" onClick={()=>setShape((shape+1)%shapes.length)}
-    aria-label={'Change sculpture, currently ' + shapes[shape]} title="Change sculpture">
+    aria-label={t("Change sculpture, currently") + ' ' + shapes[shape]} title={t("Change sculpture")}>
     <span aria-live="polite">{shapes[shape]} <small>0{shape+1}</small></span>
     <span><Shuffle size={17} strokeWidth={1.6}/></span>
   </button>;

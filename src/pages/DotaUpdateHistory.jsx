@@ -1,9 +1,10 @@
+import { t, language } from '../i18n';
 import { useEffect, useState } from "react";
 import { fetchUpdatePage, updateHistoryUrl } from "./dotaUpdates";
 
 const refreshInterval = 10 * 60 * 1000;
 const seenKey = "info-doter:seen-update";
-const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium" });
+
 const initialFeed = { anchor: null, updates: [], nextPage: null, loading: true, error: false };
 
 function readSeenUpdate() {
@@ -105,26 +106,26 @@ export default function DotaUpdateHistory({ openLink }) {
 
     return (
         <section className="dota-updates" aria-labelledby="dota-updates-title">
-            <h2 id="dota-updates-title">Dota 2 update history</h2>
+            <h2 id="dota-updates-title">{t("Dota 2 update history")}</h2>
             <div role="status">
-                {feed.loading && <p>Loading updates…</p>}
-                {feed.error && <p>Could not refresh updates. <a href={updateHistoryUrl} target="_blank"
-                    rel="noopener noreferrer" onClick={event => openLink(event, updateHistoryUrl)}>View history on GitHub</a>.</p>}
-                {!feed.loading && !feed.error && !feed.updates.length && <p>No game updates on this page.</p>}
-                {olderStatus === "error" && <p>Could not load older updates.</p>}
+                {feed.loading && <p>{t("Loading updates…")}</p>}
+                {feed.error && <p>{t("Could not refresh updates.")} <a href={updateHistoryUrl} target="_blank"
+                    rel="noopener noreferrer" onClick={event => openLink(event, updateHistoryUrl)}>{t("View history on GitHub")}</a>.</p>}
+                {!feed.loading && !feed.error && !feed.updates.length && <p>{t("No game updates on this page.")}</p>}
+                {olderStatus === "error" && <p>{t("Could not load older updates.")}</p>}
             </div>
             {feed.updates.length > 0 && (
                 <ol className="dota-update-list">
                     {feed.updates.map((update, index) => (
                         <li className="dota-update-row" key={update.sha}>
                             <div>
-                                <strong>Build {update.build}</strong>
-                                {index === 0 && seen !== update.sha && <span className="dota-update-unread">New commit</span>}
-                                <p><time dateTime={update.date.toISOString()}>{dateFormat.format(update.date)}</time> · <code>{update.sha.slice(0, 7)}</code></p>
+                                <strong>{t("Build")} {update.build}</strong>
+                                {index === 0 && seen !== update.sha && <span className="dota-update-unread">{t("New commit")}</span>}
+                                <p><time dateTime={update.date.toISOString()}>{update.date.toLocaleDateString(language(), {dateStyle:'medium'})}</time> · <code>{update.sha.slice(0, 7)}</code></p>
                             </div>
                             <a className="card-action" href={update.url} target="_blank" rel="noopener noreferrer"
-                                aria-label={`View changes for build ${update.build}, commit ${update.sha.slice(0, 7)}`}
-                                onClick={event => viewUpdate(event, update)}>View changes</a>
+                                aria-label={`${t("View changes for build")} ${update.build}${t(", commit")} ${update.sha.slice(0, 7)}`}
+                                onClick={event => viewUpdate(event, update)}>{t("View changes")}</a>
                         </li>
                     ))}
                 </ol>
@@ -133,9 +134,9 @@ export default function DotaUpdateHistory({ openLink }) {
                 {feed.nextPage && <button type="button" className="card-action" disabled={loadingOlder} onClick={() => {
                     setOlderStatus("loading");
                     setOlderRequest({ anchor: feed.anchor, page: feed.nextPage });
-                }}>{loadingOlder ? "Loading older updates…" : "Load older updates"}</button>}
+                }}>{loadingOlder ? t("Loading older updates…") : t("Load older updates")}</button>}
                 {feed.error && <button type="button" className="card-action"
-                    onClick={() => setAttempt(value => value + 1)}>Retry refresh</button>}
+                    onClick={() => setAttempt(value => value + 1)}>{t("Retry refresh")}</button>}
             </div>
         </section>
     );

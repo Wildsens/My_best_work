@@ -6,13 +6,17 @@ const browser = await chromium.launch({ channel: 'chrome' });
 try {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     for (const theme of ['dark', 'light']) {
-      const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+      const page = await browser.newPage({ viewport, locale:'en-US', reducedMotion: 'reduce' });
       page.setDefaultTimeout(15000);
       const errors = [];
+      const chooseLanguage = async code => {
+        await page.locator('.language-picker select').selectOption(code);
+        await page.locator('html[lang="'+code+'"]').waitFor({state:'attached'});
+      };
       page.on('pageerror', error => errors.push(error.message));
       await page.addInitScript(value => localStorage.setItem('wildsen-theme', value), theme);
-      for (const route of ['', 'work/programs/', 'work/designs/', 'convertor/', 'upscaler/', 'work/dnd/']) {
-        const response = await page.goto('http://127.0.0.1:4199/My_best_work/' + route, { waitUntil: 'domcontentloaded' });
+      for (const route of ['', 'work/programs/', 'work/designs/', 'convertor/', 'upscaler/', 'work/dnd/', 'wildsen-today/']) {
+        const response = await page.goto((process.env.WILDSEN_TEST_URL || 'http://127.0.0.1:4199/My_best_work/') + route, { waitUntil: 'domcontentloaded' });
         assert.equal(response.status(), 200, route);
         await page.locator('#main-content').waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.dataset.theme || 'dark'), theme);
@@ -37,6 +41,11 @@ try {
           const retry = page.getByRole('button', {name:'Retry failed (1)'});
           await retry.click();
           await page.getByRole('button', {name:'Download file',exact:true}).waitFor();
+          await chooseLanguage('uk');
+          await page.getByRole('button', {name:'Завантажити файл',exact:true}).waitFor();
+          await chooseLanguage('ru');
+          await page.getByRole('button', {name:'Повторить неудачные (1)',exact:true}).waitFor();
+          await chooseLanguage('en');
           await page.getByRole('navigation', {name:'File tools'}).getByText('AI Upscaler').click();
           await page.getByRole('link', {name:/File Converter.*1 ready.*1 failed/}).click();
           await retry.waitFor();
@@ -72,7 +81,32 @@ try {
             const total = Number(await status.locator('strong').innerText());
             const [,a,b] = (await status.innerText()).match(/(\d+) \/ (\d+) → kept/);
             assert.equal(total, mode === 'Advantage' ? Math.max(a,b) : Math.min(a,b));
+            await chooseLanguage('uk');
+            assert.equal(Number(await status.locator('strong').innerText()),total);
+            assert.ok((await status.innerText()).includes(mode==='Advantage' ? 'перевага' : 'перешкода'));
+            await chooseLanguage('en');
           }
+          await chooseLanguage('ru');
+          await page.reload();
+          await button('Преимущество').waitFor();
+          await chooseLanguage('en');
+        }
+        if (route === 'wildsen-today/') {
+          const download = page.locator('.wt-download');
+          assert.equal(await download.getAttribute('href'), 'https://github.com/Wildsens/wildsen-today/releases/download/v1.41/Wildsen-Today-1.41.apk');
+          await page.locator('#wt-install-toggle').click();
+          await page.locator('#wt-install-guide ol').waitFor();
+          assert.equal(await page.locator('#wt-install-guide li').count(), 5);
+          await page.locator('#wt-install-guide summary').click();
+          assert.equal(await page.locator('#wt-install-guide code').innerText(), 'd2a8f4a2321e5c620b874914d0b5d96209318543f294c87d4ecb7994ea3dfbce');
+          for (const [code, text] of [['uk','Завантажити APK для Android'],['ru','Скачать APK для Android'],['en','Download Android APK']]) {
+            await chooseLanguage(code);
+            assert.equal((await download.innerText()).trim(), text);
+            assert.equal(await page.locator('#wt-install-toggle').getAttribute('aria-expanded'), 'true');
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+          }
+          assert.equal(await page.locator('video').getAttribute('preload'), 'none');
+          assert.equal(await page.locator('video').getAttribute('autoplay'), null);
         }
         assert.deepEqual(errors, [], route);
         console.log(viewport.width, theme, route || '/', 'OK');

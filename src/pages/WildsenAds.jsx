@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { Link } from 'react-router-dom';
 import ImageGallery from '../ImageGallery';
 import { SiteFooter, SiteHeader } from '../SiteChrome';
@@ -9,14 +10,14 @@ export default function WildsenAds() {
       <div className="hero-band"><SiteHeader /></div>
       <main className="work-page work-body" id="main-content">
         <header className="shell archive-header">
-          <Link className="back-link" to="/#work">← All work</Link>
+          <Link className="back-link" to="/#work">{t("← All work")}</Link>
           <div>
             <h1>WILDSEN <em>Ads</em></h1>
-            <span>Archived</span>
+            <span>{t("Archived")}</span>
           </div>
         </header>
         <div className="shell work-inner">
-          <ImageGallery items={adsScreens} label="WILDSEN Ads screenshots" className="ads-screens" />
+          <ImageGallery items={adsScreens} label={t("WILDSEN Ads screenshots")} className="ads-screens" />
         </div>
       </main>
       <SiteFooter />

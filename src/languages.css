@@ -1,0 +1,59 @@
+.language-picker {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.2rem;
+  min-height:44px;
+  min-width:54px;
+  font:550 .82rem/1 Inter, sans-serif;
+  letter-spacing:.04em;
+  border-radius:2rem;
+  color:var(--text);
+  background:var(--surface);
+}
+.language-picker:is(:hover,:focus-within) { color:var(--accent); background:var(--surface); }
+.language-picker:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+.language-picker select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }
+.embedded-language { display:flex; justify-content:flex-end; }
+html:not(:lang(en)) :is(.selection,.bio,.page-intro,.cv,.dice,.issues-page,.tail-public) {
+  --display: Georgia, 'Times New Roman', serif;
+}
+.intro { grid-template-columns:minmax(0,1fr); }
+.signature, .intro-base { min-width:0; }
+html:not(:lang(en)) :is(.selection h2,.bio h2,.page-intro:has(.direction-tabs) h1) {
+  font-size:clamp(2.2rem,6.45vw,8rem);
+  line-height:1.06;
+}
+html:not(:lang(en)) .dice-header h2 { font-size:clamp(1.9rem,3.45vw,4.7rem); }
+html:not(:lang(en)) .dice :is(.pool-config,.pool-extras) { flex-wrap:wrap; }
+html:not(:lang(en)) .cv-heading h1 { font-size:clamp(2.4rem,5.5vw,6rem); }
+html:not(:lang(en)) .cv-drop h2 { font-size:clamp(1.6rem,2.6vw,3rem); }
+html:not(:lang(en)) .tool-tabs a { flex:1 1 auto; text-align:center; }
+html:not(:lang(en)) .site-header nav { gap:clamp(.85rem,2vw,2rem); }
+html:not(:lang(en)) .intro-base p { max-width:35ch; }
+@media (max-width:68rem) {
+  .site-header { grid-template-columns:auto 1fr auto; }
+  .site-header nav { justify-self:center; }
+}
+@media (max-width:48rem) {
+  html:not(:lang(en)) .tool-tabs svg { display:none; }
+  html:not(:lang(en)) .selection-header { gap:1rem; }
+  html:not(:lang(en)) .selection-header h2 { min-width:0; }
+  html:not(:lang(en)) .dice .throw-sound span { display:none; }
+  html:not(:lang(en)) .dice .throw-sound { padding:.55rem; }
+  html:not(:lang(en)) .direction-tabs { flex-wrap:wrap; }
+}
+@media (max-width:31rem) {
+  .intro { min-height:calc(100svh - 110px); }
+  .site-header { height:auto; grid-template-columns:auto 1fr; padding-block:.55rem; row-gap:.3rem; }
+  .site-header nav { grid-column:1/-1; grid-row:2; }
+  .site-header .site-actions { grid-column:2; grid-row:1; }
+  .site-header nav a:first-child { display:inline-flex; }
+  .site-header nav a { min-height:32px; }
+  .site-header .site-actions { gap:.25rem; }
+  html:not(:lang(en)) .selection-header h2 { font-size:clamp(1.6rem,8vw,2.25rem); }
+  html:not(:lang(en)) .dice .d20-choice button { padding-inline:.15rem; font-size:clamp(.67rem,3vw,.8rem); }
+  html:not(:lang(en)) .dice .screen-toggle span { display:none; }
+  html:not(:lang(en)) .dice .screen-toggle { padding:.55rem; }
+}

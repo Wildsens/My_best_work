@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import ImageGallery from '../ImageGallery';
 import { lazy, Suspense } from 'react';
 import { Link, NavLink, Navigate, useParams } from 'react-router-dom';
@@ -60,22 +61,22 @@ export default function Work() {
       <main className="work-page" id="main-content">
         <div className="hero-band">
           <header className="shell page-intro">
-            <Link className="back-link" to="/#work">← All work</Link>
-            <h1>{direction === 'programs' ? <>Programs <em>&amp; Scripts</em></> : <DirectionTitle slug={category.slug} title={category.title} />}</h1>
-            <p>{category.description}</p>
-            <nav className="direction-tabs" aria-label="Portfolio directions">
+            <Link className="back-link" to="/#work">{t("← All work")}</Link>
+            <h1>{direction === 'programs' ? <>{t("Programs")} <em>{t("& Scripts")}</em></> : <DirectionTitle slug={category.slug} title={category.title} />}</h1>
+            <p>{t(category.description)}</p>
+            <nav className="direction-tabs" aria-label={t("Portfolio directions")}>
               {directions.map(({ slug, title }) => (
-                <NavLink key={slug} to={'/work/' + slug}>{title}</NavLink>
+                <NavLink key={slug} to={'/work/' + slug}>{t(title)}</NavLink>
               ))}
             </nav>
           </header>
         </div>
         <div className="work-body">
           <div className="shell work-inner">
-            {direction === 'programs' && <PortfolioGrid items={tools} label="Projects" />}
-            {direction === 'designs' && <ImageGallery items={selectedDesigns} label="Selected designs" />}
+            {direction === 'programs' && <PortfolioGrid items={tools} label={t("Projects")} />}
+            {direction === 'designs' && <ImageGallery items={selectedDesigns} label={t("Selected designs")} />}
             {direction === 'dnd' && <div id="roll">
-              <Suspense fallback={<div role="status" className="dice-loading">Setting up the table…</div>}>
+              <Suspense fallback={<div role="status" className="dice-loading">{t('Setting up the table…')}</div>}>
                 <Dice />
               </Suspense>
             </div>}

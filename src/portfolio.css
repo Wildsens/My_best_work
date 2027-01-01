@@ -222,3 +222,6 @@ body:has(.finder[open]) { overflow:hidden; }
   .view-options button { width:36px; height:36px; }
   .direction-tabs { gap:.8rem; }
 }
+
+.cover-today { background:#171a1e; }
+.cover-today img,.project-card[data-project=wildsen-today] .project-card-image { object-position:center;object-fit:contain;background:#171a1e; }

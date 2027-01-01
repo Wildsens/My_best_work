@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { t, language, subscribeLanguage } from './i18n';
+import { useSyncExternalStore, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import { pageMotion, useReveals } from './motion';
@@ -10,6 +11,7 @@ const loaders = {
   '/info': () => import('./pages/Info_git_Dota'),
   '/tail-bot': () => import('./pages/TailBot'),
   '/wildsen-ads': () => import('./pages/WildsenAds'),
+  '/wildsen-today': () => import('./pages/WildsenToday'),
   '/upscaler': loadTools,
   '/convertor': loadTools,
 };
@@ -26,6 +28,7 @@ function warmLink(event) {
 }
 
 export default function App() {
+  const locale = useSyncExternalStore(subscribeLanguage, language);
   const location = useLocation();
   const [view, setView] = useState(() => ({ location, Page: loaderFor(location.pathname) ? null : Home }));
   const { pathname, search, hash } = view.location;
@@ -70,15 +73,17 @@ export default function App() {
   }, [location, pathname, view]);
 
   useEffect(() => {
-    const { title, description, language = 'en' } = getPageMetadata(pathname);
-    document.documentElement.lang = language;
+    const meta = getPageMetadata(pathname);
+    const title = t(meta.title);
+    const description = t(meta.description);
+    document.documentElement.lang = locale;
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', getCanonicalUrl(pathname));
     document.querySelector('meta[property="og:url"]')?.setAttribute('content',getCanonicalUrl(pathname));
-  }, [pathname]);
+  }, [pathname, locale]);
 
   useLayoutEffect(() => {
     if (!view.Page) return;
@@ -108,7 +113,7 @@ export default function App() {
   }
 
   const Page = view.Page;
-  if (!Page) return <main className="shell hero-band route-loading" role="status">Loading project…</main>;
+  if (!Page) return <main className="shell hero-band route-loading" role="status">{t("Loading project…")}</main>;
   return <Routes location={view.location}>
     <Route path="/work/:direction" element={<Page key={pathname} />} />
     <Route path="*" element={<Page />} />
@@ -116,7 +121,7 @@ export default function App() {
 }
 
 function LoadError() {
-  return <main className="shell route-loading" role="alert">Couldn’t load this page.
-    <a href={window.location.href}>Reload</a>
+  return <main className="shell route-loading" role="alert">{t("Couldn’t load this page.")}
+    <a href={window.location.href}>{t("Reload")}</a>
   </main>;
 }

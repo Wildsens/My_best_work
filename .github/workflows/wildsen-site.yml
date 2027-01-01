@@ -91,7 +91,7 @@ jobs:
           for attempt in {1..30}; do
             query="?v=$GITHUB_SHA-$attempt"
             if [[ "$(curl -fsS --max-time 10 "$site/wildsen-release.txt$query")" == "$GITHUB_SHA" ]]; then
-              for route in '' work/dnd/ convertor/ upscaler/; do
+              for route in '' work/dnd/ convertor/ upscaler/ wildsen-today/; do
                 curl -fsS --retry 3 "$site/$route$query" | cmp - "${route}index.html"
               done
               echo "Verified $site/ at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

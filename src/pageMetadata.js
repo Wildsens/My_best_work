@@ -5,7 +5,7 @@ export const pageMetadata = {
   },
   '/work/programs': {
     title: 'Programs & Scripts | WILDSEN',
-    description: 'Explore AI Upscaler, File Converter, Info Doter, Tail Bot and WILDSEN Ads.',
+    description: 'Explore WILDSEN Today, AI Upscaler, File Converter, Info Doter, Tail Bot and WILDSEN Ads.',
   },
   '/convertor': {
     title: 'File Converter | WILDSEN',
@@ -30,6 +30,10 @@ export const pageMetadata = {
   '/tail-bot': {
     title: 'Tail Bot — Telegram Bot | WILDSEN',
     description: 'A Telegram bot for group rules, moderation reports, and a tail-ranking game.',
+  },
+  '/wildsen-today': {
+    title: 'WILDSEN Today | Android app',
+    description: 'WILDSEN Today: a local-first Android companion for tasks, Obsidian notes, focus, technical English and streaks.',
   },
   '/wildsen-ads': {
     title: 'WILDSEN Ads — Screenshot archive',

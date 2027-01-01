@@ -1,3 +1,4 @@
+import { t, language } from '../i18n';
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -32,7 +33,7 @@ function getImages(body = "") {
 function IssueCard({ issue }) {
     const [expanded, setExpanded] = useState(false);
 
-    const description = issue.body || "No description provided.";
+    const description = issue.body || t("No description provided.");
     const images = getImages(description);
     const text = description
         .replace(/<img\b[^>]*>|!\[[^\]]*\]\([^)]+\)/gi, "")
@@ -43,7 +44,7 @@ function IssueCard({ issue }) {
 
             <div className="issue-header">
                 <span className={`issue-status ${issue.state}`}>
-                    ● {issue.state.toUpperCase()}
+                    ● {t(issue.state.toUpperCase())}
                 </span>
 
                 <span className="issue-number">
@@ -54,7 +55,7 @@ function IssueCard({ issue }) {
             <h2>{issue.title}</h2>
             {!expanded && images.length > 0 && (
                 <button className="issue-image-preview" onClick={() => setExpanded(true)}
-                    aria-label={'Show attachments for ' + issue.title}>
+                    aria-label={t("Show attachments for") + ' ' + issue.title}>
                     <img src={images[0]} alt="" loading="lazy" />
                     {images.length > 1 && <span className="issue-image-count">+{images.length - 1}</span>}
                 </button>
@@ -66,10 +67,10 @@ function IssueCard({ issue }) {
                             {description}
                         </ReactMarkdown>
                         {images.map(url => <img className="attachment" key={url} src={url}
-                            alt="Screenshot attached to the issue" loading="lazy" />)}
+                            alt={t("Screenshot attached to the issue")} loading="lazy" />)}
                     </>
                 ) : (
-                    <p>{text.length > 180 ? text.slice(0, 180).trimEnd() + "…" : text || (images.length ? "See attached screenshots." : "See full report.")}</p>
+                    <p>{text.length > 180 ? text.slice(0, 180).trimEnd() + "…" : text || (images.length ? t("See attached screenshots.") : t("See full report."))}</p>
                 )}
             </div>
 
@@ -85,7 +86,7 @@ function IssueCard({ issue }) {
                 <span>💬 {issue.comments}</span>
 
                 <span>
-                    {new Date(issue.created_at).toLocaleDateString()}
+                    {new Date(issue.created_at).toLocaleDateString(language())}
                 </span>
             </div>
 
@@ -95,14 +96,14 @@ function IssueCard({ issue }) {
                     aria-expanded={expanded}
                     onClick={() => setExpanded(!expanded)}
                 >
-                    {expanded ? "Hide info" : "Full info"}
+                    {expanded ? t("Hide info") : t("Full info")}
                 </button>
 
                 <a href={issue.html_url} target="_blank" rel="noopener noreferrer"
                     className="issue-original-btn"
                     onClick={event => openGitHubLink(event, issue.html_url)}
                 >
-                    View on GitHub
+                    {t("View on GitHub")}
                 </a>
             </div>
 
@@ -209,31 +210,31 @@ function IssueFeed({ query = "", hidden = false }) {
 
     const single = request.type === "issue";
     const noReports = single
-        ? `Report #${request.number} wasn't found.`
-        : query ? "No matching reports." : "No reports on this page.";
+        ? `${t("Report #")}${request.number} ${t("wasn't found.")}`
+        : query ? t("No matching reports.") : t("No reports on this page.");
 
     return (
         <div hidden={hidden} className={single ? "issue-feed--single" : undefined}>
-            {loading && <p className="issues-message" role="status">Loading reports…</p>}
+            {loading && <p className="issues-message" role="status">{t("Loading reports…")}</p>}
             {error && (
                 <div className="issues-message" role="status">
-                    <p>{error}</p>
-                    <button type="button" className="issues-load-more" onClick={() => setAttempt(value => value + 1)}>Retry</button>
-                    {" "}<a href={request.githubUrl} target="_blank" rel="noopener noreferrer">Open on GitHub</a>
+                    <p>{t(error)}</p>
+                    <button type="button" className="issues-load-more" onClick={() => setAttempt(value => value + 1)}>{t("Retry")}</button>
+                    {" "}<a href={request.githubUrl} target="_blank" rel="noopener noreferrer">{t("Open on GitHub")}</a>
                 </div>
             )}
             {!loading && !error && incomplete && (
-                <p className="issues-message" role="status">GitHub returned partial results. <a href={request.githubUrl} target="_blank" rel="noopener noreferrer">Continue on GitHub</a></p>
+                <p className="issues-message" role="status">{t("GitHub returned partial results.")} <a href={request.githubUrl} target="_blank" rel="noopener noreferrer">{t("Continue on GitHub")}</a></p>
             )}
             {!loading && !error && !incomplete && !issues.length && (
                 <p className="issues-message" role="status">{noReports}</p>
             )}
             {!loading && !error && !incomplete && query && issues.length > 0 && (
-                <p className="sr-only" role="status">{issues.length} matching reports loaded.</p>
+                <p className="sr-only" role="status">{issues.length} {t("matching reports loaded.")}</p>
             )}
             {issues.length > 0 && <IssueGrid issues={issues} />}
             {!loading && !error && hasMore && (
-                <button type="button" className="issues-load-more" onClick={() => setPage(page + 1)}>Load more</button>
+                <button type="button" className="issues-load-more" onClick={() => setPage(page + 1)}>{t("Load more")}</button>
             )}
         </div>
     );
@@ -275,34 +276,34 @@ export default function Issues() {
             <main className="shell issues-page" id="main-content">
                 <header className="tracker-head">
                     {!isTelegram && (
-                        <Link className="back-link" to="/work/programs" aria-label="Back to Programs and Scripts">
+                        <Link className="back-link" to="/work/programs" aria-label={t("Back to Programs and Scripts")}>
                             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
                                 fill="none" stroke="currentColor" strokeWidth="2"
                                 strokeLinecap="round" strokeLinejoin="round">
                                 <path d="m14 6-6 6 6 6" />
                             </svg>
-                            Programs &amp; Scripts
+                            {t("Programs & Scripts")}
                         </Link>
                     )}
                     <p className="eyebrow">Info Doter</p>
-                    <h1 className="issues-title">Dota 2 <em>updates</em> and bug reports</h1>
-                    <form className="issue-search" role="search" aria-label="Bug reports" onSubmit={submitSearch}>
-                        <label className="search-label" htmlFor="issue-search">Search all reports</label>
+                    <h1 className="issues-title">Dota 2 <em>{t("updates")}</em> {t("and bug reports")}</h1>
+                    <form className="issue-search" role="search" aria-label={t("Bug reports")} onSubmit={submitSearch}>
+                        <label className="search-label" htmlFor="issue-search">{t("Search all reports")}</label>
                         <div className="issue-search-controls">
                             <div className="search-label">
                                 <input id="issue-search" type="search" enterKeyHint="search" maxLength={160}
-                                    placeholder="Keywords or #123" value={input} onChange={event => {
+                                    placeholder={t("Keywords or #123")} value={input} onChange={event => {
                                         setInput(event.target.value);
                                         if (!event.target.value) setQuery("");
                                     }} />
                             </div>
-                            <button type="submit" className="card-action">Search</button>
-                            {query && <button type="button" className="issue-search-clear" onClick={clearSearch}>Clear search</button>}
+                            <button type="submit" className="card-action">{t("Search")}</button>
+                            {query && <button type="button" className="issue-search-clear" onClick={clearSearch}>{t("Clear search")}</button>}
                         </div>
                     </form>
                 </header>
                 <div hidden={Boolean(query)}><DotaUpdateHistory openLink={openGitHubLink} /></div>
-                <h2 className="reports-heading">{query ? 'Results for “' + query + '”' : 'Recent reports'}</h2>
+                <h2 className="reports-heading">{query ? t("Results for “") + query + (language()==='en'?'”':'»') : t("Recent reports")}</h2>
                 <IssueFeed query={query} key={query} />
             </main>
         </ProjectLayout>

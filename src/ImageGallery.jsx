@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Expand, Link2, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
@@ -37,15 +38,15 @@ export default function ImageGallery({ items, label, className = "" }) {
   return (
     <section className={'design-gallery ' + className} aria-label={label}>
       {items.map(({ title, image, thumb, alt, description }, i) => (
-        <figure key={title}>
+        <figure key={t(title)}>
           <a href={image} onClick={event => preview(event, i)} target="_blank" rel="noreferrer"
-            aria-haspopup="dialog" aria-label={`Preview ${title}`}>
-            <img src={thumb ?? image} alt={alt} loading={i === 0 ? 'eager' : 'lazy'} />
+            aria-haspopup="dialog" aria-label={`${t("Preview")} ${t(title)}`}>
+            <img src={thumb ?? image} alt={t(alt)} loading={i === 0 ? 'eager' : 'lazy'} />
             <span className="art-expand"><Expand size={17} aria-hidden="true"/></span>
           </a>
           {description && <figcaption>
-            <h2>{title}</h2>
-            <p>{description}</p>
+            <h2>{t(title)}</h2>
+            <p>{t(description)}</p>
           </figcaption>}
         </figure>
       ))}
@@ -57,10 +58,10 @@ export default function ImageGallery({ items, label, className = "" }) {
       }}>
         {current && <>
         <div className="viewer-bar">
-          <h2 id="art-title" aria-live="polite">{current.title} <span>· {index + 1} / {items.length}</span></h2>
-          <button type="button" aria-label="Close preview" onClick={() => dialog.current.close()}><X size={21}/></button>
+          <h2 id="art-title" aria-live="polite">{t(current.title)} <span>· {index + 1} / {items.length}</span></h2>
+          <button type="button" aria-label={t("Close preview")} onClick={() => dialog.current.close()}><X size={21}/></button>
         </div>
-        <img key={current.slug} src={current.image} alt={current.alt} draggable={false}
+        <img key={current.slug} src={current.image} alt={t(current.alt)} draggable={false}
           onPointerDown={e=>{ if(e.isPrimary) pointer.current=[e.clientX,e.clientY]; }}
           onPointerCancel={()=>{pointer.current=null;}}
           onPointerUp={e=>{
@@ -70,10 +71,10 @@ export default function ImageGallery({ items, label, className = "" }) {
             if(Math.abs(e.clientX-x)>55 && Math.abs(e.clientY-y)<40) step(e.clientX<x?1:-1);
           }} />
         <div className="viewer-bar">
-          <button type="button" aria-label="Previous image" onClick={() => step(-1)}><ArrowLeft size={19}/></button>
-          <button type="button" onClick={share}><Link2 size={16}/><span role="status">{copy || 'Copy link'}</span></button>
-          <a href={current.image} target="_blank" rel="noreferrer">Full size ↗</a>
-          <button type="button" aria-label="Next image" onClick={() => step(1)}><ArrowRight size={19}/></button>
+          <button type="button" aria-label={t("Previous image")} onClick={() => step(-1)}><ArrowLeft size={19}/></button>
+          <button type="button" onClick={share}><Link2 size={16}/><span role="status">{t(copy) || t("Copy link")}</span></button>
+          <a href={current.image} target="_blank" rel="noreferrer">{t("Full size ↗")}</a>
+          <button type="button" aria-label={t("Next image")} onClick={() => step(1)}><ArrowRight size={19}/></button>
         </div>
         </>}
       </dialog>

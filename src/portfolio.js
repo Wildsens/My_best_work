@@ -1,3 +1,4 @@
+import todayImg from './assets/today/today-share.webp';
 import convertorImg from './IMAGES/Convertor.webp';
 import tailImg from './assets/tail-avatar-medium.webp';
 import infoImg from './assets/info-doter-logo-medium.webp';
@@ -13,6 +14,7 @@ export const adsScreens = [
 ];
 
 export const tools = [
+  { name: 'WILDSEN Today', img: todayImg, to: '/wildsen-today/', label: 'View app and installation guide', terms: 'Android productivity app APK tasks focus Obsidian English streak companions Wisp Fox Phantom', description: 'Organize tasks in Obsidian, track focus and learn technical English with animated companions.' },
   { name: 'AI Upscaler', img: convertorImg, label: 'Upscale media', to: '/upscaler/',
     terms: 'neural anime4k 2x 3x 4x photos upscale',
     description: 'Enlarge images and videos up to 4× with AI on your device.' },
@@ -31,7 +33,7 @@ export const telegramUrl = 'https://t.me/fildsen';
 
 export const directions = [
   { slug: 'programs', title: 'Programs & Scripts', legacyAnchor: 'tools',
-    description: 'An AI upscaler, a file converter, a Dota 2 tracker and two Telegram projects.' },
+    description: 'An Android app, an AI upscaler, a file converter, a Dota 2 tracker and two Telegram projects.' },
   { slug: 'designs', title: 'Designs', description: 'Logos, avatars and graphics for the communities I build tools for.' },
   { slug: 'dnd', title: 'D&D', description: 'I run Dungeons & Dragons sessions as a Dungeon Master. Try a roll below.' },
 ];
