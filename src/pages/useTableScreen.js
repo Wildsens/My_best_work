@@ -59,5 +59,9 @@ export function useTableScreen() {
     };
   },[expanded]);
 
+  useEffect(()=>()=>{
+    if (document.fullscreenElement===table.current) document.exitFullscreen().catch(()=>{});
+  },[]);
+
   return {table,expanded,toggle,editing,setEditing};
 }

@@ -80,11 +80,11 @@ export default function Dice() {
     try { localStorage.setItem('wildsen-dice-muted',sound ? 'yes' : 'no'); } catch { /* session only */ }
   }
   const screenLabel = expanded ? 'Exit full screen' : 'Full screen';
-  return <section ref={table} className={'dice'+(expanded?' table-full':'')} aria-label="Dice roller"
+  return <section ref={table} className={'dice'+(expanded?' table-full':'')} aria-labelledby="dice-title"
     data-aiming={power!==null} role={expanded?'dialog':undefined} aria-modal={expanded || undefined}>
     <div className="dice-controls">
       <header className="dice-header">
-        <h2>Roll the <em>dice</em></h2>
+        <h2 id="dice-title">Roll the <em>dice</em></h2>
         <button className="screen-toggle" type="button" onClick={toggle} aria-label={screenLabel} title={screenLabel}>
           {expanded ? <Minimize size={19}/> : <Maximize size={18}/>}<span>{screenLabel}</span>
         </button>
