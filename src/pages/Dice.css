@@ -13,6 +13,11 @@
 .pool-config span { margin-right:auto; font-variant-numeric:tabular-nums; }
 .pool-config button:first-of-type, .pool-row .add-die { font-size:.86rem; color:var(--accent); padding:0 .85rem; background:var(--surface); }
 .pool-row { padding:.66rem 0; }
+.d20-choice { display:flex; flex-wrap:wrap; padding:.25rem; margin-top:.7rem; gap:.15rem;
+  background:var(--surface); border-radius:1.25rem; border:1px solid var(--line); }
+.dice .d20-choice button { flex:1 0 auto; min-height:38px; padding:.35rem .45rem;
+  color:var(--soft); font-size:clamp(.75rem,1vw,.87rem); border-radius:1.15rem; }
+.dice .d20-choice button[aria-pressed=true] { background:var(--pill); color:var(--pill-text,#16131d); }
 .pool-step b { text-align:center; font-weight:500; min-width:2.5rem; font-variant-numeric:tabular-nums; }
 .pool-step button { border:1px solid var(--line); }
 .pool-row .pool-remove { color:var(--soft); }

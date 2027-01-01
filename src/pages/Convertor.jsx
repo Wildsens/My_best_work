@@ -138,6 +138,9 @@ function Settings({ name, settings, change, busy, source, upscaler }) {
 export default function Convertor() {
   const { pathname } = useLocation();
   const upscale = pathname.startsWith('/upscaler');
+  const [converterStatus, setConverterStatus] = useState(null);
+  const [upscaleStatus, setUpscaleStatus] = useState(null);
+  const background = upscale ? converterStatus : upscaleStatus;
   // Keep independent queues alive while switching between the two tools.
   return <>
     <div className="hero-band"><SiteHeader /></div>
@@ -154,15 +157,21 @@ export default function Convertor() {
           <h1 key={pathname}>{upscale ? <>AI <em>Upscaler</em></> : <>File <em>Converter</em></>}</h1>
           <span><LockKeyhole size={15} /> Files stay on your device</span>
         </header>
-        <Workspace visible={!upscale} upscaler={false} />
-        <Workspace visible={upscale} upscaler />
+        {background && <Link className="cv-background" to={upscale ? '/convertor/' : '/upscaler/'}>
+          {upscale ? <Files size={18}/> : <Sparkles size={18}/>}
+          <span><b>{upscale ? 'File Converter' : 'AI Upscaler'}</b> · {background.label}</span>
+          {background.busy && <progress aria-label="Background progress" max="1" value={background.progress || undefined}/>}
+          <ArrowRight size={17}/>
+        </Link>}
+        <Workspace visible={!upscale} upscaler={false} onStatus={setConverterStatus} />
+        <Workspace visible={upscale} upscaler onStatus={setUpscaleStatus} />
       </div>
     </main>
     <SiteFooter />
   </>;
 }
 
-function Workspace({visible, upscaler}) {
+function Workspace({visible, upscaler, onStatus}) {
   const picker = useRef(null);
   const job = useRef(null);
   const [items, setItems] = useState([]);
@@ -183,6 +192,12 @@ function Workspace({visible, upscaler}) {
   const Icon = icons[kind];
   const ready = items.filter(i => i.result).map(i => i.result);
   const pending = items.some(i => !i.result && !i.error);
+  const failed = items.filter(i => i.error).length;
+  useEffect(() => {
+    const summary = [ready.length && ready.length + ' ready', failed && failed + ' failed'].filter(Boolean).join(' · ');
+    const label = busy || summary;
+    onStatus(label ? {label, busy, progress} : null);
+  }, [busy, progress, ready.length, failed, onStatus]);
   const totalBytes = items.reduce((total, i) => total + i.file.size, 0);
 
   function cancel() {
@@ -240,6 +255,7 @@ function Workspace({visible, upscaler}) {
   }
 
   async function example() {
+    setProgress(0);
     setBusy('Opening sample…');
     try {
       const response = await fetch(sample);
@@ -269,23 +285,29 @@ function Workspace({visible, upscaler}) {
     setNotice('');
   }
 
-  async function convert() {
+  async function convert(onlyFailed = false) {
     const batch = { controller: new AbortController() };
     job.current = batch;
     const names = resultNames(items);
     const next = [...items];
+    const queue = items.map((item,index) => ({item,index})).filter(({item}) =>
+      onlyFailed ? !!item.error : !item.result);
+    // Keep cached blobs even when removing a duplicate changes the output names.
+    items.forEach((item,index) => {
+      if (item.result && item.result.name !== names[index])
+        next[index] = {...item, result:{...item.result, name:names[index]}};
+    });
     setNotice('');
     setProgress(0);
     try {
-      for (const [index, item] of items.entries()) {
+      for (const [position, {index, item}] of queue.entries()) {
         const report = (stage, estimate = '') => {
           if (job.current !== batch) return;
           setRemaining(estimate);
           const fraction = Number(stage.match(/(\d+)%$/)?.[1] ?? 0) / 100;
-          setProgress(prev => Math.max(prev, (index + fraction) / items.length));
-          setBusy((items.length > 1 ? (index+1) + '/' + items.length + ' · ' : '') + stage);
+          setProgress(prev => Math.max(prev, (position + fraction) / queue.length));
+          setBusy((queue.length > 1 ? (position+1) + '/' + queue.length + ' · ' : '') + stage);
         };
-        if (item.result && item.result.name === names[index]) continue;
         report('Converting…');
         try {
           const result = await convertFile(item, batch, report);
@@ -413,8 +435,11 @@ function Workspace({visible, upscaler}) {
           {items.filter(i => i.settings.kind === kind && outputs(i.file.name).includes(format)).length > 1 &&
             <button className="cv-apply" type="button" disabled={!!busy} onClick={() => change({},true)}>Apply to all compatible files of this type</button>}
           {notice && <p role="alert">{notice}</p>}
-          <button type="button" className="cv-action" disabled={!current || !!busy || (!!tooLarge && !canSave && items.length === 1)} onClick={canSave ? save : convert}>
+          {failed > 0 && (pending || canSave) &&
+            <button type="button" className="cv-apply" disabled={!!busy} onClick={() => convert(true)}>Retry failed ({failed})</button>}
+          <button type="button" className="cv-action" disabled={!current || !!busy || (!!tooLarge && !canSave && items.length === 1)} onClick={canSave ? save : () => convert()}>
             <span>{busy || (canSave ? ready.length === 1 ? 'Download file' : `Download ZIP (${ready.length})`
+              : failed && !pending ? `Retry failed (${failed})`
               : items.length > 1 ? (upscaler ? 'Upscale files' : 'Convert files') : enlarged ? (settings.ai ? 'AI upscale ' : 'Upscale ') + settings.scale + '×' : format === 'unpack' ? 'Restore file' : 'Convert to ' + label(format))}</span>
             {canSave ? <Download size={19} /> : <ArrowRight size={19} />}
           </button>

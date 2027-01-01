@@ -2,8 +2,31 @@ import {Vec3} from 'cannon-es';
 import {mesh} from '../src/diceGeometry.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {countDice,initialPool,maxDice,mixedPool,nextType,notation,physicalDice,scoreRoll,types} from '../src/dicePool.js';
+import {canChooseD20,countDice,initialPool,maxDice,mixedPool,nextType,notation,physicalDice,scoreRoll,types,withD20Pair} from '../src/dicePool.js';
 import {aimThrow,createPoolThrow,projectBody,results} from '../src/dicePhysics.js';
+
+test('advantage and disadvantage keep one d20, all other dice and one modifier',()=>{
+  const base=[mixedPool[1],mixedPool[0],{sides:100,count:1}];
+  for(const mode of ['advantage','disadvantage']) {
+    const pool=withD20Pair(base,mode);
+    assert.equal(physicalDice(pool).length,6);
+    for(const [a,b] of [[3,18],[18,3],[7,7]]) {
+      const r=scoreRoll({pool,mode,modifier:-2},[2,4,a,b,100]);
+      const kept=mode==='advantage'?Math.max(a,b):Math.min(a,b);
+      assert.equal(r.total,104+kept);
+      assert.deepEqual(r.groups[1],{sides:20,values:[a,b],kept});
+    }
+  }
+});
+
+test('ordinary 2d20 stays additive and the extra d20 respects the 20-dice limit',()=>{
+  const normal=[{sides:20,count:2}];
+  assert.equal(canChooseD20(normal),false);
+  assert.equal(scoreRoll({pool:normal,modifier:1},[3,18]).total,22);
+  const full=[...initialPool,{sides:6,count:19}];
+  assert.equal(withD20Pair(full,'advantage'),full);
+  assert.equal(withD20Pair(initialPool,''),initialPool);
+});
 
 test('a mixed preset adds each die and applies the modifier once',()=>{
   assert.equal(nextType(initialPool),6);

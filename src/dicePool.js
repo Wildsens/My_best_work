@@ -23,13 +23,28 @@ export function physicalDice(pool) {
   return pool.flatMap(({sides,count})=>diceFor(sides,Array(count).fill(sides)));
 }
 
+export function canChooseD20(pool) {
+  return countDice(pool)<maxDice && pool.some(g=>g.sides===20 && g.count===1);
+}
+
+export function withD20Pair(pool,mode) {
+  if (!mode || !canChooseD20(pool)) return pool;
+  return pool.map(g=>g.sides===20 ? {...g,count:2} : g);
+}
+
 export function scoreRoll(roll,values) {
   let offset = 0;
+  let total = roll.modifier;
   const groups = roll.pool.map(({sides,count})=>{
     const dice = values.slice(offset,offset+count);
     offset += count;
+    if (sides===20 && count===2 && roll.mode) {
+      const kept = roll.mode==='advantage' ? Math.max(...dice) : Math.min(...dice);
+      total += kept;
+      return {sides,values:dice,kept};
+    }
+    total += dice.reduce((sum,n)=>sum+n,0);
     return {sides,values:dice};
   });
-  const total = values.reduce((sum,n)=>sum+n,roll.modifier);
   return {...roll,groups,total};
 }

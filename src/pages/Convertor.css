@@ -191,6 +191,15 @@
 .cv-current select { background: var(--surface); color: inherit; font: inherit; width: 90%; padding: .5rem 0; border: 0; }
 .cv .cv-apply, .cv .cv-cancel { margin-inline: auto; color: var(--accent); font-size: .9rem; }
 .cv .cv-apply + .cv-action { margin-top: .25rem; }
+.cv-background {
+  display:flex; align-items:center; gap:.65rem; margin:0 0 1rem; padding:.8rem 1rem;
+  background:var(--surface); border:1px solid var(--line); border-radius:1rem;
+  font-size:.9rem; text-decoration:none; color:var(--soft); flex-wrap:wrap;
+}
+.cv-background b, .cv-background svg { color:var(--accent); }
+.cv-background span { flex:1; min-width:9rem; overflow-wrap:anywhere; }
+.cv-background progress { accent-color:var(--accent); width:8rem; height:.45rem; }
+@media (max-width:36rem) { .cv-background progress { order:1; width:100%; } }
 .cv .cv-ext { color: var(--accent); font-size: .8rem; min-width: 3rem; max-width: 4.25rem; }
 .cv-info { padding-top: 1.2rem; border-top: 1px solid var(--line); margin-top: 2rem; color: var(--soft); font-size: .92rem; }
 .cv-info summary { cursor: pointer; }
