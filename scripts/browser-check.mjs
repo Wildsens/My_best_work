@@ -22,6 +22,8 @@ try {
           const button = name => page.getByRole('button', { name, exact: true });
           await button('Use 1d20 + 2d6 preset').click();
           await button('Full screen').click();
+          const dialog = page.getByRole('dialog', { name: 'Roll the dice' });
+          assert.equal(await dialog.getAttribute('aria-labelledby'), 'dice-title');
           await button('Roll 1d20 + 2d6').click();
           const total = Number(await page.getByRole('status').locator('strong').innerText());
           assert.ok(total >= 3 && total <= 32, 'Mixed dice total');
