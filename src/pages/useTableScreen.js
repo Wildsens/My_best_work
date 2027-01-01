@@ -59,8 +59,12 @@ export function useTableScreen() {
     };
   },[expanded]);
 
-  useEffect(()=>()=>{
-    if (document.fullscreenElement===table.current) document.exitFullscreen().catch(()=>{});
+  useLayoutEffect(()=>{
+    // A passive cleanup runs after React has cleared the ref. Only exit our own table.
+    const el = table.current;
+    return ()=>{
+      if (el && document.fullscreenElement===el) document.exitFullscreen?.().catch(()=>{});
+    };
   },[]);
 
   return {table,expanded,toggle,editing,setEditing};

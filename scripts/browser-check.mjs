@@ -29,6 +29,19 @@ try {
           assert.ok(total >= 3 && total <= 32, 'Mixed dice total');
           await button('Exit full screen').click();
           await button('Full screen').waitFor();
+          // Exercise a same-document Back navigation while the table is expanded.
+          const tabs = page.getByRole('navigation', {name: 'Portfolio directions'});
+          await tabs.getByRole('link', {name: 'Designs'}).click();
+          await page.getByRole('heading', {name: 'Designs', exact: true}).waitFor();
+          await tabs.getByRole('link', {name: 'D&D'}).click();
+          await button('Full screen').click();
+          await dialog.waitFor();
+          await page.goBack();
+          await page.getByRole('heading', {name: 'Designs', exact: true}).waitFor();
+          await page.waitForFunction(() => !document.fullscreenElement && !document.querySelector('header[inert]'));
+          await tabs.getByRole('link', {name: 'D&D'}).focus();
+          await page.keyboard.press('Enter');
+          await button('Full screen').waitFor();
         }
         assert.deepEqual(errors, [], route);
         console.log(viewport.width, theme, route || '/', 'OK');
