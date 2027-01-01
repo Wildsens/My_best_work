@@ -1,4 +1,5 @@
-import { t, language } from '../i18n';
+import { t, language, formatText } from '../i18n';
+import { todayRelease as build } from '../todayRelease';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowDownToLine, CalendarCheck, Timer, BookOpen, Sparkles, ShieldCheck, ChevronDown, CheckCircle2 } from 'lucide-react';
@@ -14,19 +15,13 @@ import fox from '../assets/today/today-fox.webp';
 import phantom from '../assets/today/today-phantom.webp';
 import motion from '../assets/today/today-motion.mp4';
 import './wildsen-today.css';
+import './today-setup.css';
 
-const build = {
-  version: '1.41',
-  bytes: 114059766,
-  sha256: 'd2a8f4a2321e5c620b874914d0b5d96209318543f294c87d4ecb7994ea3dfbce',
-  release: 'https://github.com/Wildsens/wildsen-today/releases/tag/v1.41',
-  apk: 'https://github.com/Wildsens/wildsen-today/releases/download/v1.41/Wildsen-Today-1.41.apk',
-};
 const official = 'https://wildsens.github.io/';
 const features = [
   { icon: CalendarCheck, title: 'One task at a time', copy: 'See the checkboxes in your daily Obsidian note and keep track of your routine.' },
   { icon: Timer, title: 'Make time visible', copy: 'Track focus sessions and save activity time to your own vault.' },
-  { icon: BookOpen, title: 'Build your English', copy: 'Optional 365-day technical English course with flashcards, quizzes and writing exercises.' },
+  { icon: BookOpen, title: 'Build your English', copy: 'today English updated' },
   { icon: Sparkles, title: 'A little company', copy: 'Choose Wisp, Fox or Phantom. Original 3D animation makes progress feel rewarding.' },
 ];
 
@@ -44,22 +39,22 @@ export default function WildsenToday() {
       <main className="shell wt-inner" id="main-content">
         <header className="wt-heading">
           <Link className="back-link" to="/#work">{t('← All work')}</Link>
-          <p className="wt-tag"><span className="wt-dot"/> {t("ACTIVE PROJECT / ANDROID")}</p>
+          <p className="wt-tag"><span className="wt-dot"/> {formatText('today current version',{version:build.version})}</p>
           <h1>WILDSEN <em>Today</em></h1>
         </header>
         <section className="wt-hero" aria-labelledby="wt-tagline">
           <div>
             <p className="wt-tag wt-yellow">{t("LOCAL-FIRST PRODUCTIVITY")}</p>
             <h2 id="wt-tagline">{t('Your day.')}<br/><em>{t('Your vault.')}</em></h2>
-            <p className="wt-body">{t("A personal companion for everyday progress. Organize tasks, focus on your work, practise technical English and keep your Obsidian notes under your control.")}</p>
+            <p className="wt-body">{t('today updated product description')}</p>
             <div className="wt-actions">
               <a className="wt-download" href={build.apk}><ArrowDownToLine size={20} aria-hidden="true"/> {t('Download Android APK')}</a>
-              <Resource href={build.release}>{t("Release notes")}</Resource>
+              <Resource href={build.release}>{t("Release notes")}</Resource><Link className="wt-resource" to="/wildsen-today/setup/">{t("today guide link")} <ArrowUpRight size={17} aria-hidden="true"/></Link>
             </div>
             <p className="wt-facts"><ShieldCheck size={17} aria-hidden="true"/> {t('Version label')} {build.version} · {t('Signed APK')} {(build.bytes/1048576).toLocaleString(language()==='uk'?'uk-UA':language()==='ru'?'ru-RU':'en-US',{minimumFractionDigits:1,maximumFractionDigits:1})} {t('MiB')} · Android 8+</p>
             <p className="wt-note">{t("Uses a local Obsidian vault. Google Drive synchronization is optional; Google verification is pending and access may be restricted.")}</p>
           </div>
-          <figure className="wt-hero-art"><img src={cover} alt={t("WILDSEN Today brand, original Wisp, Fox and Phantom mascots, and app dashboard")} width="1200" height="675" fetchPriority="high"/><figcaption>{t("Actual app artwork and dashboard test capture.")}</figcaption></figure>
+          <figure className="wt-hero-art"><img src={cover} alt={t("WILDSEN Today brand, original Wisp, Fox and Phantom mascots, and app dashboard")} width="1200" height="675" fetchPriority="high"/><figcaption>{formatText('today screenshot cover caption',{version:build.version})}</figcaption></figure>
         </section>
         <section className="wt-install" aria-labelledby="wt-install-toggle">
           <button id="wt-install-toggle" type="button" aria-expanded={install} aria-controls="wt-install-guide" onClick={()=>setInstall(!install)}>
@@ -78,6 +73,10 @@ export default function WildsenToday() {
         </section>
         <section className="wt-features" aria-label={t("What you can do")}>
           {features.map(({icon: Icon,title,copy})=><article key={title}><Icon size={24} aria-hidden="true"/><h3>{t(title)}</h3><p>{t(copy)}</p></article>)}
+        </section>
+        <section className="wt-ecosystem-teaser" aria-labelledby="wt-ecosystem-heading">
+          <div><p className="wt-tag">{t('today ecosystem kicker')}</p><h2 id="wt-ecosystem-heading">{t('today ecosystem title')}</h2><p>{t('today ecosystem summary')}</p></div>
+          <Link className="wt-resource" to="/wildsen-today/setup/">{t('today guide link')} <ArrowUpRight size={18} aria-hidden="true"/></Link>
         </section>
         <section className="wt-block wt-split" aria-labelledby="wt-companions">
           <div className="wt-block-copy">

@@ -12,6 +12,7 @@ const loaders = {
   '/tail-bot': () => import('./pages/TailBot'),
   '/wildsen-ads': () => import('./pages/WildsenAds'),
   '/wildsen-today': () => import('./pages/WildsenToday'),
+  '/wildsen-today/setup': () => import('./pages/TodaySetup'),
   '/upscaler': loadTools,
   '/convertor': loadTools,
 };

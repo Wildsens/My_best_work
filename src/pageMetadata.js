@@ -35,6 +35,10 @@ export const pageMetadata = {
     title: 'WILDSEN Today | Android app',
     description: 'WILDSEN Today: a local-first Android companion for tasks, Obsidian notes, focus, technical English and streaks.',
   },
+  '/wildsen-today/setup': {
+    title: 'today guide route title',
+    description: 'today guide route description',
+  },
   '/wildsen-ads': {
     title: 'WILDSEN Ads — Screenshot archive',
     description: 'Screenshots of the retired WILDSEN Ads Telegram Mini App.',

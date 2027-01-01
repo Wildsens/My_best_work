@@ -48,9 +48,9 @@ test('locale-specific sentences preserve word order and substitution without cha
 });
 
 test('reviewed product version and scaling actions use complete localized phrases',()=>{
-  assert.equal(t('ACTIVE PROJECT / ANDROID','en'),'ANDROID / VERSION 1.41');
-  assert.equal(t('Version label','ru')+' 1.41 · '+t('Signed APK','ru'),'Версия 1.41 · Подписанный APK');
-  assert.equal(t('Version label','uk')+' 1.41 · '+t('Signed APK','uk'),'Версія 1.41 · Підписаний APK');
+  assert.equal(formatText('today current version',{version:'1.45'},'en'),'ANDROID / VERSION 1.45');
+  assert.equal(t('Version label','ru')+' 1.45 · '+t('Signed APK','ru'),'Версия 1.45 · Подписанный APK');
+  assert.equal(t('Version label','uk')+' 1.45 · '+t('Signed APK','uk'),'Версія 1.45 · Підписаний APK');
   assert.equal(formatText('Upscale with AI factor',{factor:3},'en'),'Upscale 3× with AI');
   assert.equal(formatText('Upscale with AI factor',{factor:3},'uk'),'Збільшити 3× із ШІ');
   assert.equal(formatText('Upscale with AI factor',{factor:3},'ru'),'Увеличить в 3 раза с ИИ');

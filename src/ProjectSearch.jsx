@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { tools, directions } from './portfolio';
 
 const aliases = {
+  '/wildsen-today/setup/': 'wildsen setup guide instruction install obsidian plugin wallpaper engine daily hud pairing timer general english technical android apk інструкція налаштування підключення встановлення плагін шпалери таймер обліку синхронізація инструкция настройка подключение установка плагин обои анимация таймер синхронизация',
   '/wildsen-today/': 'андроид андроїд додаток застосунок приложение завдання задачи фокус таймер компанйон компаньйон компаньон лис лиса фантом вісп висп серія серии стрік стрик англійська английский обсидиан обсидіан',
   '/convertor/': 'конвертер конвертор файлов файлів конвертація конвертация перетворення преобразовать видео відео музыка музика аудио аудіо фото документы документи таблицы таблиці зображення изображения формат архів архив mp3 png',
   '/upscaler/': 'апскейлер апскейл увеличить збільшити збільшення увеличение покращити улучшить качество якість зображення изображения фото видео відео ші ии',
@@ -24,6 +25,7 @@ const normalize = text => text.toLowerCase().replaceAll('ё','е').replace(/[^\p
 
 const destinations = [
   ...tools,
+  { name:'today guide link', description:'today guide route description', to:'/wildsen-today/setup/', terms:'WILDSEN Today guide Obsidian Activity Timer Wallpaper Sync Daily HUD pairing' },
   ...directions.map(d => ({name:d.title, description:d.description, to:'/work/'+d.slug, terms:d.slug==='dnd'?'dice roll d20 dnd':''})),
   ...[['Info Doter logo','info-doter'],['Henchman avatar','henchman'],['Wildsen News','wildsen-news'],['Minecraft server template','minecraft']].map(([name,slug]) =>
     ({name,to:'/work/designs?preview='+slug,description:'Design gallery'})),

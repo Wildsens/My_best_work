@@ -15,7 +15,7 @@ try {
       };
       page.on('pageerror', error => errors.push(error.message));
       await page.addInitScript(value => localStorage.setItem('wildsen-theme', value), theme);
-      for (const route of ['', 'work/programs/', 'work/designs/', 'convertor/', 'upscaler/', 'work/dnd/', 'wildsen-today/']) {
+      for (const route of ['', 'work/programs/', 'work/designs/', 'convertor/', 'upscaler/', 'work/dnd/', 'wildsen-today/', 'wildsen-today/setup/']) {
         const response = await page.goto((process.env.WILDSEN_TEST_URL || 'http://127.0.0.1:4199/My_best_work/') + route, { waitUntil: 'domcontentloaded' });
         assert.equal(response.status(), 200, route);
         await page.locator('#main-content').waitFor();
@@ -93,12 +93,12 @@ try {
         }
         if (route === 'wildsen-today/') {
           const download = page.locator('.wt-download');
-          assert.equal(await download.getAttribute('href'), 'https://github.com/Wildsens/wildsen-today/releases/download/v1.41/Wildsen-Today-1.41.apk');
+          assert.equal(await download.getAttribute('href'), 'https://github.com/Wildsens/wildsen-today/releases/download/v1.45/Wildsen-Today-1.45.apk');
           await page.locator('#wt-install-toggle').click();
           await page.locator('#wt-install-guide ol').waitFor();
           assert.equal(await page.locator('#wt-install-guide li').count(), 5);
           await page.locator('#wt-install-guide summary').click();
-          assert.equal(await page.locator('#wt-install-guide code').innerText(), 'd2a8f4a2321e5c620b874914d0b5d96209318543f294c87d4ecb7994ea3dfbce');
+          assert.equal(await page.locator('#wt-install-guide code').innerText(), 'adab0755a447c8c334d0106a41cb39d3c0b1753f5cd015f7485b8494a');
           for (const [code, text] of [['uk','Завантажити APK для Android'],['ru','Скачать APK для Android'],['en','Download Android APK']]) {
             await chooseLanguage(code);
             assert.equal((await download.innerText()).trim(), text);
@@ -107,6 +107,22 @@ try {
           }
           assert.equal(await page.locator('video').getAttribute('preload'), 'none');
           assert.equal(await page.locator('video').getAttribute('autoplay'), null);
+        }
+        if (route === 'wildsen-today/setup/') {
+          assert.equal(await page.locator('#setup-choices .ws-choice').count(),3);
+          assert.equal(await page.locator('#setup-timer .ws-file-list a').count(),3);
+          assert.equal(await page.locator('#setup-wallpaper .ws-file-list a').count(),2);
+          assert.equal(await page.locator('#setup-android .wt-download').getAttribute('href'),'https://github.com/Wildsens/wildsen-today/releases/download/v1.45/Wildsen-Today-1.45.apk');
+          assert.equal(await page.locator('#setup-wallpaper .ws-step-content a[href="https://steamcommunity.com/sharedfiles/filedetails/?id=3861554113"]').count(),1);
+          assert.ok((await page.locator('#setup-wallpaper').innerText()).includes('Send to Obsidian'));
+          await page.locator('#setup-android .ws-verify summary').click();
+          assert.equal(await page.locator('#setup-android .ws-verify code').innerText(),'adab0755a447c8c334d0106a41cb39d3c0b1753f5cd015f7485b8494a');
+          for(const code of ['uk','ru','en']){
+            await chooseLanguage(code);
+            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+            assert.equal(await page.locator('#setup-timer .ws-file-list a').count(),3);
+            assert.equal(await page.locator('#setup-wallpaper .ws-file-list a').count(),2);
+          }
         }
         assert.deepEqual(errors, [], route);
         console.log(viewport.width, theme, route || '/', 'OK');

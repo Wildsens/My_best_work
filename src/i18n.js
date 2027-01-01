@@ -1,5 +1,6 @@
 import { messages } from './translations.js';
 import { revisedEnglish } from './revisedTranslations.js';
+import { todayGuideEnglish } from './todayGuideCopy.js';
 
 export const languages = { en: 'EN', uk: 'UA', ru: 'RU' };
 export const languageNames = { en: 'English', uk: 'Українська', ru: 'Русский' };
@@ -43,7 +44,7 @@ export function t(text, code = current) {
 
 // File workers send English progress and errors. Keep their wire format independent
 // of the current language, even for jobs started before a language switch.
-const englishLabels = { 'About prefix':'About', 'video label':'video', 'dice count':'dice', 'About time':'About', ...revisedEnglish };
+const englishLabels = { 'About prefix':'About', 'video label':'video', 'dice count':'dice', 'About time':'About', ...revisedEnglish, ...todayGuideEnglish };
 
 export function formatText(key, values, code=current) {
   return t(key,code).replace(/\{([a-zA-Z]+)\}/g,(_,name)=>String(values[name] ?? ''));
