@@ -1,4 +1,4 @@
-import { t, language } from '../i18n';
+import { t, language, formatText } from '../i18n';
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -230,7 +230,7 @@ function IssueFeed({ query = "", hidden = false }) {
                 <p className="issues-message" role="status">{noReports}</p>
             )}
             {!loading && !error && !incomplete && query && issues.length > 0 && (
-                <p className="sr-only" role="status">{issues.length} {t("matching reports loaded.")}</p>
+                <p className="sr-only" role="status">{formatText("Report count",{count:issues.length})}</p>
             )}
             {issues.length > 0 && <IssueGrid issues={issues} />}
             {!loading && !error && hasMore && (
@@ -286,7 +286,7 @@ export default function Issues() {
                         </Link>
                     )}
                     <p className="eyebrow">Info Doter</p>
-                    <h1 className="issues-title">Dota 2 <em>{t("updates")}</em> {t("and bug reports")}</h1>
+                    <h1 className="issues-title">{t("Report heading first")} <em>{t("Report heading accent")}</em> {t("Report heading last")}</h1>
                     <form className="issue-search" role="search" aria-label={t("Bug reports")} onSubmit={submitSearch}>
                         <label className="search-label" htmlFor="issue-search">{t("Search all reports")}</label>
                         <div className="issue-search-controls">
@@ -304,6 +304,7 @@ export default function Issues() {
                 </header>
                 <div hidden={Boolean(query)}><DotaUpdateHistory openLink={openGitHubLink} /></div>
                 <h2 className="reports-heading">{query ? t("Results for “") + query + (language()==='en'?'”':'»') : t("Recent reports")}</h2>
+                <p className="issues-source-note">{t("Source language note")}</p>
                 <IssueFeed query={query} key={query} />
             </main>
         </ProjectLayout>

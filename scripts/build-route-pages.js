@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { getCanonicalUrl, pageMetadata } from '../src/pageMetadata.js';
+import { t } from '../src/i18n.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const template = await readFile(new URL('index.html', dist), 'utf8');
@@ -37,6 +38,7 @@ const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapeHtml = (value) => value.replace(/[&<>"]/g, (character) => entities[character]);
 
 function render(path, { title, description, language = 'en' }) {
+  title=t(title,'en'); description=t(description,'en');
   return template
     .replace('</head>', shareTags(path)+'\n  </head>')
     .replace(/(<html lang=")[^"]*/, (_, tag) => tag + language)

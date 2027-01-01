@@ -44,7 +44,7 @@ try {
           await chooseLanguage('uk');
           await page.getByRole('button', {name:'Завантажити файл',exact:true}).waitFor();
           await chooseLanguage('ru');
-          await page.getByRole('button', {name:'Повторить неудачные (1)',exact:true}).waitFor();
+          await page.getByRole('button', {name:'Повторить обработку (1)',exact:true}).waitFor();
           await chooseLanguage('en');
           await page.getByRole('navigation', {name:'File tools'}).getByText('AI Upscaler').click();
           await page.getByRole('link', {name:/File Converter.*1 ready.*1 failed/}).click();

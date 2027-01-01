@@ -1,4 +1,4 @@
-import { t, language, languages, selectLanguage } from './i18n';
+import { t, language, languages, languageNames, selectLanguage } from './i18n';
 import { ArrowUp, ArrowUpRight, Sun, Moon, Send, ChevronDown } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 import { transition } from './motion';
@@ -49,12 +49,12 @@ function ThemeButton() {
 
 function LanguagePicker() {
   return <label className="language-picker">
-    <span aria-hidden="true">{languages[language()]}</span>
+    <span className="language-picker-short" aria-hidden="true">{languages[language()]}</span><span className="language-picker-name" lang={language()} aria-hidden="true">{languageNames[language()]}</span>
     <ChevronDown aria-hidden="true" size={14} />
     <select aria-label={t('Language')} value={language()} onChange={e=>selectLanguage(e.target.value)}>
-      <option lang="en" value="en">EN · English</option>
-      <option lang="uk" value="uk">UA · Українська</option>
-      <option lang="ru" value="ru">RU · Русский</option>
+      <option lang="en" value="en">English</option>
+      <option lang="uk" value="uk">Українська</option>
+      <option lang="ru" value="ru">Русский</option>
     </select>
   </label>;
 }

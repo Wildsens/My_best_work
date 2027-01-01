@@ -1,5 +1,6 @@
 // English source strings map to Ukrainian and Russian, in that order.
 import { todayMessages } from './todayTranslations.js';
+import { revisedMessages } from './revisedTranslations.js';
 export const messages = {
   ...todayMessages,
   "Failed files": ["Помилок","Ошибок"],
@@ -465,4 +466,5 @@ export const messages = {
   "failed": ["помилок","ошибок"],
   "min": ["хв","мин"],
   "video label": ["відео","видео"],
+  ...revisedMessages,
 };

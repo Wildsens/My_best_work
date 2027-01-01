@@ -27,7 +27,7 @@ export function UpscaleSettings({ settings, change, source, required = false }) 
         </select>
       </label>
       {output && !output.valid
-        ? <p role="alert">{t("Above the")} {video ? t("4K video") : t("64 MP image")} {t("limit. Choose a smaller factor.")}</p>
+        ? <p role="alert">{t(video ? "Video limit warning" : "Image limit warning")}</p>
         : <p>{ai ? t("Best for illustrations and animation. Runs locally.") + (video || kind === 'upscale' ? ' ' + t("Try a short clip first.") : '') :
           pixelArt ? t("Keeps hard pixel edges on sprites and icons.") : t("Smooths edges on photos and video.")}</p>}
     </>}
@@ -48,8 +48,8 @@ export function CompareVideo({ item }) {
   if (!urls) return null;
   const name = original ? t("Original") : t("Upscaled");
   return <>
-    {failed ? <div className="cv-preview"><p>{name} {t("preview unavailable in this browser.")}</p></div>
-      : <video ref={video} src={urls[original ? 0 : 1]} controls playsInline preload="metadata" aria-label={name + ' ' + t('video label')}
+    {failed ? <div className="cv-preview"><p>{t("Video preview unavailable")}</p></div>
+      : <video ref={video} src={urls[original ? 0 : 1]} controls playsInline preload="metadata" aria-label={t(original ? "Original video" : "Upscaled video")}
           onError={() => setFailed(true)}
           onLoadedMetadata={({target}) => { target.currentTime = Math.min(time.current, target.duration || 0); }} />}
     <button className="cv-video-switch" type="button" aria-label={original ? t("Show") + ' ' + item.settings.scale + t("× video") : t("Show original video")}

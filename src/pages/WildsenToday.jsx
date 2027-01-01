@@ -56,7 +56,7 @@ export default function WildsenToday() {
               <a className="wt-download" href={build.apk}><ArrowDownToLine size={20} aria-hidden="true"/> {t('Download Android APK')}</a>
               <Resource href={build.release}>{t("Release notes")}</Resource>
             </div>
-            <p className="wt-facts"><ShieldCheck size={17} aria-hidden="true"/> {t('Signed public release')} {build.version} · APK 108.8 MiB · Android 8+</p>
+            <p className="wt-facts"><ShieldCheck size={17} aria-hidden="true"/> {t('Version label')} {build.version} · {t('Signed APK')} {(build.bytes/1048576).toLocaleString(language()==='uk'?'uk-UA':language()==='ru'?'ru-RU':'en-US',{minimumFractionDigits:1,maximumFractionDigits:1})} {t('MiB')} · Android 8+</p>
             <p className="wt-note">{t("Uses a local Obsidian vault. Google Drive synchronization is optional; Google verification is pending and access may be restricted.")}</p>
           </div>
           <figure className="wt-hero-art"><img src={cover} alt={t("WILDSEN Today brand, original Wisp, Fox and Phantom mascots, and app dashboard")} width="1200" height="675" fetchPriority="high"/><figcaption>{t("Actual app artwork and dashboard test capture.")}</figcaption></figure>

@@ -1,4 +1,4 @@
-import { t, statusText } from '../i18n';
+import { t, statusText, formatText } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Download, FileImage, FileText, Film, Files, FileAudio, LockKeyhole, Plus, X, Sheet, Sparkles } from 'lucide-react';
@@ -155,7 +155,7 @@ export default function Convertor() {
           </nav>
         </div>
         <header className="cv-heading">
-          <h1 key={pathname}>{upscale ? <>{t("AI")} <em>{t("Upscaler")}</em></> : <>{t("File")} <em>{t("Converter")}</em></>}</h1>
+          <h1 key={pathname}>{upscale ? <>{t("Upscaler heading start")} <em>{t("Upscaler heading end")}</em></> : <>{t("File")} <em>{t("Converter")}</em></>}</h1>
           <span><LockKeyhole size={15} /> {t("Files stay on your device")}</span>
         </header>
         {background && <Link className="cv-background" to={upscale ? '/convertor/' : '/upscaler/'}>
@@ -403,8 +403,8 @@ function Workspace({visible, upscaler, onStatus}) {
           </div>
           <div className="cv-notes">
             <span id="cv-limits">{items.length
-              ? `${items.length} / ${limits.files} ${t("files ·")} ${statusText(size(totalBytes))} / ${limits.batchGB} ${t("GB")}`
-              : `${limits.files} ${t("files ·")} ${limits.fileGB} ${t("GB each ·")} ${limits.batchGB} ${t("GB total")}`}</span>
+              ? formatText("Current file limits",{count:items.length,files:limits.files,size:statusText(size(totalBytes)),total:limits.batchGB})
+              : formatText("Up to file limits",{files:limits.files,each:limits.fileGB,total:limits.batchGB})}</span>
             {current ? <button type="button" disabled={!!busy} onClick={() => { setItems([]); setMeasured(null); setActive(0); setNotice(''); }}>{t("Clear all")}</button>
               : <span>{t("Paste a screenshot or choose files")}</span>}
           </div>
@@ -441,10 +441,10 @@ function Workspace({visible, upscaler, onStatus}) {
           <button type="button" className="cv-action" disabled={!current || !!busy || (!!tooLarge && !canSave && items.length === 1)} onClick={canSave ? save : () => convert()}>
             <span>{statusText(busy) || (canSave ? ready.length === 1 ? t("Download file") : `${t("Download ZIP (")}${ready.length})`
               : failed && !pending ? `${t("Retry failed (")}${failed})`
-              : items.length > 1 ? (upscaler ? t("Upscale files") : t("Convert files")) : enlarged ? (settings.ai ? t("AI upscale") + ' ' : t("Upscale") + ' ') + settings.scale + '×' : format === 'unpack' ? t("Restore file") : t("Convert to") + ' ' + t(label(format)))}</span>
+              : items.length > 1 ? (upscaler ? t("Upscale files") : t("Convert files")) : enlarged ? formatText(settings.ai ? "Upscale with AI factor" : "Upscale factor",{factor:settings.scale}) : format === 'unpack' ? t("Restore file") : t("Convert to") + ' ' + t(label(format)))}</span>
             {canSave ? <Download size={19} /> : <ArrowRight size={19} />}
           </button>
-          <span role="status" className="sr-only">{busy ? t("Processing files") : canSave ? ready.length + ' ' + t("ready to download") : ''}</span>
+          <span role="status" className="sr-only">{busy ? t("Processing files") : canSave ? formatText("Ready to download count",{count:ready.length}) : ''}</span>
           {busy && job.current && <>
             <progress className="cv-progress" aria-label={t("Batch progress")} max="1" value={progress || undefined} />
             {remaining && <p className="cv-eta">{statusText(remaining)}</p>}
@@ -454,7 +454,7 @@ function Workspace({visible, upscaler, onStatus}) {
       </div>
       <details className="cv-info">
         <summary>{upscaler ? t("Upscaling methods & limits") : t("Supported conversions & limits")}</summary>
-        <p>{t("Choose up to")} {limits.files} {t("files,")} {limits.fileGB} {t("GB each and")} {limits.batchGB} {t("GB total. Files are processed one at a time. If your device runs low on memory, try a lower resolution or a smaller batch.")}</p>
+        <p>{formatText("File limits explanation",{files:limits.files,each:limits.fileGB,total:limits.batchGB})}</p>
         <p>{t("Upscale by 2×, 3× or 4× per side. Images support up to 64 megapixels and 16,384 px per side. Video upscaling supports up to 4K (4096 × 2160 pixels or equivalent, 4096 px per side).")}</p>
         <p>{t("Anime4K runs on your device and estimates detail. It works best on line art and animation. 2× uses one neural pass, 4× uses two, and 3× reduces the 4× result. Video is processed frame by frame at a constant rate with the first audio track. Long clips may take time and fine details may flicker.")}</p>
         <p>{t("For JPG and WebP, choose a maximum file size to automatically lower quality as needed. If the image still exceeds the limit, reduce the longest side.")}</p>
