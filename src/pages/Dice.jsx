@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Dices, Maximize, Minimize, Minus, MousePointer2, Plus, RotateCcw,
   SlidersHorizontal, Volume2, VolumeX, X } from 'lucide-react';
 import DiceScene from './DiceScene';
 import { useTableScreen } from './useTableScreen';
 import { diceAudio } from '../diceAudio';
-import { countDice, hue, initialPool, maxDice, mixedPool, nextType, notation, scoreRoll, types } from '../dicePool';
+import { canChooseD20, countDice, hue, initialPool, maxDice, mixedPool, nextType, notation, scoreRoll, types, withD20Pair } from '../dicePool';
 import { canMove } from '../motion';
 import './Dice.css';
 
@@ -25,8 +25,9 @@ function Breakdown({roll}) {
     <span>{roll.expression}</span><strong>{roll.total}</strong>
     {(roll.groups.length>1 || roll.groups[0].values.length>1 || !!roll.modifier) &&
       <div className="roll-groups">
-        {roll.groups.map(({sides,values})=><span key={sides}>
-          <Dot sides={sides}/><b>d{sides}</b> {values.join(' + ')}
+        {roll.groups.map(({sides,values,kept})=><span key={sides}>
+          <Dot sides={sides}/><b>d{sides}</b>
+          {kept != null ? values.join(' / ')+' → kept '+kept : values.join(' + ')}
         </span>)}
         {!!roll.modifier && <span>Modifier {roll.modifier>0?'+':''}{roll.modifier}</span>}
       </div>}
@@ -36,6 +37,7 @@ function Breakdown({roll}) {
 export default function Dice() {
   const [pool,setPool] = useState(initialPool);
   const [modifier,setModifier] = useState(0);
+  const [mode,setMode] = useState('');
   const [rolls,setRolls] = useState([]);
   const [attempt,setAttempt] = useState(null);
   const [power,setPower] = useState(null);
@@ -49,15 +51,17 @@ export default function Dice() {
   const current = attempt && !rolling ? rolls[0] : null;
   const {table,expanded,toggle,editing,setEditing} = useTableScreen();
   const stage = useRef(null);
-  const expression = notation(pool,modifier);
-  const count = countDice(pool);
+  const dice = useMemo(()=>withD20Pair(pool,mode),[pool,mode]);
+  const expression = notation(dice,modifier)+(mode ? ' · '+mode : '');
+  const count = countDice(dice);
   const next = nextType(pool);
 
-  function changePool(updated,bonus=modifier) {
+  function changePool(updated,bonus=modifier,choice=mode) {
     if (rolling || !updated.length || countDice(updated)>maxDice) return;
     setAttempt(null);
     setPool(updated);
     setModifier(bonus);
+    setMode(canChooseD20(updated) ? choice : '');
   }
   function editGroup(index,patch) {
     changePool(pool.map((group,i)=>i===index ? {...group,...patch} : group));
@@ -67,7 +71,7 @@ export default function Dice() {
     setEditing(false);
     if (sound && !audio.enable()) setUnavailable(true);
     setPower(null);
-    setAttempt({id:(rolls[0]?.id||0)+1, pool, modifier, expression, manual});
+    setAttempt({id:(rolls[0]?.id||0)+1, pool:dice, mode, modifier, expression, manual});
     if (!manual && !expanded) stage.current.scrollIntoView({block:'nearest', behavior:canMove() ? 'smooth' : 'instant'});
   }
   const landed = useCallback((roll,values)=>{
@@ -97,10 +101,10 @@ export default function Dice() {
         <legend className="sr-only">Choose dice for this roll</legend>
         <div className="pool-config">
           <span>{count} / {maxDice} dice</span>
-          <button type="button" onClick={()=>changePool(mixedPool,0)} aria-label="Use 1d20 + 2d6 preset">
+          <button type="button" onClick={()=>changePool(mixedPool,0,'')} aria-label="Use 1d20 + 2d6 preset">
             <Dices size={16}/>1d20 + 2d6
           </button>
-          <button type="button" onClick={()=>changePool(initialPool,0)} aria-label="Reset dice" title="Reset dice"><RotateCcw size={16}/></button>
+          <button type="button" onClick={()=>changePool(initialPool,0,'')} aria-label="Reset dice" title="Reset dice"><RotateCcw size={16}/></button>
         </div>
         {pool.map(({sides,count:n},i)=><div className="pool-row" key={i}>
           <label className="die-select">
@@ -114,6 +118,11 @@ export default function Dice() {
           <button className="pool-remove" type="button" aria-label={'Remove d'+sides} disabled={pool.length===1}
             onClick={()=>changePool(pool.filter(g=>g.sides!==sides))}><X size={17}/></button>
         </div>)}
+        {canChooseD20(pool) && <div className="d20-choice" role="group" aria-label="d20 roll mode">
+          {[['','Normal'],['advantage','Advantage'],['disadvantage','Disadvantage']].map(([value,label])=>
+            <button type="button" key={value} aria-pressed={mode===value}
+              onClick={()=>changePool(pool,modifier,value)}>{label}</button>)}
+        </div>}
         <div className="pool-row pool-extras">
           <button type="button" disabled={!next || count>=maxDice} className="add-die"
             onClick={()=>changePool([...pool,{sides:next,count:1}])}><Plus size={16}/>Add die</button>
@@ -136,7 +145,7 @@ export default function Dice() {
     </div>
     <div className="dice-results">
       <div className="dice-stage" ref={stage} data-rolling={rolling} data-aiming={power!==null}>
-        <DiceScene roll={attempt} pool={pool} onLand={landed} onImpact={audio.hit}
+        <DiceScene roll={attempt} pool={dice} onLand={landed} onImpact={audio.hit}
           onPower={setPower} onThrow={()=>roll(true)}/>
         <div role="status" aria-atomic="true">
           {power!==null ? <div className="throw-meter" aria-hidden="true">

@@ -3,6 +3,23 @@ import { ArrowUpRight, Search, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { tools, directions } from './portfolio';
 
+const aliases = {
+  '/convertor/': 'конвертер конвертор файлов файлів конвертація конвертация перетворення преобразовать видео відео музыка музика аудио аудіо фото документы документи таблицы таблиці зображення изображения формат архів архив mp3 png',
+  '/upscaler/': 'апскейлер апскейл увеличить збільшити збільшення увеличение покращити улучшить качество якість зображення изображения фото видео відео ші ии',
+  '/work/dnd': 'днд д н д кубик кубики кости кості гральні бросок бросить кидок кинути преимущество перевага помеха перешкода advantage disadvantage d4 d6 d8 d10 d12 d100',
+  '/work/designs': 'дизайн галерея логотипы логотипи аватары аватари графика графіка',
+  '/work/programs': 'программы програми скрипты скрипти инструменты інструменти',
+  '/info': 'дота дота2 оновлення обновления баги патчі патчи',
+  '/tail-bot': 'бот телеграм телеграмм хвост хвіст модерація модерация',
+  '/wildsen-ads': 'реклама архив архів скриншоты скриншоти телеграм',
+  '/work/designs?preview=info-doter': 'логотип дота',
+  '/work/designs?preview=henchman': 'аватар помічник помощник',
+  '/work/designs?preview=wildsen-news': 'новости новини реклама',
+  '/work/designs?preview=minecraft': 'майнкрафт шаблон сервер',
+  '/#about': 'макар про мене обо мне контакты контакти',
+};
+const normalize = text => text.toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+
 const destinations = [
   ...tools,
   ...directions.map(d => ({name:d.title, description:d.description, to:'/work/'+d.slug, terms:d.slug==='dnd'?'dice roll d20 dnd':''})),
@@ -18,9 +35,11 @@ export default function ProjectSearch() {
   const [active,setActive]=useState(0);
   const location=useLocation();
   const navigate=useNavigate();
-  const results=destinations.filter(({name,description,terms})=>
-    query.trim().toLowerCase().split(/\s+/).every(term=>
-      [name,description,terms].join(' ').toLowerCase().includes(term)));
+  const words=normalize(query).split(' ');
+  const results=destinations.filter(({name,description,terms,to})=>{
+    const searchable = normalize([name,description,terms,aliases[to]].join(' '));
+    return words.every(word=>searchable.includes(word));
+  });
   function open() {
     dialog.current.showModal();
     input.current.focus();
@@ -67,7 +86,7 @@ export default function ProjectSearch() {
             onClick={()=>dialog.current.close()}>
             <span>{name}<small>{description}</small></span><ArrowUpRight size={18}/>
           </Link>)}
-          {!results.length && <p>No matches. Try “video”, “bot” or “design”.</p>}
+          {!results.length && <p>No matches. Try “video”, “кубики” or “зображення”.</p>}
         </div>
         <div className="find-help"><span role="status">{results.length ? results.length + (results.length===1?' result · ':' results · ') + results[active].name : 'No results'}</span><span>↑ ↓ Select · Enter Open</span></div>
       </div>
