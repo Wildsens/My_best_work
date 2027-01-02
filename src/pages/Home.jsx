@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight, LayoutGrid, List } from 'lucide-react';
 import { DirectionTitle, SiteFooter, SiteHeader, useLightTheme } from '../SiteChrome';
 import { directions, tools } from '../portfolio';
 import { useSculpture } from '../Sculpture';
-import { transition, tilt } from '../motion';
+import { resetTilt, transition, tilt } from '../motion';
 import AdsCover from '../AdsCover';
 import FormatCover from '../FormatCover';
 import knight from '../assets/wildsen-ad-creative-medium.webp';
@@ -86,7 +86,12 @@ function SelectedWork() {
       <ul className={list ? 'features is-list' : 'features'}>
         {featured.map(({ name, img, type, to, cover, screens }) => (
           <li key={to}>
-            <Link to={to} onPointerMove={list ? undefined : tilt}>
+            <Link to={to}
+              onPointerMove={list ? undefined : tilt}
+              onPointerLeave={list ? undefined : e => resetTilt(e.currentTarget)}
+              onPointerCancel={list ? undefined : e => resetTilt(e.currentTarget)}
+              onFocus={list ? undefined : e => resetTilt(e.currentTarget)}
+              onBlur={list ? undefined : e => resetTilt(e.currentTarget)}>
               <div className={'cover cover-' + cover} style={{ '--project': 'cover-' + cover }}>
                 {cover === 'ai' && <div className="cover-scale" aria-hidden="true">2<em>×</em> 3<em>×</em> 4<em>×</em></div>}
                 {cover === 'formats' ? <FormatCover /> : screens ? <AdsCover screens={screens} /> : <img loading="lazy" src={img} width="680" height="680" alt="" />}
