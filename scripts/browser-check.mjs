@@ -21,6 +21,15 @@ try {
         await page.locator('#main-content').waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.dataset.theme || 'dark'), theme);
         if (!route) {
+          const cover = page.locator('.features li a').first();
+          await cover.hover({position:{x:20,y:20}});
+          assert.equal(await cover.evaluate(element => element.style.getPropertyValue('--pitch')), '');
+          await cover.focus();
+          assert.equal(await cover.evaluate(element => [
+            element.style.getPropertyValue('--pitch'),
+            element.style.getPropertyValue('--yaw'),
+            element.style.getPropertyValue('--shine'),
+          ].join('|')), '||');
           await page.getByRole('button', {name:'Search projects'}).click();
           const finder = page.getByRole('dialog', {name:'Search Wildsen'});
           for (const [query, name] of [['кубики','D&D'],['збільшити фото','AI Upscaler'],['конвертер pdf','File Converter']]) {

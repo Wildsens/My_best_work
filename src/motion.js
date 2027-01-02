@@ -64,9 +64,18 @@ export function transition(kind, update, button) {
   });
 }
 
+export function resetTilt(card) {
+  card?.style.removeProperty('--pitch');
+  card?.style.removeProperty('--yaw');
+  card?.style.removeProperty('--shine');
+}
+
 export function tilt(event) {
-  if (!canMove() || event.pointerType === 'touch') return;
   const card = event.currentTarget;
+  if (!canMove() || event.pointerType === 'touch') {
+    resetTilt(card);
+    return;
+  }
   const rect = card.getBoundingClientRect();
   const x = (event.clientX - rect.left) / rect.width;
   const y = (event.clientY - rect.top) / rect.height;
